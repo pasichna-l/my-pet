@@ -12,9 +12,11 @@ The interface is in Ukrainian.
 - **Care schedule** — monthly treatments (ticks, fleas, worms) and yearly vaccines (rabies, combined vaccine).
   Each item shows the next due date and "in N days"; items turn red when fewer than 7 days (monthly) or 14 days (yearly) remain.
   One record can cover several items (e.g. one tablet against ticks and fleas).
-- **Notebook** — dated notes with tags, photos and full-text search; a "vet visit" tag adds structured fields (clinic, reason, what the vet said, what was prescribed).
-- **Contacts** — vet, 24/7 clinic, groomer etc. with one-tap call, map link and a call button on the home screen; Ukrainian phone mask.
+- **Notebook** — dated notes with photos and full-text search, organised into sections you can add, rename and delete (starters include *Commands* for training); a "vet visit" section adds structured fields (clinic, reason, what the vet said, what was prescribed).
+- **Contacts** — vet, 24/7 clinic, groomer etc. with one-tap call and map link; the home screen shows the main clinic's name and number on a call button; Ukrainian phone mask.
 - **Nutrition** — current food and portion (times × grams = daily total) with a change history.
+- **Editable history** — tap any record (measurement, treatment, food change) to expand it, edit it or delete it; delete is only available inside the expanded record.
+- **Photos** — crop with drag, pinch or slider zoom (round crop for the profile photo, aspect presets for notes); tap a photo to view it full screen and swipe between photos.
 - **Data safety** — everything is stored on the device; the app requests persistent storage, reminds you weekly to save a backup and exports a JSON file through the share sheet (iCloud Drive / Google Drive). Backups can be imported back.
 - **Works offline** — a service worker caches the app; installable to the home screen on iOS and Android.
 
