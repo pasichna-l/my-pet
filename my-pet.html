@@ -306,16 +306,19 @@
   /* ===== нижні вкладки ===== */
   body { padding-bottom: calc(84px + env(safe-area-inset-bottom)); }
   .tabbar { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(10px + env(safe-area-inset-bottom)); z-index: 20;
-            width: min(488px, calc(100% - 24px)); display: grid; grid-template-columns: repeat(4, 1fr);
+            width: min(488px, calc(100% - 24px)); display: grid; grid-template-columns: repeat(5, 1fr);
             background: var(--surface-1); border-radius: 24px; box-shadow: 0 10px 30px rgba(91, 63, 168, .22); padding: 6px; }
   .tab { border: 0; background: transparent; border-radius: 18px; padding: 7px 2px 6px; display: flex; flex-direction: column; align-items: center; gap: 2px;
-         font-size: 11px; font-weight: 700; color: var(--text-secondary); cursor: pointer; }
+         font-size: 10.5px; letter-spacing: -.2px; font-weight: 700; color: var(--text-secondary); cursor: pointer; min-width: 0; }
   .tab svg { width: 22px; height: 22px; }
   .tab.on { background: var(--lilac-soft); color: var(--accent); }
   .chip-row { display: flex; justify-content: space-between; align-items: baseline; gap: 2px; white-space: nowrap; }
   .chip-date { font-weight: 800; color: #fff; font-size: 10.5px; }
   .hero .fact { padding: 8px; gap: 8px; }
-  .chip-num { font-size: 13px; letter-spacing: -.2px; }
+  .fact .fv.chip-num { font-size: 11.5px; letter-spacing: -.2px; }
+  .fact.copyable { cursor: pointer; transition: background-color .15s; }
+  .fact.copyable:active { background: rgba(255,255,255,.28); }
+  .fact.copyable:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
 
   /* ===== v2 ===== */
   .sex-chip svg { width: 14px; height: 14px; stroke-width: 2.4; display: block; }
@@ -328,6 +331,105 @@
   .cb-n { font-weight: 800; font-size: 16px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .cb-go { flex: none; background: #fff; color: var(--accent); font-weight: 800; font-size: 13px; border-radius: 999px; padding: 6px 12px; }
 
+  /* підказки в полях — помітно блідіші за введений текст */
+  input::placeholder, textarea::placeholder { color: #c4bdd3; opacity: 1; }
+
+  /* дата на iPhone: не розпирає поле й не наїжджає на сусіднє */
+  input, select { min-height: 44px; }
+  input[type="date"] { -webkit-appearance: none; appearance: none; display: block; min-width: 0; max-width: 100%; height: 44px; line-height: 22px; text-align: left; }
+  input[type="date"]::-webkit-date-and-time-value { text-align: left; margin: 0; }
+  select { -webkit-appearance: none; appearance: none; padding-right: 34px;
+           background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238a83a0' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 10l5 5 5-5'/%3E%3C/svg%3E");
+           background-repeat: no-repeat; background-position: right 10px center; background-size: 18px; }
+  .row > .field { align-self: flex-start; }
+
+  /* галочки: порожні — квадратні, обрані — круглі */
+  input[type="checkbox"] { -webkit-appearance: none; appearance: none; width: 22px; height: 22px; min-height: 0; flex: none; margin: 0; padding: 0;
+                           border: 2px solid #c4bdd3; border-radius: 6px; background: var(--surface-1); cursor: pointer; transition: border-radius .15s, background-color .15s; }
+  input[type="checkbox"]:checked { border-color: var(--accent); border-radius: 50%; background: var(--accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center / 14px no-repeat; }
+  input[type="checkbox"]:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  input[type="radio"], input[type="range"] { min-height: 0; }
+  dialog { max-height: 92vh; overflow: auto; }
+
+  /* порода й особливості */
+  .hero .breed { margin-top: 6px; font-size: 12.5px; font-weight: 700; color: rgba(255,255,255,.92); overflow-wrap: anywhere; }
+  .feat { width: 100%; display: flex; gap: 10px; align-items: flex-start; text-align: left; border: 0; background: var(--pink-soft); color: var(--text-primary);
+          border-radius: 18px; padding: 10px 12px; margin-bottom: 14px; cursor: pointer; box-shadow: var(--shadow); }
+  .feat-ic { width: 32px; height: 32px; border-radius: 10px; background: #fff; color: #a3324b; display: grid; place-items: center; flex: none; }
+  .feat-ic svg { width: 18px; height: 18px; }
+  .feat-main { min-width: 0; }
+  .feat-l { display: block; font-size: 12px; font-weight: 800; color: #a3324b; }
+  .feat-t { display: block; font-size: 14px; font-weight: 600; overflow-wrap: anywhere; }
+
+  /* сервіс */
+  .svc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .svc-tile { border: 0; border-radius: 22px; background: var(--bg); color: var(--text-primary); text-align: left; padding: 14px; min-height: 132px;
+              display: flex; flex-direction: column; cursor: pointer; min-width: 0; font: inherit; }
+  .svc-tile:hover { outline: 2px solid var(--fg); }
+  .svc-ic { width: 44px; height: 44px; border-radius: 50%; background: #fff; color: var(--fg); display: grid; place-items: center; margin-bottom: auto; }
+  .svc-t { font-weight: 800; font-size: 16px; line-height: 1.2; margin-top: 14px; overflow-wrap: anywhere; }
+  .svc-s { font-size: 13px; font-weight: 600; color: var(--fg); margin-top: 2px; overflow-wrap: anywhere; }
+  .svc-tile.alert { outline: 2px solid var(--critical); }
+  .svc-tile.alert .svc-s { color: var(--critical); }
+  .svc-tile.add { background: var(--surface-1); box-shadow: var(--shadow); --fg: var(--text-secondary); }
+  .svc-tile.add .svc-ic { background: var(--surface-2); color: var(--text-primary); }
+  .cmd-bar { height: 8px; border-radius: 999px; background: var(--surface-2); overflow: hidden; margin: 6px 0 4px; }
+  .cmd-bar span { display: block; height: 100%; border-radius: 999px; background: var(--accent); }
+  .cmd-bar.big { height: 12px; margin-top: 4px; }
+  .hedit .cmd-bar, .hsum .cmd-bar { background: var(--surface-2); }
+  .lvl-pick { display: flex; flex-wrap: wrap; gap: 6px; }
+  .lvl-pick label { position: relative; }
+  .lvl-pick input { position: absolute; opacity: 0; pointer-events: none; }
+  .lvl-pick span { display: inline-block; padding: 7px 11px; border-radius: 999px; background: var(--surface-1); font-size: 13px; font-weight: 700; cursor: pointer; }
+  .lvl-pick input:checked + span { background: var(--accent); color: #fff; }
+  .lvl-pick input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .doses { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+  .dose { width: 40px; height: 40px; border-radius: 12px; border: 2px solid #c4bdd3; background: var(--surface-1); color: var(--text-secondary);
+          font-weight: 800; cursor: pointer; display: grid; place-items: center; transition: border-radius .15s; }
+  .dose.on { border-color: var(--accent); border-radius: 50%; background: var(--accent); color: #fff; }
+  .dose svg { width: 20px; height: 20px; stroke-width: 2.6; }
+  .course .c-name { font-size: 18px; }
+  .radio-card { display: flex; gap: 10px; align-items: flex-start; background: var(--surface-2); border-radius: 14px; padding: 10px 12px; cursor: pointer; }
+  .radio-card input { width: auto; margin: 3px 0 0; accent-color: var(--accent); }
+  .radio-card + .radio-card { margin-top: 6px; }
+
+  /* картка для ветеринара */
+  .vc h2 { margin-bottom: 8px; }
+  .vc-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  .vc-table th, .vc-table td { text-align: left; vertical-align: top; padding: 7px 6px 7px 0; border-top: 1px solid var(--border); }
+  .vc-table tr:first-child th, .vc-table tr:first-child td, .vc-table thead + tbody tr:first-child td { border-top-color: var(--border); }
+  .vc-table th { font-weight: 700; color: var(--text-secondary); font-size: 13px; width: 38%; }
+  .vc-table thead th { width: auto; }
+  .vc-table .muted { font-size: 12px; }
+  .vc-alert { background: var(--pink-soft); }
+  @media print {
+    body { background: #fff !important; padding: 0 !important; }
+    .tabbar, .no-print, .top, #toast { display: none !important; }
+    .wrap { max-width: none; padding: 0; }
+    .card { box-shadow: none !important; border: 1px solid #ddd; break-inside: avoid; }
+  }
+
+  #askDialog { width: min(340px, 88vw); }
+  .swatches { display: flex; flex-wrap: wrap; gap: 8px; }
+  .swatches label { position: relative; }
+  .swatches input { position: absolute; opacity: 0; pointer-events: none; }
+  .swatches span { display: block; width: 32px; height: 32px; border-radius: 50%; background: radial-gradient(circle, var(--fg) 0 5px, var(--bg) 5.5px); border: 2px solid #fff; box-shadow: 0 0 0 1px var(--border); cursor: pointer; }
+  .swatches input:checked + span { box-shadow: 0 0 0 3px var(--fg); }
+  .swatches input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 3px; }
+  .cmd-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .cmd-tile { border: 0; border-radius: 22px; background: var(--bg); color: var(--text-primary); padding: 14px 10px; font: inherit; cursor: pointer;
+              display: flex; flex-direction: column; align-items: center; text-align: center; aspect-ratio: 1; justify-content: center; min-width: 0; }
+  .cmd-tile.open { outline: 2px solid var(--fg); }
+  .ring-wrap { position: relative; width: 76px; height: 76px; display: grid; place-items: center; margin-bottom: 8px; }
+  .ring { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .ring circle { fill: none; stroke-width: 8; stroke-linecap: round; }
+  .ring-v { position: relative; font-weight: 800; font-size: 17px; color: var(--fg); }
+  .cmd-name { font-weight: 800; font-size: 15px; line-height: 1.2; overflow-wrap: anywhere; }
+  .cmd-lvl { font-size: 12.5px; font-weight: 600; color: var(--fg); margin-top: 2px; }
+  .cmd-edit { grid-column: 1 / -1; background: var(--surface-1); border-radius: 22px; padding: 14px; box-shadow: var(--shadow); }
+  .ask-text { font-size: 16px; font-weight: 700; line-height: 1.35; margin: 4px 0 16px; overflow-wrap: anywhere; }
+  .btn.danger-btn { background: var(--critical); }
   #callDialog { width: min(360px, 88vw); }
   .call-card { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 4px; }
   .call-card .cb-ic { background: var(--lilac-soft); color: var(--accent); width: 52px; height: 52px; border-radius: 18px; margin-bottom: 6px; }
@@ -393,11 +495,17 @@
       </label>
     </div>
     <div class="row" style="margin-bottom:10px">
+      <label class="field full"><span>Порода</span><input name="breed" autocomplete="off" placeholder="наприклад, той-пудель або метис"></label>
+    </div>
+    <div class="row" style="margin-bottom:10px">
       <label class="field"><span>Дата народження</span><input type="date" name="birth"></label>
       <label class="field"><span>Номер чіпа</span><input name="chip" inputmode="numeric" autocomplete="off"></label>
     </div>
     <div class="row" style="margin-bottom:10px">
       <label class="field"><span>Дата чіпування</span><input type="date" name="chipDate"></label>
+    </div>
+    <div class="row" style="margin-bottom:10px">
+      <label class="field full"><span>Особливості</span><textarea name="features" rows="3" placeholder="алергії, непереносимість ліків, хронічне — те, що важливо знати лікарю"></textarea></label>
     </div>
     <div class="row" style="margin-bottom:16px">
       <button type="button" class="ghost" id="photoChange">Змінити фото</button>
@@ -422,6 +530,16 @@
   </div>
 </dialog>
 
+<dialog id="askDialog" aria-label="Підтвердження">
+  <form method="dialog" class="ask-card">
+    <div class="ask-text" id="askText"></div>
+    <div class="row" style="justify-content:flex-end">
+      <button class="ghost" value="cancel" id="askCancel">Скасувати</button>
+      <button class="btn danger-btn" value="ok" id="askOk">Видалити</button>
+    </div>
+  </form>
+</dialog>
+
 <dialog id="cropDialog" aria-label="Обрізати фото">
   <h2 style="margin:0 0 10px;font-size:17px">Обрізати фото</h2>
   <div class="fchips" id="cropAspects"></div>
@@ -440,7 +558,7 @@
 (() => {
   'use strict';
   const KEY = 'my-pet.v1';
-  const APP_VERSION = '1.1', APP_DATE = '14.12.2026';
+  const APP_VERSION = '1.2', APP_DATE = '14.12.2026';
 
   // ---------- іконки ----------
   const ICONS = {
@@ -471,6 +589,20 @@
     chev: '<svg class="ic" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>',
     venus: '<svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="9" r="5.5"/><path d="M12 14.5V22M8.5 18.5h7"/></svg>',
     mars: '<svg class="ic" viewBox="0 0 24 24"><circle cx="10" cy="14" r="5.5"/><path d="M14 10l6-6M15 4h5v5"/></svg>',
+    grid: '<svg class="ic" viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg>',
+    bath: '<svg class="ic" viewBox="0 0 24 24"><path d="M3 12h18v1.5A5.5 5.5 0 0 1 15.5 19h-7A5.5 5.5 0 0 1 3 13.5z"/><path d="M6 12V6.5a2.5 2.5 0 0 1 5 0"/><path d="M7.5 19 6.5 21M16.5 19l1 2"/></svg>',
+    tooth: '<svg class="ic" viewBox="0 0 24 24"><path d="M7.5 3.5C5 3.5 3.5 5.4 3.5 8c0 2.8 1.4 4.2 1.9 6.6.5 2.4.9 6.4 2.6 6.4 1.9 0 1.7-4.5 4-4.5s2.1 4.5 4 4.5c1.7 0 2.1-4 2.6-6.4.5-2.4 1.9-3.8 1.9-6.6 0-2.6-1.5-4.5-4-4.5-1.9 0-2.6 1-4.5 1s-2.6-1-4.5-1z"/></svg>',
+    ear: '<svg class="ic" viewBox="0 0 24 24"><path d="M8.2 6.6C9.3 5.9 10.6 5.5 12 5.5s2.7.4 3.8 1.1M7 9.5c-.3 1-.5 2-.5 3.2 0 4.2 2.4 7.3 5.5 7.3s5.5-3.1 5.5-7.3c0-1.2-.2-2.2-.5-3.2"/><path d="M8.2 6.6C6.6 4.8 3.5 5.4 3 8.6c-.4 2.9.6 6.4 2.6 6.9 1.7.4 2.2-2.6 1.4-6"/><path d="M15.8 6.6c1.6-1.8 4.7-1.2 5.2 2 .4 2.9-.6 6.4-2.6 6.9-1.7.4-2.2-2.6-1.4-6"/><path d="M10.7 15.6h2.6l-1.3 1.4z"/><path d="M9.8 11.5v.01M14.2 11.5v.01"/></svg>',
+    scissors: '<svg class="ic" viewBox="0 0 24 24"><circle cx="6" cy="6" r="2.8"/><circle cx="6" cy="18" r="2.8"/><path d="M8.2 7.8 20 19.5M8.2 16.2 20 4.5"/></svg>',
+    person: '<svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="7.5" r="3.5"/><path d="M5 20.5c.8-4 3.6-6 7-6s6.2 2 7 6"/></svg>',
+    pill: '<svg class="ic" viewBox="0 0 24 24"><rect x="2.8" y="8.5" width="18.4" height="7" rx="3.5" transform="rotate(-45 12 12)"/><path d="m8.6 8.6 6.8 6.8"/></svg>',
+    award: '<svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="9" r="5.5"/><path d="M8.6 13.4 7.5 21l4.5-2.6 4.5 2.6-1.1-7.6"/></svg>',
+    cal: '<svg class="ic" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4M12 13v4M10 15h4"/></svg>',
+    card: '<svg class="ic" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="9" cy="11" r="2.2"/><path d="M5.6 16.5c.6-1.6 1.9-2.4 3.4-2.4s2.8.8 3.4 2.4M14.5 10h4M14.5 13.5h3"/></svg>',
+    alert: '<svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.5v.01"/></svg>',
+    check: '<svg class="ic" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
+    printer: '<svg class="ic" viewBox="0 0 24 24"><path d="M7 9V3.5h10V9"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M7 14h10v6.5H7z"/></svg>',
+    share: '<svg class="ic" viewBox="0 0 24 24"><path d="M12 15V3.5M8 7.5l4-4 4 4"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>',
   });
   const icon = n => ICONS[n] || '';
 
@@ -548,19 +680,38 @@
   ];
   const SECTION_CLS = ['tg-t', 'tg-l', 'tg-p', 'tg-y', 'tg-b', 'tg-o'];
 
+  // розділ «Сервіс»: стартові блоки
+  const SVC_COLORS = {
+    peach: ['#ffe6df', '#b5452a'], mint: ['#dff3ea', '#2c7a55'], yellow: ['#fff1d1', '#7a5c00'], teal: ['#dcf1f3', '#1f6b72'],
+    blue: ['#e1ebfb', '#2a5aa8'], pink: ['#fde4ee', '#a3324b'], lilac: ['#ece6fb', '#4a3390'],
+  };
+  const blankInfo = () => ({ name: '', address: '', phone: '', note: '' });
+  const DEFAULT_SERVICES = () => [
+    { id: 'bath',    type: 'routine',   title: 'Купання',       icon: 'bath',     color: 'peach',  every: null, products: [], log: [] },
+    { id: 'teeth',   type: 'routine',   title: 'Чистка зубів',  icon: 'tooth',    color: 'mint',   every: null, products: [], log: [] },
+    { id: 'ears',    type: 'routine',   title: 'Чистка вух',    icon: 'ear',      color: 'yellow', every: null, products: [], log: [] },
+    { id: 'groom',   type: 'place',     title: 'Грумінг-салон', icon: 'scissors', color: 'teal',   info: blankInfo(), log: [] },
+    { id: 'trainer', type: 'place',     title: 'Кінолог',       icon: 'person',   color: 'blue',   info: blankInfo(), log: [] },
+    { id: 'treat',   type: 'treatment', title: 'Лікування',     icon: 'pill',     color: 'pink',   courses: [] },
+    { id: 'cmds',    type: 'commands',  title: 'Команди',       icon: 'award',    color: 'lilac',  items: [] },
+  ];
+
   // ---------- зберігання ----------
   const blank = () => ({
-    pet: { name: '', sex: '', birth: '', chip: '', chipDate: '', photo: '' },
+    pet: { name: '', sex: '', breed: '', birth: '', chip: '', chipDate: '', photo: '', features: '' },
     measures: { weight: [], height: [] },
     events: [],
     notes: [],
     contacts: [],
     food: [],
     sections: DEFAULT_SECTIONS.map(s => ({ ...s })),
+    services: DEFAULT_SERVICES(),
   });
   const migrate = d => {
     for (const k of ['notes', 'contacts', 'food']) if (!Array.isArray(d[k])) d[k] = [];
     if (!Array.isArray(d.sections)) d.sections = DEFAULT_SECTIONS.map(s => ({ ...s }));
+    if (!Array.isArray(d.services)) d.services = DEFAULT_SERVICES();
+    d.pet.breed = d.pet.breed || ''; d.pet.features = d.pet.features || '';
     d.events.forEach(e => {
       e.cats = [...new Set(e.cats.map(c => OLD_COMPLEX.includes(c) ? 'complex' : c))].filter(c => CATS[c]);
     });
@@ -754,15 +905,19 @@
             </button>
             <div class="name">${esc(p.name) || 'Без імені'}</div>
             <span class="sex-chip">${sexText}</span>
+            ${p.breed ? `<div class="breed">${esc(p.breed)}</div>` : ''}
           </div>
           <dl class="hero-facts" style="margin:0">
             <div class="fact"><span class="fi y">${icon('cake')}</span><div class="ft"><dt class="fl">Дата народження</dt><dd class="fv" style="margin:0">${p.birth ? fmtDate(p.birth) : '—'}</dd></div></div>
             <div class="fact"><span class="fi p">${icon('clock')}</span><div class="ft"><dt class="fl">Вік</dt><dd class="fv" style="margin:0">${ageText(p.birth)}</dd></div></div>
             
-            <div class="fact"><span class="fi l">${icon('chip')}</span><div class="ft" style="flex:1"><dt class="fl chip-row"><span>Номер чіпа</span>${p.chipDate ? `<span class="chip-date" title="Дата чіпування">${fmtShort(p.chipDate)}</span>` : ''}</dt><dd class="fv chip-num" style="margin:0">${esc(p.chip) || '<span class="muted">не вказано</span>'}</dd></div></div>
+            <div class="fact${p.chip ? ' copyable' : ''}"${p.chip ? ` data-action="copy-chip" role="button" tabindex="0" aria-label="Скопіювати номер чіпа ${esc(p.chip)}"` : ''}><span class="fi l">${icon('chip')}</span><div class="ft" style="flex:1"><dt class="fl chip-row"><span>Номер чіпа</span>${p.chipDate ? `<span class="chip-date" title="Дата чіпування">${fmtShort(p.chipDate)}</span>` : ''}</dt><dd class="fv chip-num" style="margin:0">${esc(p.chip) || '<span class="muted">не вказано</span>'}</dd></div></div>
           </dl>
         </div>
       </section>
+      ${p.features ? `<button class="feat" data-action="profile" aria-label="Особливості: змінити в профілі">
+        <span class="feat-ic">${icon('alert')}</span>
+        <span class="feat-main"><span class="feat-l">Особливості</span><span class="feat-t">${nl2br(p.features)}</span></span></button>` : ''}
       <section class="tiles">${tile('weight')}${tile('height')}</section>
       <section class="card"><h2>Догляд і щеплення</h2>${group('monthly')}${group('yearly')}</section>
       <footer>
@@ -1019,6 +1174,24 @@
     finishCrop(cv.toDataURL('image/jpeg', c.opts.quality));
   };
 
+  // ================= КОПІЮВАННЯ =================
+  async function copyText(text) {
+    if (!text) return;
+    try { await navigator.clipboard.writeText(text); }
+    catch (e) {
+      // запасний спосіб для старих браузерів
+      const ta = Object.assign(document.createElement('textarea'), { value: text, readOnly: true });
+      ta.style.cssText = 'position:fixed;top:0;left:0;opacity:0';
+      document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0, text.length);
+      const ok = document.execCommand && document.execCommand('copy'); ta.remove();
+      if (!ok) { toast('Не вдалося скопіювати'); return; }
+    }
+    toast('Скопійовано');
+  }
+  app.addEventListener('keydown', ev => {
+    if ((ev.key === 'Enter' || ev.key === ' ') && ev.target.matches && ev.target.matches('[data-action="copy-chip"]')) { ev.preventDefault(); copyText(db.pet.chip); }
+  });
+
   // ================= ДЗВІНОК: спершу показуємо, куди дзвонимо =================
   const callDialog = document.getElementById('callDialog');
   function openCall() {
@@ -1133,7 +1306,8 @@
     const order = Object.keys(ROLES);
     const list = [...db.contacts].sort((a, b) => (b.primary - a.primary) || order.indexOf(a.role) - order.indexOf(b.role) || a.name.localeCompare(b.name, 'uk'));
     app.innerHTML = backBar('Ветеринар і контакти', null) + `
-      <div class="toolbar"><button class="btn" data-go="#contact-edit/new">${icon('plus')}Додати контакт</button></div>
+      <div class="toolbar" style="flex-wrap:wrap"><button class="btn" data-go="#contact-edit/new">${icon('plus')}Додати контакт</button>
+        <button class="ghost" data-go="#vetcard">${icon('card')}Картка для ветеринара</button></div>
       ${list.length ? list.map(c => `<div class="card">${contactCard(c)}</div>`).join('')
         : `<div class="card empty-art">${ART.sleepy}<span>Контактів поки немає. Додайте свого ветеринара й цілодобову клініку, щоб у разі чого подзвонити одним натисканням.</span></div>`}`;
   }
@@ -1198,6 +1372,305 @@
     f.querySelector('[data-food-preview]').textContent = g > 0 && t > 0 ? `Разом: ${fmtNum(g * t)} г на день` : '';
   }
 
+  // ================= СЕРВІС =================
+  const UNITS = { d: ['день', 'дні', 'днів', 'щодня'], w: ['тиждень', 'тижні', 'тижнів', 'щотижня'], m: ['місяць', 'місяці', 'місяців', 'щомісяця'] };
+  const everyText = e => !e ? '' : e.n === 1 ? UNITS[e.u][3] : `кожні ${e.n} ${plural(e.n, ...UNITS[e.u].slice(0, 3))}`;
+  const addDays = (s, n) => new Date(toUTC(s) + n * 864e5).toISOString().slice(0, 10);
+  const svcLog = s => [...(s.log || [])].sort((a, b) => b.date.localeCompare(a.date) || b.id.localeCompare(a.id));
+  function svcStatus(s) {
+    const last = svcLog(s)[0];
+    if (!last || !s.every) return { last };
+    const next = s.every.u === 'm' ? addMonths(last.date, s.every.n) : addDays(last.date, s.every.n * (s.every.u === 'w' ? 7 : 1));
+    const d = daysUntil(next);
+    return { last, next, d, alert: d < 2, text: d < 0 ? `прострочено ${days(-d)}` : d === 0 ? 'сьогодні' : `через ${days(d)}` };
+  }
+  // день курсу (з 1), 0 — ще не почався
+  const courseDay = c => { const d = daysUntil(c.start); return d <= 0 ? 1 - d : 0; };
+  const courseActive = c => { const k = courseDay(c); return k >= 1 && (!c.days || k <= c.days); };
+  const LEVELS = ['Знайомимось', 'Вчимо', 'З підказкою', 'Майже знає', 'Знає'];
+  const pct = l => (l + 1) * 20;
+  const svcColor = s => SVC_COLORS[s.color] || SVC_COLORS.lilac;
+  const svcHead = s => backBar(`${icon(s.icon).replace('class="ic', `style="width:26px;height:26px;vertical-align:-4px;margin-right:6px;color:${svcColor(s)[1]}" class="ic`)}${esc(s.title)}`, '#services');
+
+  function svcSub(s) {
+    if (s.type === 'routine') {
+      const st = svcStatus(s);
+      return st.next ? (st.alert ? '⚠ ' : '') + st.text : st.last ? 'останнє ' + fmtDate(st.last.date) : (s.every ? everyText(s.every) : 'засоби, дати');
+    }
+    if (s.type === 'place') { const last = svcLog(s)[0]; return last ? 'візит ' + fmtDate(last.date) : (s.info && s.info.name) || 'адреса, телефон, візити'; }
+    if (s.type === 'treatment') { const n = s.courses.filter(courseActive).length; return n ? `${n} ${plural(n, 'активний курс', 'активні курси', 'активних курсів')}` : 'немає активних курсів'; }
+    if (s.type === 'commands') { const n = s.items.length, k = s.items.filter(c => c.level >= 4).length; return n ? `знає ${k} з ${n}` : 'прогрес по командах'; }
+    return '';
+  }
+  function viewServices() {
+    const tiles = db.services.map(s => {
+      const [bg, fg] = svcColor(s), alert = s.type === 'routine' && svcStatus(s).alert;
+      return `<button class="svc-tile${alert ? ' alert' : ''}" data-go="#svc/${s.id}" style="--bg:${bg};--fg:${fg}">
+        <span class="svc-ic">${icon(s.icon)}</span><span class="svc-t">${esc(s.title)}</span><span class="svc-s">${esc(svcSub(s))}</span></button>`;
+    }).join('');
+    app.innerHTML = backBar('Сервіс', null) + `<section class="svc-grid">${tiles}
+      <button class="svc-tile add" data-go="#svc-new"><span class="svc-ic">${icon('plus')}</span><span class="svc-t">Додати</span><span class="svc-s">свій пункт</span></button></section>`;
+  }
+  function viewSvc(id) {
+    const s = db.services.find(x => x.id === id);
+    if (!s) { location.hash = '#services'; return; }
+    if (s.type === 'routine') viewRoutine(s);
+    else if (s.type === 'place') viewPlace(s);
+    else if (s.type === 'treatment') viewTreatment(s);
+    else if (s.type === 'commands') viewCommands(s);
+  }
+  function svcSettings(s) {
+    const canDel = s.type === 'routine' || s.type === 'place';
+    return `<div class="card"><ul class="list">${hrow('settings', `<div class="title">Налаштування блоку</div><div class="meta">назва, колір${canDel ? ', видалення' : ''}</div>`,
+      `<form class="row" data-form="svc-settings" data-svc="${s.id}">
+        <label class="field full"><span>Назва блоку</span><input name="stitle" value="${esc(s.title)}" required maxlength="30" autocomplete="off"></label>
+        <div class="field full"><span>Колір</span><div class="swatches">${Object.entries(SVC_COLORS).map(([k, [bg, fg]]) =>
+          `<label title="${k}"><input type="radio" name="color" value="${k}" ${s.color === k ? 'checked' : ''}><span style="--bg:${bg};--fg:${fg}"></span></label>`).join('')}</div></div>
+        ${canDel ? editActions(`data-del-svc="${s.id}"`) : '<div class="hact"><button class="btn" type="submit">Зберегти</button></div>'}
+      </form>`)}</ul></div>`;
+  }
+  const productForm = (s, p) => `<form class="row" data-form="svc-product" data-svc="${s.id}" data-id="${p.id}">
+      <label class="field full"><span>Назва</span><input name="pname" value="${esc(p.name)}" required autocomplete="off"></label>
+      <label class="field full"><span>Для чого</span><input name="purpose" value="${esc(p.purpose)}" autocomplete="off"></label>
+      ${editActions(`data-del-product="${s.id}:${p.id}"`)}</form>`;
+  const logForm = (s, l, long) => `<form class="row" data-form="svc-log" data-svc="${s.id}" data-id="${l.id}">
+      <label class="field full"><span>Дата</span><input type="date" name="date" value="${l.date}" required></label>
+      <label class="field full"><span>Нотатка</span>${long ? `<textarea name="note" rows="3">${esc(l.note)}</textarea>` : `<input name="note" value="${esc(l.note)}" autocomplete="off">`}</label>
+      ${editActions(`data-del-svclog="${s.id}:${l.id}"`)}</form>`;
+
+  // --- регулярний догляд: засоби, як часто, дати ---
+  function viewRoutine(s) {
+    const st = svcStatus(s), u = s.every ? s.every.u : 'd';
+    const uopt = (v, l) => `<option value="${v}" ${u === v ? 'selected' : ''}>${l}</option>`;
+    const prods = s.products.map(p => hrow(p.id, `<div class="title">${esc(p.name)}</div>${p.purpose ? `<div class="meta">${esc(p.purpose)}</div>` : ''}`, productForm(s, p))).join('');
+    const hist = svcLog(s).map(l => hrow(l.id, `<div class="title">${fmtDate(l.date)}</div>${l.note ? `<div class="meta">${esc(l.note)}</div>` : ''}`, logForm(s, l))).join('');
+    app.innerHTML = svcHead(s) + `
+      <div class="card">${st.next
+        ? `<div class="stats"><div class="stat"><div class="v" style="${st.alert ? 'color:var(--critical)' : ''}">${st.alert ? '⚠ ' : ''}${st.text}</div><div class="l">наступного разу ${fmtDate(st.next)} · ${everyText(s.every)}</div></div></div>
+           <button class="ghost" data-cal="svc:${s.id}">${icon('cal')}Додати в календар</button>`
+        : `<div class="muted">${s.every ? 'Запишіть першу дату — і тут з’явиться наступна.' : 'Вкажіть, як часто це робити, — і тут з’явиться наступна дата.'}</div>`}</div>
+      <div class="card"><h2>Як часто</h2>
+        <form class="row" data-form="svc-every" data-svc="${s.id}">
+          <label class="field"><span>Кожні</span><input name="n" type="number" min="1" max="365" value="${s.every ? s.every.n : ''}" placeholder="—"></label>
+          <label class="field"><span>Одиниця</span><select name="u">${uopt('d', 'днів')}${uopt('w', 'тижнів')}${uopt('m', 'місяців')}</select></label>
+          <button class="btn" type="submit">Зберегти</button>
+        </form></div>
+      <div class="card"><h2>Мої засоби</h2>${prods ? `<ul class="list" style="margin-bottom:12px">${prods}</ul>` : ''}
+        <form class="row" data-form="svc-product" data-svc="${s.id}">
+          <label class="field"><span>Назва</span><input name="pname" required autocomplete="off" placeholder="шампунь, паста, лосьйон"></label>
+          <label class="field"><span>Для чого</span><input name="purpose" autocomplete="off" placeholder="для цуценят, від запаху"></label>
+          <button class="btn" type="submit">Додати</button></form></div>
+      <div class="card"><h2>Дати</h2>
+        <form class="row" data-form="svc-log" data-svc="${s.id}">
+          <label class="field"><span>Дата</span><input type="date" name="date" value="${todayStr()}" max="${todayStr()}" required></label>
+          <label class="field"><span>Нотатка</span><input name="note" autocomplete="off" placeholder="необов’язково"></label>
+          <button class="btn" type="submit">Записати</button></form>
+        ${hist ? `<ul class="list" style="margin-top:12px">${hist}</ul>` : ''}</div>
+      ${svcSettings(s)}`;
+  }
+
+  // --- місце або спеціаліст: контакти, візити ---
+  function viewPlace(s) {
+    const i = s.info || blankInfo(), empty = !i.name && !i.phone && !i.address && !i.note, editing = empty || openId === 'info';
+    const hist = svcLog(s).map(l => hrow(l.id, `<div class="title">${fmtDate(l.date)}</div>${l.note ? `<div class="meta">${esc(l.note.length > 80 ? l.note.slice(0, 80) + '…' : l.note)}</div>` : ''}`, logForm(s, l, true))).join('');
+    app.innerHTML = svcHead(s) + `
+      <div class="card">${editing ? `<h2>Контакти</h2>
+        <form class="row" data-form="svc-info" data-svc="${s.id}">
+          <label class="field full"><span>Назва або ім’я</span><input name="iname" value="${esc(i.name)}" autocomplete="off"></label>
+          <label class="field full"><span>Телефон</span><input name="phone" type="tel" inputmode="tel" data-phone value="${esc(i.phone ? fmtPhone(i.phone) : '')}" autocomplete="off" placeholder="+38 (0__) ___-__-__"></label>
+          <label class="field full"><span>Адреса</span><input name="address" value="${esc(i.address)}" autocomplete="off"></label>
+          <label class="field full"><span>Нотатка</span><textarea name="note" rows="2" placeholder="години роботи, ціни, ім’я майстра">${esc(i.note)}</textarea></label>
+          <div class="hact"><button class="btn" type="submit">Зберегти</button>${empty ? '' : '<button type="button" class="ghost" data-open="info">Скасувати</button>'}</div>
+        </form>` : `<div class="contact"><div class="c-main">
+          <div class="c-name">${esc(i.name) || esc(s.title)}</div>
+          ${i.phone ? `<div class="c-line">${esc(i.phone)}</div>` : ''}${i.address ? `<div class="c-line">${esc(i.address)}</div>` : ''}
+          ${i.note ? `<div class="c-line muted">${nl2br(i.note)}</div>` : ''}</div>
+          <div class="c-actions">${i.phone ? `<a class="btn" href="${telHref(i.phone)}">${icon('phone')}Подзвонити</a>` : ''}
+            ${i.address ? `<a class="ghost" href="${mapHref(i.address)}" target="_blank" rel="noopener">${icon('pin')}На мапі</a>` : ''}
+            <button class="ghost" data-open="info">${icon('edit')}Змінити</button></div></div>`}</div>
+      <div class="card"><h2>Візити</h2>
+        <form class="row" data-form="svc-log" data-svc="${s.id}">
+          <label class="field"><span>Дата</span><input type="date" name="date" value="${todayStr()}" required></label>
+          <label class="field full"><span>Нотатка</span><textarea name="note" rows="2" placeholder="що робили, що порадили"></textarea></label>
+          <button class="btn" type="submit">Записати</button></form>
+        ${hist ? `<ul class="list" style="margin-top:12px">${hist}</ul>` : ''}</div>
+      ${svcSettings(s)}`;
+  }
+
+  // --- лікування: курси з відмітками прийомів ---
+  function courseForm(s, c) {
+    return `<form class="row" data-form="course" data-svc="${s.id}" ${c ? `data-id="${c.id}"` : ''}>
+      <label class="field full"><span>Препарат</span><input name="drug" value="${esc(c ? c.drug : '')}" required autocomplete="off" placeholder="назва ліків"></label>
+      <label class="field full"><span>Для чого</span><input name="purpose" value="${esc(c ? c.purpose : '')}" autocomplete="off" placeholder="наприклад, від кашлю"></label>
+      <label class="field"><span>Доза за раз</span><input name="dose" value="${esc(c ? c.dose : '')}" autocomplete="off" placeholder="½ таблетки, 2 мл"></label>
+      <label class="field"><span>Разів на день</span><input name="perDay" type="number" min="1" max="6" value="${c ? c.perDay : ''}" required placeholder="2"></label>
+      <label class="field"><span>Початок</span><input type="date" name="start" value="${c ? c.start : todayStr()}" required></label>
+      <label class="field"><span>Скільки днів</span><input name="days" type="number" min="1" max="365" value="${c && c.days ? c.days : ''}" placeholder="7"></label>
+      <label class="field full"><span>Нотатка (необов’язково)</span><input name="note" value="${esc(c ? c.note : '')}" autocomplete="off" placeholder="до чи після їжі, хто призначив"></label>
+      ${c ? editActions(`data-del-course="${s.id}:${c.id}"`) : '<button class="btn" type="submit">Додати курс</button>'}
+    </form>`;
+  }
+  function viewTreatment(s) {
+    const today = todayStr();
+    const cards = s.courses.filter(courseActive).map(c => {
+      const k = courseDay(c), per = Math.max(1, c.perDay || 1), taken = (c.taken && c.taken[today]) || 0;
+      const doses = Array.from({ length: per }, (_, i) => `<button type="button" class="dose${i < taken ? ' on' : ''}" data-dose="${s.id}:${c.id}:${i}" aria-label="Прийом ${i + 1}${i < taken ? ', відмічено' : ''}">${i < taken ? icon('check') : i + 1}</button>`).join('');
+      return `<div class="card course">
+        ${c.purpose ? `<div class="c-role">${esc(c.purpose)}</div>` : ''}
+        <div class="c-name">${esc(c.drug)}</div>
+        <div class="c-line">${c.dose ? esc(c.dose) + ' · ' : ''}${per} ${plural(per, 'раз', 'рази', 'разів')} на день</div>
+        ${c.days ? `<div class="cmd-bar"><span style="width:${Math.round(k / c.days * 100)}%"></span></div><div class="meta">день ${k} з ${c.days} · до ${fmtDate(addDays(c.start, c.days - 1))}</div>`
+          : `<div class="meta">з ${fmtDate(c.start)}, без кінцевої дати</div>`}
+        <div class="doses"><span class="muted">Сьогодні:</span>${doses}</div>
+        ${c.note ? `<div class="c-line muted" style="margin-top:8px">${nl2br(c.note)}</div>` : ''}
+      </div>`;
+    }).join('');
+    const all = [...s.courses].sort((a, b) => b.start.localeCompare(a.start)).map(c => {
+      const st = courseActive(c) ? 'зараз' : courseDay(c) === 0 ? 'ще не почався' : 'завершено';
+      return hrow(c.id, `<div class="title">${esc(c.drug)}</div><div class="meta">з ${fmtDate(c.start)}${c.days ? ', ' + c.days + ' ' + plural(c.days, 'день', 'дні', 'днів') : ''} · ${st}</div>`, courseForm(s, c));
+    }).join('');
+    app.innerHTML = svcHead(s) + `
+      ${cards || `<div class="card empty-art">${ART.sleepy}<span>Зараз немає активних курсів</span></div>`}
+      <div class="card"><h2>Новий курс</h2>${courseForm(s, null)}</div>
+      ${all ? `<div class="card"><h2>Усі курси</h2><ul class="list">${all}</ul></div>` : ''}
+      ${svcSettings(s)}`;
+  }
+
+  // --- команди: прогрес ---
+  const lvlPick = l => `<div class="lvl-pick">${LEVELS.map((t, i) => `<label><input type="radio" name="level" value="${i}" ${i === l ? 'checked' : ''}><span>${t}</span></label>`).join('')}</div>`;
+  function viewCommands(s) {
+    const n = s.items.length, k = s.items.filter(c => c.level >= 4).length;
+    const avg = n ? Math.round(s.items.reduce((a, c) => a + pct(c.level), 0) / n) : 0;
+    const [bg, fg] = svcColor(s);
+    // колір кільця за рівнем: від світло-червоного до зеленого
+    const RING = ['#ec7468', '#ef9a4c', '#cfa52a', '#86b84a', '#3d9e5f'];
+    const ring = (v, col) => { const C = 2 * Math.PI * 30; return `<svg class="ring" viewBox="0 0 72 72" aria-hidden="true">
+        <circle cx="36" cy="36" r="30" stroke="rgba(255,255,255,.85)"/><circle cx="36" cy="36" r="30" stroke="${col}"
+        stroke-dasharray="${(C * v / 100).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 36 36)"/></svg><span class="ring-v" style="color:${col}">${v}%</span>`; };
+    const editor = c => `<div class="cmd-edit"><form class="row" data-form="cmd" data-svc="${s.id}" data-id="${c.id}">
+        <label class="field full"><span>Команда</span><input name="cname" value="${esc(c.name)}" required autocomplete="off"></label>
+        <div class="field full"><span>Наскільки вивчила</span>${lvlPick(c.level)}</div>
+        <label class="field full"><span>Нотатка</span><input name="note" value="${esc(c.note)}" autocomplete="off" placeholder="що виходить, що ні"></label>
+        ${editActions(`data-del-cmd="${s.id}:${c.id}"`)}</form></div>`;
+    const oi = s.items.findIndex(c => c.id === openId), after = oi < 0 ? -1 : (oi % 2 ? oi : Math.min(oi + 1, n - 1));
+    const tiles = s.items.map((c, i) => `<button class="cmd-tile${c.id === openId ? ' open' : ''}" data-open="${c.id}" style="--bg:${bg};--fg:${fg}" aria-expanded="${c.id === openId}">
+        <span class="ring-wrap">${ring(pct(c.level), RING[c.level])}</span><span class="cmd-name">${esc(c.name)}</span><span class="cmd-lvl">${LEVELS[c.level]}</span></button>`
+      + (i === after ? editor(s.items[oi]) : '')).join('');
+    app.innerHTML = svcHead(s) + `
+      ${n ? `<div class="card"><div class="stats"><div class="stat"><div class="v">${k} з ${n}</div><div class="l">команд знає</div></div>
+        <div class="stat"><div class="v">${avg}%</div><div class="l">загальний прогрес</div></div></div><div class="cmd-bar big"><span style="width:${avg}%"></span></div></div>` : ''}
+      <div class="card"><h2>Нова команда</h2>
+        <form class="row" data-form="cmd" data-svc="${s.id}">
+          <label class="field"><span>Назва</span><input name="cname" required autocomplete="off" placeholder="Сидіти, Лежати, До мене"></label>
+          <button class="btn" type="submit">Додати</button></form></div>
+      ${n ? `<section class="cmd-grid">${tiles}</section>
+        <div class="muted" style="font-size:12px;margin:8px 4px 14px">Натисніть на команду, щоб змінити прогрес.</div>`
+        : `<div class="card empty-art">${ART.sleepy}<span>Команд поки немає</span></div>`}
+      ${svcSettings(s)}`;
+  }
+
+  // --- новий блок ---
+  function viewSvcNew() {
+    app.innerHTML = backBar('Новий пункт', '#services') + `
+      <form class="card row" data-form="svc-new">
+        <label class="field full"><span>Назва</span><input name="stitle" required maxlength="30" autocomplete="off" placeholder="наприклад, Розчісування"></label>
+        <div class="field full"><span>Що в ньому буде</span>
+          <label class="radio-card"><input type="radio" name="type" value="routine" checked><span><b>Регулярний догляд</b><br><span class="muted">мої засоби, як часто, дати</span></span></label>
+          <label class="radio-card"><input type="radio" name="type" value="place"><span><b>Місце або спеціаліст</b><br><span class="muted">адреса, телефон, візити й нотатки</span></span></label>
+        </div>
+        <button class="btn" type="submit">Створити</button>
+      </form>`;
+  }
+
+  // ================= КАЛЕНДАР =================
+  function calendarFor(key) {
+    const [kind, id] = key.split(':');
+    if (kind === 'care') {
+      const st = careStatus(id);
+      if (st.next) addToCalendar(`${CATS[id].label} (${st.last.name})`, st.next, `Минулого разу: ${fmtDate(st.last.date)}, ${st.last.name}.`);
+    }
+    if (kind === 'svc') {
+      const s = db.services.find(x => x.id === id), st = s && svcStatus(s);
+      if (st && st.next) addToCalendar(s.title, st.next, `Минулого разу: ${fmtDate(st.last.date)}. ${everyText(s.every)}.`);
+    }
+  }
+  function addToCalendar(title, date, desc) {
+    const e = t => String(t).replace(/\\/g, '\\\\').replace(/[,;]/g, m => '\\' + m).replace(/\n/g, '\\n');
+    const summary = (db.pet.name ? db.pet.name + ': ' : '') + title;
+    const stamp = new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d+/, '');
+    const ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//My Pet//UK', 'CALSCALE:GREGORIAN', 'BEGIN:VEVENT',
+      `UID:${uid()}@my-pet`, `DTSTAMP:${stamp}`,
+      `DTSTART;VALUE=DATE:${date.replace(/-/g, '')}`, `DTEND;VALUE=DATE:${addDays(date, 1).replace(/-/g, '')}`,
+      `SUMMARY:${e(summary)}`, `DESCRIPTION:${e(desc)}`,
+      // нагадування напередодні о 10:00
+      'BEGIN:VALARM', 'ACTION:DISPLAY', `DESCRIPTION:${e(summary)}`, 'TRIGGER:-PT14H', 'END:VALARM',
+      'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([ics], { type: 'text/calendar' }));
+    a.download = `my-pet-${date}.ics`;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+    toast('Відкрийте файл, щоб додати в календар');
+    return ics;
+  }
+
+  // ================= КАРТКА ДЛЯ ВЕТЕРИНАРА =================
+  const treatSvc = () => db.services.find(s => s.type === 'treatment');
+  // для картки: остання обробка по кожному пункту і поточні курси (або останній)
+  const latestCare = () => Object.keys(CATS).map(cat => ({ cat, ...careStatus(cat) })).filter(x => x.last);
+  function cardCourses() {
+    const tr = treatSvc(); if (!tr || !tr.courses.length) return [];
+    const act = tr.courses.filter(courseActive);
+    return act.length ? act : [[...tr.courses].sort((a, b) => b.start.localeCompare(a.start))[0]];
+  }
+  function viewVetCard() {
+    const p = db.pet, w = sortedMeasure('weight'), h = sortedMeasure('height'), lw = w[w.length - 1], lh = h[h.length - 1];
+    const row = (l, v) => v ? `<tr><th>${l}</th><td>${v}</td></tr>` : '';
+    const sexT = p.sex === 'f' ? 'дівчинка' : p.sex === 'm' ? 'хлопчик' : '';
+    const ev = latestCare().map(x => `<tr><th>${CATS[x.cat].label}</th><td>${fmtDate(x.last.date)}<div class="muted">${esc(x.last.name)}</div></td>
+      <td>${x.next ? fmtDate(x.next) : '—'}</td></tr>`).join('');
+    const courses = cardCourses();
+    const food = sortedFood()[0];
+    app.innerHTML = backBar('Картка для ветеринара', '#contacts') + `
+      <div class="row no-print" style="margin-bottom:14px">
+        <button class="btn" data-action="print">${icon('printer')}Друк / PDF</button>
+        <button class="ghost" data-action="share-card">${icon('share')}Поділитися</button>
+      </div>
+      <div class="card vc"><h2>${esc(p.name) || 'Улюбленець'}</h2><table class="vc-table">
+        ${row('Стать', sexT)}${row('Порода', esc(p.breed))}
+        ${row('Дата народження', p.birth ? `${fmtDate(p.birth)} (${ageText(p.birth)})` : '')}
+        ${row('Чіп', p.chip ? esc(p.chip) + (p.chipDate ? ` · від ${fmtDate(p.chipDate)}` : '') : '')}
+        ${row('Вага', lw ? `${fmtNum(lw.v)} кг (${fmtDate(lw.date)})` : '')}${row('Зріст у холці', lh ? `${fmtNum(lh.v)} см (${fmtDate(lh.date)})` : '')}
+      </table></div>
+      ${p.features ? `<div class="card vc vc-alert"><h2>Особливості</h2><div class="note-text">${nl2br(p.features)}</div></div>` : ''}
+      <div class="card vc"><h2>Щеплення та обробки</h2>${ev ? `<table class="vc-table"><thead><tr><th></th><th>Остання</th><th>Наступна</th></tr></thead><tbody>${ev}</tbody></table>` : '<div class="muted">Записів немає</div>'}</div>
+      ${courses.length ? `<div class="card vc"><h2>Лікування</h2><table class="vc-table"><tbody>${courses.map(c => `<tr><td>${fmtDate(c.start)}${c.days ? `<div class="muted">${c.days} ${plural(c.days, 'день', 'дні', 'днів')}</div>` : ''}</td>
+        <td>${esc(c.drug)}${c.purpose ? `<div class="muted">${esc(c.purpose)}</div>` : ''}</td><td>${c.dose ? esc(c.dose) + ', ' : ''}${c.perDay} р/день</td></tr>`).join('')}</tbody></table></div>` : ''}
+      ${food ? `<div class="card vc"><h2>Харчування</h2><div>${esc(food.name)}</div><div class="muted">${foodLine(food)}, з ${fmtDate(food.date)}</div></div>` : ''}
+      <div class="muted" style="text-align:center;font-size:12px">Складено ${fmtDate(todayStr())}</div>`;
+  }
+  function vetCardText() {
+    const p = db.pet, L = [];
+    L.push(`${p.name || 'Улюбленець'}${p.breed ? ', ' + p.breed : ''}`);
+    if (p.sex) L.push('Стать: ' + (p.sex === 'f' ? 'дівчинка' : 'хлопчик'));
+    if (p.birth) L.push(`Дата народження: ${fmtDate(p.birth)} (${ageText(p.birth)})`);
+    if (p.chip) L.push(`Чіп: ${p.chip}${p.chipDate ? ', від ' + fmtDate(p.chipDate) : ''}`);
+    const w = sortedMeasure('weight').pop(); if (w) L.push(`Вага: ${fmtNum(w.v)} кг (${fmtDate(w.date)})`);
+    if (p.features) L.push('', 'Особливості:', p.features);
+    const ev = latestCare();
+    if (ev.length) { L.push('', 'Щеплення та обробки (останні):'); ev.forEach(x => L.push(`• ${CATS[x.cat].label}: ${fmtDate(x.last.date)} — ${x.last.name}${x.next ? ', наступна ' + fmtDate(x.next) : ''}`)); }
+    const cs = cardCourses();
+    if (cs.length) { L.push('', 'Лікування:'); cs.forEach(c => L.push(`• ${c.drug}${c.dose ? ', ' + c.dose : ''}, ${c.perDay} р/день, з ${fmtDate(c.start)}${c.days ? ', ' + c.days + ' дн.' : ''}${c.purpose ? ' — ' + c.purpose : ''}`)); }
+    const f = sortedFood()[0]; if (f) L.push('', `Харчування: ${f.name}, ${foodLine(f)}`);
+    return L.join('\n');
+  }
+  async function shareCard() {
+    const text = vetCardText();
+    if (navigator.share) {
+      try { await navigator.share({ title: `Картка: ${db.pet.name || 'улюбленець'}`, text }); } catch (e) { if (e.name !== 'AbortError') copyText(text); }
+    } else copyText(text);
+  }
+
   // ================= блоки на головній =================
   function homeMore() {
     const notes = sortedNotes(), lastN = notes[0], cur = sortedFood()[0];
@@ -1260,7 +1733,8 @@
     const list = eventsFor(cat);
     const names = [...new Set(db.events.filter(e => e.cats.some(x => CATS[x].kind === c.kind)).map(e => e.name))];
     const s = careStatus(cat);
-    const summary = s.next ? `<div class="stats"><div class="stat"><div class="v" style="${s.alert ? 'color:var(--critical)' : ''}">${s.alert ? '⚠ ' : ''}${s.text}</div><div class="l">наступного разу ${fmtDate(s.next)}</div></div></div>` : '';
+    const summary = s.next ? `<div class="stats"><div class="stat"><div class="v" style="${s.alert ? 'color:var(--critical)' : ''}">${s.alert ? '⚠ ' : ''}${s.text}</div><div class="l">наступного разу ${fmtDate(s.next)}</div></div></div>
+      <button class="ghost" data-cal="care:${cat}">${icon('cal')}Додати в календар</button>` : '';
     const hist = list.map(e => {
       const nx = nextOf(e);
       return hrow(e.id, `<div class="title">${esc(e.name)}</div>
@@ -1323,6 +1797,10 @@
     else if (view === 'contact-edit') viewContactEdit(arg);
     else if (view === 'food') viewFood();
     else if (view === 'sections') viewSections();
+    else if (view === 'services') viewServices();
+    else if (view === 'svc') viewSvc(arg);
+    else if (view === 'svc-new') viewSvcNew();
+    else if (view === 'vetcard') viewVetCard();
     else viewHome();
     document.title = (db.pet.name ? db.pet.name + ' · ' : '') + 'Мій хвостик';
     renderTabbar(view);
@@ -1330,7 +1808,8 @@
   const TABS = [
     { id: 'home', label: 'Головна', icon: 'paw', go: '#', views: ['', 'm', 'care'] },
     { id: 'food', label: 'Харчування', icon: 'bowl', go: '#food', views: ['food'] },
-    { id: 'contacts', label: 'Контакти', icon: 'phone', go: '#contacts', views: ['contacts', 'contact-edit'] },
+    { id: 'services', label: 'Сервіс', icon: 'grid', go: '#services', views: ['services', 'svc', 'svc-new'] },
+    { id: 'contacts', label: 'Контакти', icon: 'phone', go: '#contacts', views: ['contacts', 'contact-edit', 'vetcard'] },
     { id: 'notes', label: 'Блокнот', icon: 'note', go: '#notes', views: ['notes', 'note', 'note-edit', 'sections'] },
   ];
   function renderTabbar(view) {
@@ -1347,7 +1826,7 @@
   let rT; window.addEventListener('resize', () => { clearTimeout(rT); rT = setTimeout(() => { if (route()[0] === 'm') render(); }, 150); });
 
   // ---------- події ----------
-  app.addEventListener('click', ev => {
+  app.addEventListener('click', async ev => {
     const go = ev.target.closest('[data-go]');
     if (go) { location.hash = go.dataset.go; return; }
     const op = ev.target.closest('[data-open]');
@@ -1361,6 +1840,9 @@
       if (a === 'photo') photoFile.click();
       if (a === 'view-photo' && db.pet.photo) openViewer([db.pet.photo], 0);
       if (a === 'call') openCall();
+      if (a === 'copy-chip') copyText(db.pet.chip);
+      if (a === 'print') window.print();
+      if (a === 'share-card') shareCard();
       if (a === 'export') exportData();
       if (a === 'import') importFile.click();
       return;
@@ -1368,7 +1850,7 @@
     const dm = ev.target.closest('[data-del-measure]');
     if (dm) {
       const k = route()[1], p = db.measures[k].find(x => x.id === dm.dataset.delMeasure);
-      if (p && confirm(`Видалити замір ${fmtNum(p.v)} ${MEASURES[k].unit} від ${fmtDate(p.date)}?`)) {
+      if (p && await ask(`Видалити замір ${fmtNum(p.v)} ${MEASURES[k].unit} від ${fmtDate(p.date)}?`)) {
         db.measures[k] = db.measures[k].filter(x => x.id !== p.id); openId = null; save(); render(); toast('Видалено');
       }
       return;
@@ -1376,7 +1858,7 @@
     const de = ev.target.closest('[data-del-event]');
     if (de) {
       const e = db.events.find(x => x.id === de.dataset.delEvent);
-      if (e && confirm(`Видалити запис «${e.name}» від ${fmtDate(e.date)}?` + (e.cats.length > 1 ? ' Він зникне з усіх пунктів: ' + e.cats.map(x => CATS[x].label).join(', ') + '.' : ''))) {
+      if (e && await ask(`Видалити запис «${e.name}» від ${fmtDate(e.date)}?` + (e.cats.length > 1 ? ' Він зникне з усіх пунктів: ' + e.cats.map(x => CATS[x].label).join(', ') + '.' : ''))) {
         db.events = db.events.filter(x => x.id !== e.id); openId = null; save(); render(); toast('Видалено');
       }
       return;
@@ -1385,7 +1867,7 @@
     if (ds) {
       const s = db.sections.find(x => x.id === ds.dataset.delSection);
       const cnt = s ? db.notes.filter(n => n.tags.includes(s.id)).length : 0;
-      if (s && s.id !== 'visit' && confirm(`Видалити розділ «${s.label}»?` + (cnt ? ` Записи (${cnt}) залишаться, просто без цієї мітки.` : ''))) {
+      if (s && s.id !== 'visit' && await ask(`Видалити розділ «${s.label}»?` + (cnt ? ` Записи (${cnt}) залишаться, просто без цієї мітки.` : ''))) {
         db.sections = db.sections.filter(x => x !== s);
         db.notes.forEach(n => { n.tags = n.tags.filter(t => t !== s.id); });
         if (noteTag === s.id) noteTag = '';
@@ -1420,7 +1902,7 @@
   });
 
   // ---------- події: блокнот, контакти, харчування ----------
-  app.addEventListener('click', ev => {
+  app.addEventListener('click', async ev => {
     const tf = ev.target.closest('[data-tag-filter]');
     if (tf) { noteTag = tf.dataset.tagFilter; app.querySelectorAll('.fchip').forEach(b => b.classList.toggle('on', b === tf)); renderNoteList(); return; }
     if (ev.target.closest('[data-action="note-photo"]')) { notePhotoFile.click(); return; }
@@ -1429,21 +1911,89 @@
     const dn = ev.target.closest('[data-del-note]');
     if (dn) {
       const n = db.notes.find(x => x.id === dn.dataset.delNote);
-      if (n && confirm(`Видалити запис «${n.title}»?`)) { db.notes = db.notes.filter(x => x !== n); save(); location.hash = '#notes'; }
+      if (n && await ask(`Видалити запис «${n.title}»?`)) { db.notes = db.notes.filter(x => x !== n); save(); location.hash = '#notes'; }
       return;
     }
     const dc = ev.target.closest('[data-del-contact]');
     if (dc) {
       const c = db.contacts.find(x => x.id === dc.dataset.delContact);
-      if (c && confirm(`Видалити контакт «${c.name}»?`)) { db.contacts = db.contacts.filter(x => x !== c); save(); location.hash = '#contacts'; }
+      if (c && await ask(`Видалити контакт «${c.name}»?`)) { db.contacts = db.contacts.filter(x => x !== c); save(); location.hash = '#contacts'; }
       return;
     }
     const df = ev.target.closest('[data-del-food]');
     if (df) {
       const f = db.food.find(x => x.id === df.dataset.delFood);
-      if (f && confirm(`Видалити запис про «${f.name}» від ${fmtDate(f.date)}?`)) { db.food = db.food.filter(x => x !== f); openId = null; save(); render(); toast('Видалено'); }
+      if (f && await ask(`Видалити запис про «${f.name}» від ${fmtDate(f.date)}?`)) { db.food = db.food.filter(x => x !== f); openId = null; save(); render(); toast('Видалено'); }
     }
   });
+  // ---------- події: сервіс, календар ----------
+  app.addEventListener('click', async ev => {
+    const cal = ev.target.closest('[data-cal]');
+    if (cal) { calendarFor(cal.dataset.cal); return; }
+    const dz = ev.target.closest('[data-dose]');
+    if (dz) {
+      const [sid, cid, i] = dz.dataset.dose.split(':'), s = db.services.find(x => x.id === sid), c = s && s.courses.find(x => x.id === cid);
+      if (c) { const t = todayStr(), cur = (c.taken = c.taken || {})[t] || 0, k = +i; c.taken[t] = k < cur ? k : k + 1; save(); render(); }
+      return;
+    }
+    const dp = ev.target.closest('[data-del-product],[data-del-svclog],[data-del-course],[data-del-cmd]');
+    if (dp) {
+      const [attr, key, what] = dp.dataset.delProduct ? ['delProduct', 'products', 'засіб'] : dp.dataset.delSvclog ? ['delSvclog', 'log', 'запис']
+        : dp.dataset.delCourse ? ['delCourse', 'courses', 'курс'] : ['delCmd', 'items', 'команду'];
+      const [sid, id] = dp.dataset[attr].split(':'), s = db.services.find(x => x.id === sid), it = s && s[key].find(x => x.id === id);
+      const label = it && (it.name || it.drug ? ` «${it.name || it.drug}»` : it.date ? ` від ${fmtDate(it.date)}` : '');
+      if (it && await ask(`Видалити ${what}${label}?`)) { s[key] = s[key].filter(x => x !== it); openId = null; save(); render(); toast('Видалено'); }
+      return;
+    }
+    const dsv = ev.target.closest('[data-del-svc]');
+    if (dsv) {
+      const s = db.services.find(x => x.id === dsv.dataset.delSvc);
+      if (s && await ask(`Видалити блок «${s.title}» разом з усіма його записами?`)) { db.services = db.services.filter(x => x !== s); save(); location.hash = '#services'; toast('Блок видалено'); }
+    }
+  });
+  app.addEventListener('submit', ev => {
+    const f = ev.target, E = f.elements, kind = f.dataset.form;
+    if (!kind || !(kind.startsWith('svc') || kind === 'course' || kind === 'cmd')) return;
+    ev.preventDefault();
+    if (kind === 'svc-new') {
+      const title = E.stitle.value.trim(); if (!title) return;
+      const type = E.type.value, keys = Object.keys(SVC_COLORS), id = 's' + uid();
+      db.services.push(type === 'place'
+        ? { id, type, title, icon: 'pin', color: keys[db.services.length % keys.length], info: blankInfo(), log: [] }
+        : { id, type: 'routine', title, icon: 'paw', color: keys[db.services.length % keys.length], every: null, products: [], log: [] });
+      save(); location.hash = '#svc/' + id; toast('Пункт створено'); return;
+    }
+    const s = db.services.find(x => x.id === f.dataset.svc); if (!s) return;
+    const old = list => f.dataset.id && list.find(x => x.id === f.dataset.id);
+    const put = (list, data) => { const o = old(list); if (o) Object.assign(o, data); else list.push({ id: uid(), ...data }); return o; };
+    let msg = 'Збережено';
+    if (kind === 'svc-every') { const n = parseInt(E.n.value, 10); s.every = n > 0 ? { n, u: E.u.value } : null; msg = s.every ? 'Збережено: ' + everyText(s.every) : 'Без повтору'; }
+    if (kind === 'svc-product') msg = put(s.products, { name: E.pname.value.trim(), purpose: E.purpose.value.trim() }) ? 'Зміни збережено' : 'Засіб додано';
+    if (kind === 'svc-log') msg = put(s.log, { date: E.date.value, note: E.note.value.trim() }) ? 'Зміни збережено' : 'Записано';
+    if (kind === 'svc-info') {
+      const pd = normDigits(E.phone.value);
+      if (pd && pd.length !== 12) { E.phone.setCustomValidity('Номер неповний. Формат: +38 (0XX) XXX-XX-XX'); E.phone.reportValidity(); E.phone.setCustomValidity(''); return; }
+      s.info = { name: E.iname.value.trim(), phone: fmtPhone(E.phone.value), address: E.address.value.trim(), note: E.note.value.trim() };
+    }
+    if (kind === 'svc-settings') { s.title = E.stitle.value.trim() || s.title; const c = f.querySelector('input[name="color"]:checked'); if (c) s.color = c.value; }
+    if (kind === 'course') {
+      const days = parseInt(E.days.value, 10);
+      const data = { drug: E.drug.value.trim(), purpose: E.purpose.value.trim(), dose: E.dose.value.trim(), perDay: Math.max(1, parseInt(E.perDay.value, 10) || 1),
+        start: E.start.value, days: days > 0 ? days : 0, note: E.note.value.trim() };
+      const o = old(s.courses);
+      if (o) Object.assign(o, data); else s.courses.push({ id: uid(), taken: {}, ...data });
+      msg = o ? 'Зміни збережено' : 'Курс додано';
+    }
+    if (kind === 'cmd') {
+      const lv = f.querySelector('input[name="level"]:checked');
+      const data = { name: E.cname.value.trim(), note: E.note ? E.note.value.trim() : '', level: lv ? +lv.value : 0 };
+      const o = old(s.items);
+      if (o) Object.assign(o, data, { updated: todayStr() }); else s.items.push({ id: uid(), updated: todayStr(), ...data });
+      msg = o ? 'Прогрес збережено' : 'Команду додано';
+    }
+    openId = null; save(); render(); toast(msg);
+  });
+
   app.addEventListener('keydown', ev => {
     if (ev.target.matches && ev.target.matches('input[data-phone]') && ev.key.length === 1 && !ev.ctrlKey && !ev.metaKey && !/[\d+()\- ]/.test(ev.key)) ev.preventDefault();
   });
@@ -1515,13 +2065,15 @@
   const petDialog = document.getElementById('petDialog'), petForm = document.getElementById('petForm');
   function openProfile() {
     const p = db.pet;
+    petForm.elements.breed.value = p.breed || ''; petForm.elements.features.value = p.features || '';
     petForm.elements.name.value = p.name; petForm.sex.value = p.sex; petForm.birth.value = p.birth; petForm.chip.value = p.chip; petForm.chipDate.value = p.chipDate || ''; petForm.chipDate.max = todayStr();
     petForm.birth.max = todayStr();
     petDialog.showModal();
   }
   petDialog.addEventListener('close', () => {
     if (petDialog.returnValue !== 'save') return;
-    Object.assign(db.pet, { name: petForm.elements.name.value.trim(), sex: petForm.sex.value, birth: petForm.birth.value, chip: petForm.chip.value.trim(), chipDate: petForm.chipDate.value });
+    Object.assign(db.pet, { name: petForm.elements.name.value.trim(), sex: petForm.sex.value, birth: petForm.birth.value, chip: petForm.chip.value.trim(), chipDate: petForm.chipDate.value,
+      breed: petForm.elements.breed.value.trim(), features: petForm.elements.features.value.trim() });
     save(); render();
   });
   document.getElementById('photoChange').onclick = () => photoFile.click();
@@ -1586,6 +2138,19 @@
       }
     } catch (e) {}
   })();
+  // власне вікно підтвердження: працює однаково всюди, на відміну від await ask()
+  const askDialog = document.getElementById('askDialog');
+  function ask(text, okText = 'Видалити') {
+    return new Promise(res => {
+      document.getElementById('askText').textContent = text;
+      const ok = document.getElementById('askOk'); ok.textContent = okText; ok.classList.toggle('danger-btn', okText === 'Видалити');
+      askDialog.returnValue = '';
+      askDialog.addEventListener('close', () => res(askDialog.returnValue === 'ok'), { once: true });
+      askDialog.showModal(); document.getElementById('askCancel').focus();
+    });
+  }
+  askDialog.addEventListener('click', e => { if (e.target === askDialog) askDialog.close('cancel'); });
+
   const importFile = document.getElementById('importFile');
   importFile.onchange = async () => {
     const f = importFile.files[0]; importFile.value = '';
@@ -1593,8 +2158,8 @@
     try {
       const d = JSON.parse(await f.text());
       if (!d.pet || !d.measures || !Array.isArray(d.events)) throw 0;
-      if (confirm('Замінити поточні дані даними з файлу?')) { db = migrate(d); save(); rebuildTags(); render(); }
-    } catch (e) { alert('Це не файл копії «Мій хвостик».'); }
+      if (await ask('Замінити поточні дані даними з файлу?', 'Замінити')) { db = migrate(d); save(); rebuildTags(); render(); }
+    } catch (e) { toast('Це не файл копії «Мій хвостик»'); }
   };
 
   render();

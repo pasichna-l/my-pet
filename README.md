@@ -17,6 +17,9 @@ The interface is in Ukrainian.
 - **Nutrition** — current food and portion (times × grams = daily total) with a change history.
 - **Editable history** — tap any record (measurement, treatment, food change) to expand it, edit it or delete it; delete is only available inside the expanded record.
 - **Photos** — crop with drag, pinch or slider zoom (round crop for the profile photo, aspect presets for notes); tap a photo to view it full screen and swipe between photos.
+- **Services** — tiles for bathing, teeth and ear cleaning (my products, how often, dates with the next due date), groomer and dog trainer (contacts, call/map buttons, visits with notes), treatment courses with daily dose check-offs, training commands with progress levels, and custom items.
+- **Calendar reminders** — add any next due date to the phone calendar as an .ics event with a reminder the day before.
+- **Vet card** — one page with the profile, breed, chip, special notes (allergies etc.), vaccines, treatments, weight and food; print / save as PDF or share as text.
 - **Data safety** — everything is stored on the device; the app requests persistent storage, reminds you weekly to save a backup and exports a JSON file through the share sheet (iCloud Drive / Google Drive). Backups can be imported back.
 - **Works offline** — a service worker caches the app; installable to the home screen on iOS and Android.
 
