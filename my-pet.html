@@ -1,0 +1,1304 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Мій хвостик</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Мій хвостик">
+<meta name="theme-color" content="#fdeef0">
+<style>
+  :root {
+    color-scheme: light;
+    --bg: #fdeef0;
+    --surface-1: #ffffff;
+    --surface-2: #f6f2fb;
+    --border: #efe6f0;
+    --text-primary: #2a2340;
+    --text-secondary: #8a83a0;
+    --grid: #efeaf5;
+    --series-1: #5b3fa8;
+    --accent: #5b3fa8;
+    --accent-2: #7a5cd0;
+    --hero: #7f62d1;
+    --accent-ink: #ffffff;
+    --yellow: #ffd65a;
+    --yellow-soft: #fff4cc;
+    --pink: #f7a8b5;
+    --pink-soft: #ffe3e8;
+    --lilac-soft: #ece6fb;
+    --critical: #d6304a;
+    --critical-bg: #ffe0e4;
+    --good: #2e7d32;
+    --radius: 24px;
+    --shadow: 0 10px 30px rgba(91, 63, 168, .10);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text-primary);
+    font: 15px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom);
+    -webkit-tap-highlight-color: transparent;
+  }
+  .wrap { max-width: 520px; margin: 0 auto; padding: 14px 16px 24px; }
+  svg.ic { width: 22px; height: 22px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  svg.ic.filled { fill: currentColor; stroke: none; }
+  button { font: inherit; color: inherit; }
+
+  /* верхня панель */
+  .top { display: flex; align-items: center; gap: 10px; margin: 2px 0 14px; }
+  .top h1 { margin: 0; font-size: 22px; letter-spacing: -.2px; flex: 1; }
+  .logo { width: 38px; height: 38px; border-radius: 12px; background: var(--accent); color: var(--accent-ink); display: grid; place-items: center; }
+  .icon-btn { border: 1px solid var(--border); background: var(--surface-1); border-radius: 12px; width: 40px; height: 40px; display: grid; place-items: center; cursor: pointer; }
+  .back { border: 0; background: transparent; display: flex; align-items: center; gap: 4px; padding: 6px 8px 6px 0; cursor: pointer; color: var(--accent); font-weight: 600; }
+
+  .card { background: var(--surface-1); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; margin-bottom: 14px; }
+  .card h2 { margin: 0 0 12px; font-size: 17px; }
+  .muted { color: var(--text-secondary); }
+
+  /* профіль */
+  .profile { display: grid; grid-template-columns: auto 1fr; gap: 16px; align-items: center; }
+  .who { display: flex; flex-direction: column; align-items: center; text-align: center; min-width: 108px; }
+  .photo { width: 96px; height: 96px; border-radius: 50%; border: 0; padding: 0; overflow: hidden; cursor: pointer;
+           background: var(--surface-2); color: var(--text-secondary); display: grid; place-items: center; }
+  .photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .photo .ph { display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 11px; }
+  .photo .ph svg { width: 30px; height: 30px; }
+  .who .name { font-size: 20px; font-weight: 700; margin-top: 8px; }
+  .who .sex { font-size: 13px; color: var(--text-secondary); }
+  .facts { margin: 0; display: grid; gap: 10px; }
+  .facts dt { font-size: 12px; color: var(--text-secondary); }
+  .facts dd { margin: 0; font-weight: 600; overflow-wrap: anywhere; }
+
+  /* плитки */
+  .tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 14px; }
+  .tile { text-align: left; background: var(--surface-1); border: 1px solid var(--border); border-radius: var(--radius);
+          padding: 14px; cursor: pointer; display: flex; flex-direction: column; min-height: 150px; }
+  .tile:hover { border-color: var(--accent); }
+  .tile-head { display: flex; align-items: center; gap: 6px; color: var(--text-secondary); font-size: 14px; }
+  .tile-head svg { width: 18px; height: 18px; }
+  .tile-val { font-size: 30px; font-weight: 700; margin-top: 6px; letter-spacing: -.5px; }
+  .tile-val span { font-size: 15px; font-weight: 500; color: var(--text-secondary); }
+  .tile-sub { font-size: 12px; color: var(--text-secondary); }
+  .spark { margin-top: auto; padding-top: 8px; }
+  .spark svg { display: block; width: 100%; height: 36px; overflow: visible; }
+
+  /* догляд */
+  .care { list-style: none; margin: 0; padding: 0; }
+  .care li + li { margin-top: 8px; }
+  .care-row { width: 100%; display: flex; align-items: center; gap: 12px; text-align: left; cursor: pointer;
+              border: 1px solid var(--border); background: var(--surface-1); border-radius: 14px; padding: 10px 12px; }
+  .care-row:hover { border-color: var(--accent); }
+  .care-row.alert { border-color: var(--critical); background: var(--critical-bg); }
+  .care-ic { width: 40px; height: 40px; border-radius: 12px; background: var(--surface-2); display: grid; place-items: center; flex: none; }
+  .care-row.alert .care-ic { color: var(--critical); background: var(--surface-1); }
+  .care-main { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+  .care-name { font-weight: 600; }
+  .care-meta { font-size: 12px; color: var(--text-secondary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .care-days { font-size: 13px; font-weight: 600; white-space: nowrap; text-align: right; }
+  .care-row.alert .care-days { color: var(--critical); }
+  .care-days.none { color: var(--text-secondary); font-weight: 500; }
+  .group-label { font-size: 12px; color: var(--text-secondary); margin: 14px 0 6px; text-transform: uppercase; letter-spacing: .4px; }
+  .group-label:first-of-type { margin-top: 0; }
+
+  /* форми */
+  .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: flex-end; }
+  .field { display: flex; flex-direction: column; gap: 4px; flex: 1 1 140px; min-width: 0; }
+  .field.full { flex-basis: 100%; }
+  .field > span { font-size: 13px; color: var(--text-secondary); }
+  input, select { font: inherit; color: var(--text-primary); background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 10px 11px; width: 100%; }
+  input:focus, select:focus { outline: 2px solid var(--accent); outline-offset: -1px; }
+  .btn { border: 0; border-radius: 12px; padding: 11px 18px; cursor: pointer; background: var(--accent); color: var(--accent-ink); font-weight: 600; }
+  .ghost { border: 1px solid var(--border); border-radius: 12px; padding: 9px 13px; background: transparent; cursor: pointer; }
+  .checks { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chk { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--border); border-radius: 999px; padding: 6px 11px; cursor: pointer; font-size: 14px; }
+  .chk input { width: auto; margin: 0; accent-color: var(--accent); }
+  .chk:has(input:checked) { border-color: var(--accent); }
+  .preview { flex-basis: 100%; font-size: 13px; color: var(--text-secondary); }
+  .note { font-size: 13px; color: var(--text-secondary); background: var(--surface-2); border-radius: 12px; padding: 10px 12px; margin-bottom: 14px; }
+
+  /* списки */
+  .list { list-style: none; margin: 0; padding: 0; }
+  .list li { display: flex; align-items: center; gap: 10px; padding: 10px 0; border-top: 1px solid var(--border); }
+  .list li:first-child { border-top: 0; }
+  .list .main { flex: 1; min-width: 0; }
+  .list .title { font-weight: 600; overflow-wrap: anywhere; }
+  .list .meta { font-size: 13px; color: var(--text-secondary); }
+  .tag { display: inline-block; font-size: 11px; border: 1px solid var(--border); border-radius: 999px; padding: 1px 7px; margin: 3px 4px 0 0; color: var(--text-secondary); }
+  .del { border: 0; background: transparent; color: var(--text-secondary); cursor: pointer; font-size: 20px; line-height: 1; padding: 4px 9px; border-radius: 8px; }
+  .del:hover { color: var(--critical); background: var(--surface-2); }
+  .empty { color: var(--text-secondary); padding: 14px 0; text-align: center; }
+
+  /* графік */
+  .stats { display: flex; gap: 24px; flex-wrap: wrap; margin-bottom: 8px; }
+  .stat .v { font-size: 26px; font-weight: 700; }
+  .stat .l { font-size: 13px; color: var(--text-secondary); }
+  .chart { position: relative; width: 100%; }
+  .chart svg { display: block; width: 100%; height: auto; overflow: visible; }
+  .chart .axis text { fill: var(--text-secondary); font-size: 11px; }
+  .tip { position: absolute; pointer-events: none; background: var(--surface-1); border: 1px solid var(--border); border-radius: 10px;
+         padding: 6px 10px; font-size: 13px; box-shadow: 0 4px 16px rgba(0,0,0,.12); white-space: nowrap; display: none; transform: translate(-50%, -100%); }
+  .tip b { font-size: 15px; }
+
+  footer { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin-top: 6px; }
+  footer .ghost { font-size: 13px; }
+  dialog { border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface-1); color: var(--text-primary); padding: 18px; width: min(440px, 92vw); }
+  dialog::backdrop { background: rgba(0,0,0,.45); }
+  .hidden { display: none !important; }
+
+  /* ===== тема «як на скріні» ===== */
+  body {
+    font-family: "Nunito", "Segoe UI Rounded", "Arial Rounded MT Bold", system-ui, -apple-system, "Segoe UI", sans-serif;
+    background:
+      radial-gradient(circle at -40px 120px, #f6b7c2 0 90px, transparent 91px),
+      radial-gradient(circle at calc(100% + 30px) 70%, #c9b8f2 0 80px, transparent 81px),
+      radial-gradient(circle at 15% 100%, #ffe08a 0 60px, transparent 61px),
+      var(--bg);
+    background-attachment: fixed;
+  }
+  .card { border: 0; box-shadow: var(--shadow); }
+  .logo { background: var(--accent); border-radius: 14px; }
+  .icon-btn { border: 0; box-shadow: var(--shadow); border-radius: 14px; }
+  .top h1 { font-weight: 800; }
+
+  /* картка улюбленця */
+  .hero { background: var(--surface-1); border-radius: 28px; box-shadow: var(--shadow); overflow: hidden; margin-bottom: 14px; }
+  .hero-top { position: relative; background: var(--hero); color: #fff; min-height: 190px; padding: 22px 20px; display: flex; align-items: flex-end; overflow: hidden; }
+  .hero-top .decor { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+  .hero-name { position: relative; z-index: 1; flex: 1; min-width: 0; }
+  .hero-name .name { font-size: 34px; font-weight: 800; line-height: 1.1; overflow-wrap: anywhere; }
+  .sex-chip { display: inline-flex; align-items: center; gap: 5px; margin-top: 8px; font-size: 13px; font-weight: 700;
+              background: rgba(255,255,255,.18); padding: 4px 10px; border-radius: 999px; }
+  .hero .photo { position: relative; z-index: 1; width: 132px; height: 132px; border: 4px solid #fff; background: #fff6ec;
+                 box-shadow: 0 8px 24px rgba(0,0,0,.18); flex: none; }
+  .hero .photo .ph { width: 100%; height: 100%; display: grid; place-items: center; }
+  .hero .photo .ph svg { width: 100%; height: 100%; }
+  .photo-hint { position: absolute; z-index: 2; right: 16px; bottom: 14px; font-size: 11px; font-weight: 700; color: var(--accent);
+                background: #fff; padding: 3px 8px; border-radius: 999px; box-shadow: 0 2px 8px rgba(0,0,0,.15); }
+  .hero-top { align-items: center; gap: 16px; }
+  .hero .who { position: relative; z-index: 1; min-width: 0; flex: 0 0 auto; max-width: 48%; }
+  .hero .who .name { font-size: 26px; font-weight: 800; line-height: 1.1; margin-top: 10px; overflow-wrap: anywhere; }
+  .hero-facts { position: relative; z-index: 1; flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 10px; }
+  .fact { display: flex; align-items: center; gap: 10px; min-width: 0; background: rgba(255,255,255,.14); border-radius: 16px; padding: 8px 10px; }
+  .fact .fi { width: 34px; height: 34px; border-radius: 11px; display: grid; place-items: center; flex: none; }
+  .fact .fi svg { width: 19px; height: 19px; }
+  .fact .ft { min-width: 0; }
+  .fact .fl { font-size: 11px; color: rgba(255,255,255,.92); font-weight: 600; }
+  .fact .fv { font-weight: 800; font-size: 14px; overflow-wrap: anywhere; }
+  .fact .fv .muted { color: rgba(255,255,255,.9); font-weight: 600; }
+  .hero .photo { width: 116px; height: 116px; }
+  @media (max-width: 360px) { .hero .photo { width: 92px; height: 92px; } }
+  .fi.y { background: var(--yellow-soft); color: #c99500; }
+  .fi.p { background: var(--pink-soft); color: #d65a72; }
+  .fi.l { background: var(--lilac-soft); color: var(--accent); }
+
+  /* плитки */
+  .tile { border: 0; box-shadow: var(--shadow); position: relative; overflow: hidden; }
+  .tile.y { background: var(--yellow-soft); }
+  .tile.l { background: var(--lilac-soft); }
+  .tile:hover { border: 0; outline: 2px solid var(--accent); }
+  .tile-head { color: var(--text-primary); font-weight: 700; }
+  .tile-head .hi { width: 30px; height: 30px; border-radius: 10px; background: #fff; display: grid; place-items: center; color: var(--accent); }
+  .tile-val { font-weight: 800; }
+  .tile .bg-art { position: absolute; right: -10px; top: -8px; width: 70px; height: 70px; opacity: .5; pointer-events: none; }
+  .spark svg circle { stroke: currentColor; }
+  .tile.y .spark { color: var(--yellow-soft); }
+  .tile.l .spark { color: var(--lilac-soft); }
+
+  /* догляд */
+  .care-row { border: 0; background: var(--surface-2); border-radius: 18px; }
+  .care-row:hover { outline: 2px solid var(--accent); }
+  .care-ic { border-radius: 14px; }
+  .care-ic.y { background: var(--yellow-soft); color: #b98800; }
+  .care-ic.l { background: var(--lilac-soft); color: var(--accent); }
+  .care-row.alert { background: var(--critical-bg); outline: 2px solid var(--critical); }
+  .care-name { font-weight: 800; }
+  .care-hint { font-size: 12px; color: var(--text-secondary); font-weight: 600; }
+  .group-label { font-weight: 800; color: var(--accent); }
+  .section-title { display: flex; align-items: center; gap: 8px; }
+  .section-title svg { width: 28px; height: 28px; }
+  .btn { border-radius: 16px; box-shadow: 0 8px 18px rgba(91,63,168,.28); }
+  .ghost { background: var(--surface-1); border: 0; box-shadow: var(--shadow); }
+  input, select { background: var(--surface-2); border-color: transparent; }
+  .note { background: var(--yellow-soft); color: #6e5a1e; display: flex; gap: 10px; align-items: flex-start; }
+  .note svg { width: 34px; height: 34px; flex: none; }
+  .empty-art { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 10px 0; color: var(--text-secondary); }
+  .empty-art svg { width: 130px; height: 87px; }
+  .card.empty-art { text-align: center; }
+
+  /* ===== блокнот, контакти, харчування ===== */
+  textarea { font: inherit; color: var(--text-primary); background: var(--surface-2); border: 1px solid transparent; border-radius: 12px; padding: 10px 11px; width: 100%; resize: vertical; }
+  textarea:focus { outline: 2px solid var(--accent); outline-offset: -1px; }
+  .btn, .ghost { display: inline-flex; align-items: center; justify-content: center; gap: 6px; text-decoration: none; }
+  .btn svg, .ghost svg { width: 18px; height: 18px; }
+  .ghost { color: var(--text-primary); }
+  .ghost.danger { color: var(--critical); }
+  .link { border: 0; background: none; color: var(--accent); font-weight: 700; cursor: pointer; padding: 4px 0; }
+  .top .call-top { background: var(--accent); color: #fff; text-decoration: none; }
+
+  .more-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 14px; }
+  .more-card { text-align: left; border: 0; border-radius: var(--radius); padding: 14px; box-shadow: var(--shadow); cursor: pointer; display: flex; flex-direction: column; gap: 2px; min-height: 130px; min-width: 0; }
+  .more-card:hover { outline: 2px solid var(--accent); }
+  .more-card.pk { background: var(--pink-soft); }
+  .more-card.pc { background: #ffe9d6; }
+  .mc-ic { width: 36px; height: 36px; border-radius: 12px; background: #fff; color: var(--accent); display: grid; place-items: center; margin-bottom: 8px; }
+  .mc-title { font-weight: 800; font-size: 17px; }
+  .mc-sub { font-size: 13px; color: var(--text-secondary); font-weight: 600; overflow-wrap: anywhere; }
+  .mc-last { font-size: 13px; font-weight: 700; margin-top: auto; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+  .vet-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+  .contact { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+  .vet .contact + .contact { border-top: 1px solid var(--border); margin-top: 10px; padding-top: 10px; }
+  .c-main { flex: 1 1 160px; min-width: 0; }
+  .c-role { font-size: 12px; color: var(--text-secondary); font-weight: 600; }
+  .c-name { font-weight: 800; font-size: 16px; overflow-wrap: anywhere; }
+  .c-line { font-size: 14px; overflow-wrap: anywhere; }
+  .c-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+
+  .toolbar { display: flex; gap: 10px; align-items: center; margin-bottom: 12px; }
+  .search { flex: 1; display: flex; align-items: center; gap: 8px; background: var(--surface-1); border-radius: 14px; padding: 0 12px; box-shadow: var(--shadow); color: var(--text-secondary); }
+  .search input { background: transparent; border: 0; padding: 11px 0; }
+  .search input:focus { outline: none; }
+  .search:focus-within { outline: 2px solid var(--accent); }
+  .fchips { display: flex; gap: 6px; overflow-x: auto; padding: 2px 2px 6px; margin-bottom: 8px; }
+  .fchip { flex: none; border: 0; background: var(--surface-1); border-radius: 999px; padding: 7px 12px; font-size: 13px; font-weight: 700; cursor: pointer; box-shadow: var(--shadow); }
+  .fchip.on { background: var(--accent); color: #fff; }
+  .notes { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+  .note-item { width: 100%; text-align: left; display: flex; gap: 12px; border: 0; background: var(--surface-1); border-radius: 20px; padding: 12px; box-shadow: var(--shadow); cursor: pointer; }
+  .note-item:hover { outline: 2px solid var(--accent); }
+  .thumb { width: 60px; height: 60px; border-radius: 14px; object-fit: cover; flex: none; }
+  .thumb.ph { display: grid; place-items: center; background: var(--surface-2); color: var(--accent); }
+  .ni-main { display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1; }
+  .ni-date { font-size: 12px; color: var(--text-secondary); font-weight: 600; }
+  .ni-title { font-weight: 800; overflow-wrap: anywhere; }
+  .ni-snip { font-size: 13px; color: var(--text-secondary); overflow-wrap: anywhere; }
+  .pill { display: inline-block; font-size: 11px; font-weight: 700; border-radius: 999px; padding: 2px 8px; margin: 3px 4px 0 0; }
+  .tg-l { background: var(--lilac-soft); color: #4a3390; }
+  .tg-b { background: #dcecff; color: #1f4f8f; }
+  .tg-p { background: var(--pink-soft); color: #a3324b; }
+  .tg-y { background: var(--yellow-soft); color: #7a5c00; }
+  .tg-g { background: var(--surface-2); color: var(--text-secondary); }
+  .note-text { line-height: 1.55; overflow-wrap: anywhere; }
+  .visit-box { background: #eef5ff; border-radius: 14px; padding: 10px 12px; margin-bottom: 12px; display: grid; gap: 8px; }
+  .vl { font-size: 12px; color: var(--text-secondary); font-weight: 700; }
+  .visit-fields { display: flex; flex-direction: column; gap: 10px; flex-basis: 100%; background: #eef5ff; border-radius: 16px; padding: 12px; }
+  .photos { display: flex; flex-wrap: wrap; gap: 8px; }
+  .photos:empty { display: none; }
+  .ph-wrap { position: relative; }
+  .ph-wrap img { width: 84px; height: 84px; object-fit: cover; border-radius: 12px; display: block; }
+  .ph-del { position: absolute; top: -6px; right: -6px; width: 24px; height: 24px; border-radius: 50%; border: 0; background: var(--critical); color: #fff; cursor: pointer; line-height: 1; }
+  .photos.big { margin-top: 12px; flex-direction: column; }
+  .photos.big img { width: 100%; border-radius: 16px; }
+  .food-now .fn-name { font-size: 22px; font-weight: 800; margin: 2px 0 4px; overflow-wrap: anywhere; }
+  .food-now .fn-total { display: inline-block; margin: 8px 0 4px; background: #ffe9d6; color: #8a4a12; font-weight: 800; border-radius: 999px; padding: 4px 12px; }
+  .full-chk { flex-basis: 100%; }
+  .backup-banner { display: flex; gap: 12px; align-items: center; background: var(--yellow-soft); border-radius: 18px; padding: 12px 14px; margin-bottom: 14px; box-shadow: var(--shadow); }
+  .backup-banner .muted { font-size: 13px; color: #6e5a1e; }
+  .backup-banner .btn { flex: none; }
+  .store-status { text-align: center; font-size: 12px; color: var(--text-secondary); margin-top: 10px; }
+
+  /* ===== нижні вкладки ===== */
+  body { padding-bottom: calc(84px + env(safe-area-inset-bottom)); }
+  .tabbar { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(10px + env(safe-area-inset-bottom)); z-index: 20;
+            width: min(488px, calc(100% - 24px)); display: grid; grid-template-columns: repeat(4, 1fr);
+            background: var(--surface-1); border-radius: 24px; box-shadow: 0 10px 30px rgba(91, 63, 168, .22); padding: 6px; }
+  .tab { border: 0; background: transparent; border-radius: 18px; padding: 7px 2px 6px; display: flex; flex-direction: column; align-items: center; gap: 2px;
+         font-size: 11px; font-weight: 700; color: var(--text-secondary); cursor: pointer; }
+  .tab svg { width: 22px; height: 22px; }
+  .tab.on { background: var(--lilac-soft); color: var(--accent); }
+  .chip-row { display: flex; justify-content: space-between; align-items: baseline; gap: 2px; white-space: nowrap; }
+  .chip-date { font-weight: 800; color: #fff; font-size: 10.5px; }
+  .hero .fact { padding: 8px; gap: 8px; }
+  .chip-num { font-size: 13px; letter-spacing: -.2px; }
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<nav class="tabbar" id="tabbar" aria-label="Розділи"></nav>
+
+<input type="file" id="photoFile" accept="image/*" class="hidden">
+<input type="file" id="importFile" accept="application/json" class="hidden">
+
+<dialog id="petDialog">
+  <form method="dialog" id="petForm">
+    <h2 style="margin-top:0">Профіль</h2>
+    <div class="row" style="margin-bottom:10px">
+      <label class="field"><span>Ім'я</span><input name="name" required></label>
+      <label class="field"><span>Стать</span>
+        <select name="sex"><option value="">Не вказано</option><option value="f">Дівчинка</option><option value="m">Хлопчик</option></select>
+      </label>
+    </div>
+    <div class="row" style="margin-bottom:10px">
+      <label class="field"><span>Дата народження</span><input type="date" name="birth"></label>
+      <label class="field"><span>Номер чіпа</span><input name="chip" inputmode="numeric" autocomplete="off"></label>
+    </div>
+    <div class="row" style="margin-bottom:10px">
+      <label class="field"><span>Дата чіпування</span><input type="date" name="chipDate"></label>
+    </div>
+    <div class="row" style="margin-bottom:16px">
+      <button type="button" class="ghost" id="photoChange">Змінити фото</button>
+      <button type="button" class="ghost" id="photoRemove">Прибрати фото</button>
+    </div>
+    <div class="row" style="justify-content:flex-end">
+      <button class="ghost" value="cancel" formnovalidate>Скасувати</button>
+      <button class="btn" value="save">Зберегти</button>
+    </div>
+  </form>
+</dialog>
+
+<script>
+(() => {
+  'use strict';
+  const KEY = 'my-pet.v1';
+
+  // ---------- іконки ----------
+  const ICONS = {
+    paw: '<svg class="ic filled" viewBox="0 0 24 24"><circle cx="5" cy="10.5" r="2.1"/><circle cx="9.2" cy="6.2" r="2.2"/><circle cx="14.8" cy="6.2" r="2.2"/><circle cx="19" cy="10.5" r="2.1"/><path d="M12 11.5c-3.2 0-6 3.3-6 5.8 0 1.8 1.4 2.7 3 2.7 1.3 0 2-.7 3-.7s1.7.7 3 .7c1.6 0 3-.9 3-2.7 0-2.5-2.8-5.8-6-5.8z"/></svg>',
+    edit: '<svg class="ic" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13.5 6.5 4 4"/></svg>',
+    back: '<svg class="ic" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>',
+    weight: '<svg class="ic" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="4"/><path d="M8 10a5 5 0 0 1 8 0"/><path d="M12 10.5l1.6-2.2"/></svg>',
+    height: '<svg class="ic" viewBox="0 0 24 24"><rect x="8" y="2.5" width="8" height="19" rx="1.5"/><path d="M8 6.5h3M8 10h4.5M8 13.5h3M8 17h4.5"/></svg>',
+    tick: '<svg class="ic" viewBox="0 0 24 24"><ellipse cx="12" cy="14.5" rx="4.6" ry="5.6"/><circle cx="12" cy="6.6" r="1.9"/><path d="M7.7 11.2 4 9.3M7.4 14.4H3.4M7.8 17.6l-3.3 2.6M16.3 11.2 20 9.3M16.6 14.4h4M16.2 17.6l3.3 2.6"/></svg>',
+    flea: '<svg class="ic" viewBox="0 0 24 24"><path d="M5 14.5c0-4.2 3.3-8 8.2-8 3.1 0 5.3 2 5.3 4.6 0 3.7-3.7 6.6-8.4 6.6C7 17.7 5 16.6 5 14.5z"/><path d="M8.5 17.3 6 21M12.4 17.6 11.6 21M16 16.2l3 4M18.3 9.7l2.7-1.6M9 11.5c.8-1.3 2-2 3.4-2.2"/></svg>',
+    worm: '<svg class="ic" viewBox="0 0 24 24"><path d="M3 15.5c1.8-4 4.2-4 6 0s4.2 4 6 0 4.2-4 6-1.5"/><circle cx="20.6" cy="12.6" r=".6" fill="currentColor"/></svg>',
+    syringe: '<svg class="ic" viewBox="0 0 24 24"><path d="m17 3 4 4M19 5l-3 3"/><path d="M14.5 5.5l4 4L9 19H5v-4z"/><path d="M3 21l2-2M10.5 9.5l2 2M8 12l2 2"/></svg>',
+  };
+  Object.assign(ICONS, {
+    shield: '<svg class="ic" viewBox="0 0 24 24"><path d="M12 3l7 3v5.5c0 4.5-3 8-7 9.5-4-1.5-7-5-7-9.5V6z"/><path d="M9 12l2 2 4-4"/></svg>',
+    cake: '<svg class="ic" viewBox="0 0 24 24"><path d="M4 20h16v-7a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2z"/><path d="M4 15c1.3 1 2.7 1 4 0s2.7-1 4 0 2.7 1 4 0 2.7-1 4 0M12 11V8"/><path d="M12 4.5c.8.8.8 1.8 0 2.5-.8-.7-.8-1.7 0-2.5z"/></svg>',
+    clock: '<svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>',
+    chip: '<svg class="ic" viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M10 3v4M14 3v4M10 17v4M14 17v4M3 10h4M3 14h4M17 10h4M17 14h4"/></svg>',
+  });
+  Object.assign(ICONS, {
+    note: '<svg class="ic" viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4M9 11h7M9 15h7M9 19h4"/></svg>',
+    phone: '<svg class="ic" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>',
+    bowl: '<svg class="ic" viewBox="0 0 24 24"><path d="M3 12h18a9 6.5 0 0 1-18 0z"/><path d="M8 9.5c.5-1.8 2-2.7 4-2.7s3.5.9 4 2.7"/><path d="M12 3.5v1.5"/></svg>',
+    pin: '<svg class="ic" viewBox="0 0 24 24"><path d="M12 21s-6-5.5-6-11a6 6 0 0 1 12 0c0 5.5-6 11-6 11z"/><circle cx="12" cy="10" r="2.2"/></svg>',
+    search: '<svg class="ic" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg>',
+    camera: '<svg class="ic" viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>',
+    plus: '<svg class="ic" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>',
+  });
+  const icon = n => ICONS[n] || '';
+
+  // ---------- милі картинки ----------
+  const ART = {
+    // мультяшна мордочка, поки немає фото
+    dog: `<svg viewBox="0 0 120 120" aria-hidden="true">
+      <rect width="120" height="120" fill="#fff6ec"/>
+      <ellipse cx="30" cy="55" rx="15" ry="27" fill="#8a5a3c" transform="rotate(18 30 55)"/>
+      <ellipse cx="90" cy="55" rx="15" ry="27" fill="#8a5a3c" transform="rotate(-18 90 55)"/>
+      <circle cx="60" cy="66" r="33" fill="#f3d9b8"/>
+      <path d="M52 34c4-4 12-4 16 0-2 6-14 6-16 0z" fill="#8a5a3c"/>
+      <ellipse cx="60" cy="82" rx="18" ry="13" fill="#fffaf2"/>
+      <circle cx="47" cy="62" r="4.6" fill="#2b2118"/><circle cx="73" cy="62" r="4.6" fill="#2b2118"/>
+      <circle cx="48.6" cy="60.4" r="1.5" fill="#fff"/><circle cx="74.6" cy="60.4" r="1.5" fill="#fff"/>
+      <ellipse cx="60" cy="76" rx="6.5" ry="4.8" fill="#2b2118"/>
+      <path d="M60 80.5v3.5M60 84c-3 3.2-7 2.4-8.5 0M60 84c3 3.2 7 2.4 8.5 0" stroke="#2b2118" stroke-width="2" fill="none" stroke-linecap="round"/>
+      <path d="M57 87.5c1 4 5 4 6 0z" fill="#f77d93"/>
+      <ellipse cx="42" cy="74" rx="5" ry="3" fill="#f7a8b5" opacity=".8"/><ellipse cx="78" cy="74" rx="5" ry="3" fill="#f7a8b5" opacity=".8"/>
+    </svg>`,
+    // конфеті на фіолетовому тлі
+    decor: `<svg class="decor" viewBox="0 0 400 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <g fill="none" stroke-linecap="round" stroke-width="5">
+        <path d="M30 40c10-14 22 0 32-12" stroke="#fff" opacity=".35"/>
+        <path d="M150 196c12-10 22 6 34-6" stroke="#ffd65a"/>
+      </g>
+      <path d="M95 20l14 22H81z" fill="#f7a8b5"/>
+      <path d="M215 2l10 15h-20z" fill="#ffd65a" transform="rotate(20 215 10)"/>
+    </svg>`,
+    bone: `<svg class="bg-art" viewBox="0 0 64 64" aria-hidden="true"><path d="M18 10a7 7 0 0 0-6 11 7 7 0 0 0 9 9l13 13a7 7 0 0 0 9 9 7 7 0 1 0 11-6 7 7 0 0 0-9-9L32 24a7 7 0 0 0-9-9 7 7 0 0 0-5-5z" fill="#ffffff"/></svg>`,
+    heart: `<svg class="bg-art" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 54S8 40 8 23a12 12 0 0 1 24-4 12 12 0 0 1 24 4c0 17-24 31-24 31z" fill="#ffffff"/></svg>`,
+    sleepy: `<svg viewBox="0 0 120 80" aria-hidden="true">
+      <ellipse cx="60" cy="68" rx="46" ry="8" fill="#efeaf5"/>
+      <path d="M22 62c0-18 16-30 38-30s38 12 38 30z" fill="#f3d9b8"/>
+      <ellipse cx="34" cy="46" rx="9" ry="16" fill="#8a5a3c" transform="rotate(35 34 46)"/>
+      <path d="M38 52c3 2 6 2 9 0M58 52c3 2 6 2 9 0" stroke="#2b2118" stroke-width="2" fill="none" stroke-linecap="round"/>
+      <ellipse cx="52" cy="58" rx="4" ry="3" fill="#2b2118"/>
+      <text x="84" y="28" font-size="14" font-weight="800" fill="#5b3fa8">z</text><text x="94" y="18" font-size="11" font-weight="800" fill="#5b3fa8">z</text>
+    </svg>`,
+    bulb: `<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="#ffd65a"/><path d="M15 26h10M16 29h8M20 11a7 7 0 0 0-4 12.7V25h8v-1.3A7 7 0 0 0 20 11z" fill="#fff" stroke="#6e5a1e" stroke-width="1.6" stroke-linejoin="round"/></svg>`,
+  };
+
+  // ---------- довідники ----------
+  const KIND = {
+    monthly: { label: 'Щомісячна обробка', interval: 1, warn: 7 },
+    yearly:  { label: 'Щорічні щеплення', interval: 12, warn: 14 },
+  };
+  const CATS = {
+    ticks:     { label: 'Кліщі',                kind: 'monthly', icon: 'tick' },
+    fleas:     { label: 'Бліхи',                kind: 'monthly', icon: 'flea' },
+    worms:     { label: 'Гельмінти',            kind: 'monthly', icon: 'worm' },
+    rabies:    { label: 'Сказ',                 kind: 'yearly',  icon: 'syringe' },
+    complex:   { label: 'Комплексна вакцина',   kind: 'yearly',  icon: 'shield',
+                 hint: 'чума, ентерит, лептоспіроз та ін.' },
+  };
+  // старі окремі пункти → комплексна
+  const OLD_COMPLEX = ['parvo', 'distemper', 'lepto'];
+  const MEASURES = {
+    weight: { label: 'Вага', unit: 'кг', icon: 'weight', step: 0.01 },
+    height: { label: 'Зріст у холці', short: 'Зріст', unit: 'см', icon: 'height', step: 0.1 },
+  };
+  const NOTES = {
+    monthly: 'Обробка раз на місяць. Деякі препарати діють довше (наприклад, 3 місяці) — тоді оберіть інший інтервал або свою дату.',
+    yearly: 'Комплексна вакцина (наприклад, Вангард) захищає одразу від кількох хвороб: чуми, ентериту, лептоспірозу та ін. Цуценятам її зазвичай роблять з 8–9 тижнів і повторюють кожні 3–4 тижні до 16 тижнів і старше; сказ — разом з однією з доз (часто в 11–13 тижнів). Далі — щороку. Точний графік для вашої собаки складає ветеринар: поки курс не завершено, ставте «Своя дата».',
+  };
+
+  // ---------- зберігання ----------
+  const blank = () => ({
+    pet: { name: '', sex: '', birth: '', chip: '', chipDate: '', photo: '' },
+    measures: { weight: [], height: [] },
+    events: [],
+    notes: [],
+    contacts: [],
+    food: [],
+  });
+  const migrate = d => {
+    for (const k of ['notes', 'contacts', 'food']) if (!Array.isArray(d[k])) d[k] = [];
+    d.events.forEach(e => {
+      e.cats = [...new Set(e.cats.map(c => OLD_COMPLEX.includes(c) ? 'complex' : c))].filter(c => CATS[c]);
+    });
+    d.events = d.events.filter(e => e.cats.length);
+    return d;
+  };
+  const load = () => {
+    try {
+      const d = JSON.parse(localStorage.getItem(KEY));
+      if (d && d.pet && d.measures && Array.isArray(d.events)) return migrate(d);
+    } catch (e) {}
+    return blank();
+  };
+  let db = load();
+  const save = (touch = true) => {
+    db.meta = db.meta || { firstRun: Date.now() };
+    if (touch) db.meta.lastChange = Date.now();
+    try { localStorage.setItem(KEY, JSON.stringify(db)); return true; }
+    catch (e) { alert('Не вдалося зберегти: забагато даних (найчастіше через фото). Спробуйте прибрати кілька фото з блокнота.'); return false; }
+  };
+  save(false);
+  const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+
+  // ---------- дати й числа ----------
+  const pad = n => String(n).padStart(2, '0');
+  const todayStr = () => { const d = new Date(); return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`; };
+  const parts = s => s.split('-').map(Number);
+  const toUTC = s => { const [y, m, d] = parts(s); return Date.UTC(y, m - 1, d); };
+  const daysUntil = s => Math.round((toUTC(s) - toUTC(todayStr())) / 864e5);
+  const addMonths = (s, n) => {
+    const [y, m, d] = parts(s);
+    const t = new Date(Date.UTC(y, m - 1 + n, 1));
+    const last = new Date(Date.UTC(t.getUTCFullYear(), t.getUTCMonth() + 1, 0)).getUTCDate();
+    t.setUTCDate(Math.min(d, last));
+    return t.toISOString().slice(0, 10);
+  };
+  const fmtDate = s => { const [y, m, d] = parts(s); return `${pad(d)}.${pad(m)}.${y}`; };
+  const fmtShort = s => { const [y, m, d] = parts(s); return `${pad(d)}.${pad(m)}.${String(y).slice(2)}`; };
+  const fmtNum = v => v.toLocaleString('uk-UA', { maximumFractionDigits: 2 });
+  const signed = v => (v > 0 ? '+' : v < 0 ? '−' : '±') + fmtNum(Math.abs(v));
+  const plural = (n, a, b, c) => { n = Math.abs(n) % 100; const k = n % 10;
+    if (n > 10 && n < 20) return c; if (k > 1 && k < 5) return b; if (k === 1) return a; return c; };
+  const days = n => `${n} ${plural(n, 'день', 'дні', 'днів')}`;
+  const ageText = birth => {
+    if (!birth) return '—';
+    const [by, bm, bd] = parts(birth), [ty, tm, td] = parts(todayStr());
+    const months = (ty - by) * 12 + (tm - bm) - (td < bd ? 1 : 0);
+    if (months < 0) return '—';
+    const y = Math.floor(months / 12), m = months % 12;
+    return y ? `${y} р. ${m} міс.` : `${m} міс.`;
+  };
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const parseNum = s => parseFloat(String(s).replace(',', '.').replace(/\s/g, ''));
+
+  // ---------- логіка догляду ----------
+  const nextOf = e => e.next || (Number(e.interval) > 0 ? addMonths(e.date, Number(e.interval)) : null);
+  const eventsFor = cat => db.events.filter(e => e.cats.includes(cat)).sort((a, b) => b.date.localeCompare(a.date) || b.id.localeCompare(a.id));
+  function careStatus(cat) {
+    const last = eventsFor(cat)[0];
+    if (!last) return { last: null };
+    const next = nextOf(last);
+    if (!next) return { last, next: null };
+    const d = daysUntil(next);
+    const alert = d < KIND[CATS[cat].kind].warn;
+    const text = d < 0 ? `прострочено ${days(-d)}` : d === 0 ? 'сьогодні' : `через ${days(d)}`;
+    return { last, next, d, alert, text };
+  }
+  const sortedMeasure = k => [...db.measures[k]].sort((a, b) => a.date.localeCompare(b.date) || a.id.localeCompare(b.id));
+
+  // ---------- графіки ----------
+  function sparkline(pts) {
+    if (!pts.length) return '<div class="tile-sub">ще немає даних</div>';
+    const W = 100, H = 36;
+    const vs = pts.map(p => p.v), lo = Math.min(...vs), hi = Math.max(...vs);
+    const ts = pts.map(p => toUTC(p.date)), t0 = Math.min(...ts), t1 = Math.max(...ts);
+    const x = t => t1 === t0 ? W / 2 : 3 + (t - t0) / (t1 - t0) * (W - 6);
+    const y = v => hi === lo ? H / 2 : 4 + (1 - (v - lo) / (hi - lo)) * (H - 8);
+    const xy = pts.map((p, i) => [x(ts[i]), y(p.v)]);
+    const d = xy.map((p, i) => (i ? 'L' : 'M') + p[0].toFixed(1) + ',' + p[1].toFixed(1)).join('');
+    const lastP = xy[xy.length - 1];
+    return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true">
+      ${xy.length > 1 ? `<path d="${d}" fill="none" stroke="var(--series-1)" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linejoin="round" stroke-linecap="round"/>` : `<line x1="0" x2="${W}" y1="${H / 2}" y2="${H / 2}" stroke="var(--grid)" stroke-width="1" vector-effect="non-scaling-stroke"/>`}
+      <circle cx="${lastP[0]}" cy="${lastP[1]}" r="3.5" fill="var(--series-1)" stroke="var(--surface-1)" stroke-width="2" vector-effect="non-scaling-stroke"/>
+    </svg>`;
+  }
+  const niceStep = (span, count) => {
+    const raw = span / count, mag = Math.pow(10, Math.floor(Math.log10(raw))), n = raw / mag;
+    return (n <= 1 ? 1 : n <= 2 ? 2 : n <= 2.5 ? 2.5 : n <= 5 ? 5 : 10) * mag;
+  };
+  function lineChart(box, pts, unit) {
+    if (!pts.length) { box.innerHTML = '<div class="empty">Додайте перший замір — тут з’явиться графік</div>'; return; }
+    const W = Math.max(280, box.clientWidth || 480), H = 230, m = { l: 42, r: 14, t: 14, b: 28 };
+    const iw = W - m.l - m.r, ih = H - m.t - m.b;
+    const ts = pts.map(p => toUTC(p.date));
+    let t0 = Math.min(...ts), t1 = Math.max(...ts);
+    if (t0 === t1) { t0 -= 15 * 864e5; t1 += 15 * 864e5; }
+    let lo = Math.min(...pts.map(p => p.v)), hi = Math.max(...pts.map(p => p.v));
+    const padY = Math.max((hi - lo) * 0.15, hi * 0.05, 0.1);
+    lo = Math.max(0, lo - padY); hi += padY;
+    const step = niceStep(hi - lo, 4);
+    lo = Math.floor(lo / step) * step; hi = Math.ceil(hi / step) * step;
+    const x = t => m.l + (t - t0) / (t1 - t0) * iw;
+    const y = v => m.t + (1 - (v - lo) / (hi - lo)) * ih;
+    let g = '';
+    for (let v = lo; v <= hi + step / 2; v += step) {
+      const yy = y(v).toFixed(1);
+      g += `<line x1="${m.l}" x2="${W - m.r}" y1="${yy}" y2="${yy}" stroke="var(--grid)"/>`;
+      g += `<text x="${m.l - 8}" y="${yy}" text-anchor="end" dominant-baseline="middle">${fmtNum(+v.toFixed(2))}</text>`;
+    }
+    const nX = Math.min(5, Math.max(2, Math.floor(iw / 90)));
+    for (let i = 0; i < nX; i++) {
+      const t = t0 + (t1 - t0) * i / (nX - 1);
+      const anchor = i === 0 ? 'start' : i === nX - 1 ? 'end' : 'middle';
+      g += `<text x="${x(t).toFixed(1)}" y="${H - 8}" text-anchor="${anchor}">${fmtShort(new Date(t).toISOString().slice(0, 10))}</text>`;
+    }
+    const xy = pts.map((p, i) => [x(ts[i]), y(p.v)]);
+    const path = xy.map((p, i) => (i ? 'L' : 'M') + p[0].toFixed(1) + ',' + p[1].toFixed(1)).join('');
+    const dots = xy.map(p => `<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="4" fill="var(--series-1)" stroke="var(--surface-1)" stroke-width="2"/>`).join('');
+    box.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Графік: ${pts.length} замірів, останній ${fmtNum(pts[pts.length - 1].v)} ${unit}">
+      <g class="axis">${g}</g>
+      ${xy.length > 1 ? `<path d="${path}" fill="none" stroke="var(--series-1)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>` : ''}
+      <line class="cross" y1="${m.t}" y2="${m.t + ih}" stroke="var(--text-secondary)" stroke-dasharray="3 3" visibility="hidden"/>
+      ${dots}
+      <circle class="hot" r="6" fill="var(--series-1)" stroke="var(--surface-1)" stroke-width="2" visibility="hidden"/>
+      <rect x="${m.l - 10}" y="0" width="${iw + 20}" height="${H}" fill="transparent" class="hit"/>
+    </svg><div class="tip"></div>`;
+    const svg = box.querySelector('svg'), tip = box.querySelector('.tip');
+    const cross = svg.querySelector('.cross'), hot = svg.querySelector('.hot');
+    const show = cx => {
+      const r = svg.getBoundingClientRect(), sx = (cx - r.left) * (W / r.width);
+      let bi = 0, bd = Infinity;
+      xy.forEach((p, i) => { const d = Math.abs(p[0] - sx); if (d < bd) { bd = d; bi = i; } });
+      const [px, py] = xy[bi], p = pts[bi], prev = pts[bi - 1];
+      cross.setAttribute('x1', px); cross.setAttribute('x2', px); cross.setAttribute('visibility', 'visible');
+      hot.setAttribute('cx', px); hot.setAttribute('cy', py); hot.setAttribute('visibility', 'visible');
+      tip.innerHTML = `<div class="muted">${fmtDate(p.date)}</div><b>${fmtNum(p.v)} ${unit}</b>` +
+        (prev ? `<div class="muted">${signed(p.v - prev.v)} ${unit} до попереднього</div>` : '');
+      tip.style.display = 'block';
+      const sc = r.width / W, half = tip.offsetWidth / 2;
+      tip.style.left = Math.min(Math.max(px * sc, half), r.width - half) + 'px';
+      tip.style.top = (py * sc - 12) + 'px';
+    };
+    const hide = () => { tip.style.display = 'none'; cross.setAttribute('visibility', 'hidden'); hot.setAttribute('visibility', 'hidden'); };
+    const hit = svg.querySelector('.hit');
+    hit.addEventListener('pointermove', e => show(e.clientX));
+    hit.addEventListener('pointerdown', e => show(e.clientX));
+    hit.addEventListener('pointerleave', hide);
+  }
+
+  // ---------- екрани ----------
+  const app = document.getElementById('app');
+  const route = () => (location.hash || '#').slice(1).split('/');
+
+  function viewHome() {
+    const p = db.pet;
+    const sexText = p.sex === 'f' ? '♀ Дівчинка' : p.sex === 'm' ? '♂ Хлопчик' : 'стать не вказана';
+    const tile = k => {
+      const cfg = MEASURES[k], pts = sortedMeasure(k), last = pts[pts.length - 1];
+      return `<button class="tile ${k === 'weight' ? 'y' : 'l'}" data-go="#m/${k}" aria-label="${cfg.short || cfg.label}: відкрити заміри">
+        ${k === 'weight' ? ART.bone : ART.heart}
+        <div class="tile-head"><span class="hi">${icon(cfg.icon)}</span> ${cfg.short || cfg.label}</div>
+        <div class="tile-val">${last ? fmtNum(last.v) : '—'} <span>${cfg.unit}</span></div>
+        <div class="tile-sub">${last ? fmtDate(last.date) : 'додати замір'}${pts.length > 1 ? ' · ' + signed(last.v - pts[pts.length - 2].v) + ' ' + cfg.unit : ''}</div>
+        <div class="spark">${sparkline(pts)}</div>
+      </button>`;
+    };
+    const careRow = cat => {
+      const c = CATS[cat], s = careStatus(cat);
+      let meta, right;
+      if (!s.last) { meta = 'ще немає записів'; right = '<span class="care-days none">додати</span>'; }
+      else if (!s.next) { meta = `останнє ${fmtDate(s.last.date)} · ${esc(s.last.name)}`; right = '<span class="care-days none">без повтору</span>'; }
+      else { meta = `${fmtDate(s.next)} · ${esc(s.last.name)}`; right = `<span class="care-days">${s.alert ? '⚠ ' : ''}${s.text}</span>`; }
+      return `<li><button class="care-row${s.alert ? ' alert' : ''}" data-go="#care/${cat}">
+        <span class="care-ic ${c.kind === 'monthly' ? 'y' : 'l'}">${icon(c.icon)}</span>
+        <span class="care-main"><span class="care-name">${c.label}</span>${c.hint ? `<span class="care-hint">${c.hint}</span>` : ''}<span class="care-meta">${meta}</span></span>
+        ${right}</button></li>`;
+    };
+    const group = kind => `<div class="group-label">${KIND[kind].label}</div><ul class="care">${Object.keys(CATS).filter(k => CATS[k].kind === kind).map(careRow).join('')}</ul>`;
+    app.innerHTML = `
+      <header class="top">
+        <span class="logo">${icon('paw')}</span><h1>Мій хвостик</h1>
+        ${(() => { const pc = primaryContact(); return pc && pc.phone ? `<a class="icon-btn call-top" href="${telHref(pc.phone)}" aria-label="Подзвонити: ${esc(pc.name)}" title="Подзвонити: ${esc(pc.name)}">${icon('phone')}</a>` : ''; })()}
+        <button class="icon-btn" data-action="profile" aria-label="Редагувати профіль">${icon('edit')}</button>
+      </header>
+      ${backupBanner()}
+      <section class="hero">
+        <div class="hero-top">
+          <div class="who">
+            <button class="photo" data-action="photo" aria-label="${p.photo ? 'Змінити фото' : 'Додати фото'}">
+              ${p.photo ? `<img src="${p.photo}" alt="">` : `<span class="ph">${ART.dog}</span>`}
+            </button>
+            <div class="name">${esc(p.name) || 'Без імені'}</div>
+            <span class="sex-chip">${sexText}</span>
+          </div>
+          <dl class="hero-facts" style="margin:0">
+            <div class="fact"><span class="fi y">${icon('cake')}</span><div class="ft"><dt class="fl">Дата народження</dt><dd class="fv" style="margin:0">${p.birth ? fmtDate(p.birth) : '—'}</dd></div></div>
+            <div class="fact"><span class="fi p">${icon('clock')}</span><div class="ft"><dt class="fl">Вік</dt><dd class="fv" style="margin:0">${ageText(p.birth)}</dd></div></div>
+            
+            <div class="fact"><span class="fi l">${icon('chip')}</span><div class="ft" style="flex:1"><dt class="fl chip-row"><span>Номер чіпа</span>${p.chipDate ? `<span class="chip-date" title="Дата чіпування">${fmtShort(p.chipDate)}</span>` : ''}</dt><dd class="fv chip-num" style="margin:0">${esc(p.chip) || '<span class="muted">не вказано</span>'}</dd></div></div>
+          </dl>
+        </div>
+      </section>
+      <section class="tiles">${tile('weight')}${tile('height')}</section>
+      <section class="card"><h2>Догляд і щеплення</h2>${group('monthly')}${group('yearly')}</section>
+      <footer>
+        <button class="ghost" data-action="export">Зберегти копію даних</button>
+        <button class="ghost" data-action="import">Завантажити копію</button>
+      </footer>
+      <div class="store-status">${storeStatusText()}</div>`;
+  }
+
+  const backBar = (title, to = '#') => `${to === null ? '<div style="height:8px"></div>' : `<header class="top"><button class="back" data-go="${to}">${icon('back')}Назад</button></header>`}<h1 style="margin:0 0 14px;font-size:22px;overflow-wrap:anywhere">${title}</h1>`;
+
+  // ================= БЛОКНОТ =================
+  const TAGS = {
+    health:   { label: 'Здоров’я',        cls: 'tg-l' },
+    visit:    { label: 'Візит до лікаря', cls: 'tg-b' },
+    question: { label: 'Питання лікарю',  cls: 'tg-p' },
+    fun:      { label: 'Смішне',          cls: 'tg-y' },
+    other:    { label: 'Інше',            cls: 'tg-g' },
+  };
+  const tagPills = tags => tags.filter(t => TAGS[t]).map(t => `<span class="pill ${TAGS[t].cls}">${TAGS[t].label}</span>`).join('');
+  const nl2br = s => esc(s).replace(/\n/g, '<br>');
+  let noteQuery = '', noteTag = '', draftPhotos = [];
+  const sortedNotes = () => [...db.notes].sort((a, b) => b.date.localeCompare(a.date) || (b.created || 0) - (a.created || 0));
+  const noteHay = n => [n.title, n.text, ...(n.visit ? Object.values(n.visit) : []), ...n.tags.map(t => TAGS[t] ? TAGS[t].label : '')]
+    .filter(Boolean).join(' ').toLowerCase();
+  const snippet = n => {
+    const s = (n.text || (n.visit && (n.visit.said || n.visit.reason)) || '').replace(/\s+/g, ' ').trim();
+    return s.length > 90 ? s.slice(0, 90) + '…' : s;
+  };
+
+  function resizeImage(file, max, quality) {
+    return new Promise((resolve, reject) => {
+      const img = new Image(), url = URL.createObjectURL(file);
+      img.onload = () => {
+        const k = Math.min(1, max / Math.max(img.width, img.height));
+        const c = document.createElement('canvas');
+        c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
+        c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+        URL.revokeObjectURL(url);
+        resolve(c.toDataURL('image/jpeg', quality));
+      };
+      img.onerror = () => { URL.revokeObjectURL(url); reject(); };
+      img.src = url;
+    });
+  }
+
+  function viewNotes() {
+    const chips = [['', 'Усі'], ...Object.entries(TAGS).map(([k, t]) => [k, t.label])]
+      .map(([k, l]) => `<button type="button" class="fchip${noteTag === k ? ' on' : ''}" data-tag-filter="${k}">${l}</button>`).join('');
+    app.innerHTML = backBar('Блокнот', null) + `
+      <div class="toolbar">
+        <label class="search">${icon('search')}<input id="noteSearch" type="search" placeholder="Пошук у записах" value="${esc(noteQuery)}" aria-label="Пошук у записах"></label>
+        <button class="btn" data-go="#note-edit/new">${icon('plus')}Запис</button>
+      </div>
+      <div class="fchips">${chips}</div>
+      <ul class="notes" id="noteList"></ul>`;
+    renderNoteList();
+  }
+  function renderNoteList() {
+    const ul = document.getElementById('noteList'); if (!ul) return;
+    const q = noteQuery.trim().toLowerCase();
+    const list = sortedNotes().filter(n => (!noteTag || n.tags.includes(noteTag)) && (!q || noteHay(n).includes(q)));
+    ul.innerHTML = list.length ? list.map(n => `<li><button class="note-item" data-go="#note/${n.id}">
+        ${n.photos && n.photos.length ? `<img class="thumb" src="${n.photos[0]}" alt="">` : `<span class="thumb ph">${icon(n.tags.includes('visit') ? 'syringe' : 'note')}</span>`}
+        <span class="ni-main">
+          <span class="ni-date">${fmtDate(n.date)}</span>
+          <span class="ni-title">${esc(n.title)}</span>
+          ${snippet(n) ? `<span class="ni-snip">${esc(snippet(n))}</span>` : ''}
+          <span>${tagPills(n.tags)}</span>
+        </span></button></li>`).join('')
+      : `<li class="card empty-art">${ART.sleepy}<span>${db.notes.length ? 'Нічого не знайдено' : 'Записів поки немає. Додайте перший!'}</span></li>`;
+  }
+
+  function viewNote(id) {
+    const n = db.notes.find(x => x.id === id);
+    if (!n) { location.hash = '#notes'; return; }
+    const v = n.visit || {};
+    const vrow = (l, s) => s ? `<div><div class="vl">${l}</div><div>${nl2br(s)}</div></div>` : '';
+    const visitBox = n.tags.includes('visit') && (v.clinic || v.reason || v.said || v.prescribed)
+      ? `<div class="visit-box">${vrow('Клініка / лікар', v.clinic)}${vrow('Причина', v.reason)}${vrow('Що сказали', v.said)}${vrow('Що призначили', v.prescribed)}</div>` : '';
+    app.innerHTML = backBar(esc(n.title), '#notes') + `
+      <div class="card">
+        <div class="muted">${fmtDate(n.date)}</div>
+        <div style="margin:4px 0 12px">${tagPills(n.tags)}</div>
+        ${visitBox}
+        ${n.text ? `<div class="note-text">${nl2br(n.text)}</div>` : ''}
+        ${n.photos && n.photos.length ? `<div class="photos big">${n.photos.map(p => `<img src="${p}" alt="">`).join('')}</div>` : ''}
+      </div>
+      <div class="row">
+        <button class="btn" data-go="#note-edit/${n.id}">${icon('edit')}Редагувати</button>
+        <button class="ghost danger" data-del-note="${n.id}">Видалити</button>
+      </div>`;
+  }
+
+  function viewNoteEdit(id, presetTag) {
+    const n = id === 'new' ? null : db.notes.find(x => x.id === id);
+    if (id !== 'new' && !n) { location.hash = '#notes'; return; }
+    const tags = n ? n.tags : (TAGS[presetTag] ? [presetTag] : []);
+    const v = (n && n.visit) || {};
+    draftPhotos = n && n.photos ? n.photos.slice() : [];
+    const clinics = [...new Set([...db.contacts.map(c => c.name), ...db.notes.map(x => x.visit && x.visit.clinic)].filter(Boolean))];
+    const title = n ? 'Редагувати запис' : (presetTag === 'visit' ? 'Візит до лікаря' : 'Новий запис');
+    app.innerHTML = backBar(title, n ? '#note/' + n.id : (presetTag ? '#' : '#notes')) + `
+      <form class="card row" data-form="note" data-id="${n ? n.id : ''}">
+        <label class="field"><span>Дата</span><input type="date" name="date" value="${n ? n.date : todayStr()}" required></label>
+        <label class="field full"><span>Заголовок</span><input name="title" value="${esc(n ? n.title : '')}" autocomplete="off" placeholder="Коротко, про що запис"></label>
+        <div class="field full"><span>Мітки</span><div class="checks">${Object.entries(TAGS).map(([k, t]) =>
+          `<label class="chk"><input type="checkbox" name="tags" value="${k}" ${tags.includes(k) ? 'checked' : ''}>${t.label}</label>`).join('')}</div></div>
+        <div class="visit-fields ${tags.includes('visit') ? '' : 'hidden'}" data-visit>
+          <label class="field full"><span>Клініка / лікар</span><input name="clinic" list="clinics" value="${esc(v.clinic)}" autocomplete="off">
+            <datalist id="clinics">${clinics.map(c => `<option value="${esc(c)}">`).join('')}</datalist></label>
+          <label class="field full"><span>Причина візиту</span><input name="reason" value="${esc(v.reason)}" autocomplete="off"></label>
+          <label class="field full"><span>Що сказали</span><textarea name="said" rows="3">${esc(v.said)}</textarea></label>
+          <label class="field full"><span>Що призначили</span><textarea name="prescribed" rows="3">${esc(v.prescribed)}</textarea></label>
+        </div>
+        <label class="field full"><span>Текст</span><textarea name="text" rows="6" placeholder="Що хочете запам’ятати">${esc(n ? n.text : '')}</textarea></label>
+        <div class="field full"><span>Фото</span><div class="photos" id="draftPhotos"></div>
+          <button type="button" class="ghost" data-action="note-photo" style="align-self:flex-start">${icon('camera')}Додати фото</button></div>
+        <button class="btn" type="submit">Зберегти</button>
+      </form>`;
+    renderDraftPhotos();
+  }
+  function renderDraftPhotos() {
+    const box = document.getElementById('draftPhotos'); if (!box) return;
+    box.innerHTML = draftPhotos.map((p, i) => `<span class="ph-wrap"><img src="${p}" alt=""><button type="button" class="ph-del" data-photo-del="${i}" aria-label="Прибрати фото">×</button></span>`).join('');
+  }
+  const notePhotoFile = Object.assign(document.createElement('input'), { type: 'file', accept: 'image/*', multiple: true, className: 'hidden' });
+  document.body.appendChild(notePhotoFile);
+  notePhotoFile.onchange = async () => {
+    const files = [...notePhotoFile.files]; notePhotoFile.value = '';
+    for (const f of files) {
+      if (draftPhotos.length >= 6) { alert('До одного запису можна додати до 6 фото.'); break; }
+      try { draftPhotos.push(await resizeImage(f, 1000, 0.72)); } catch (e) { alert('Не вдалося відкрити одне із зображень.'); }
+    }
+    renderDraftPhotos();
+  };
+
+  // ================= КОНТАКТИ =================
+  const ROLES = { vet: 'Ветклініка / лікар', er: 'Цілодобова клініка', groomer: 'Грумер', shop: 'Зоомагазин', other: 'Інше' };
+  const telHref = ph => 'tel:' + String(ph || '').replace(/[^\d+]/g, '');
+  const mapHref = addr => 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(addr);
+  // маска телефону: +38 (0XX) XXX-XX-XX
+  const normDigits = raw => {
+    let d = String(raw || '').replace(/\D/g, '');
+    if (!d) return '';
+    if (d[0] === '0') d = '38' + d;
+    else if (d.startsWith('80')) d = '3' + d;
+    else if (!d.startsWith('38') && d !== '3') d = '38' + d;
+    return d.slice(0, 12);
+  };
+  const fmtPhone = raw => {
+    const d = normDigits(raw);
+    if (!d) return '';
+    let s = '+' + d.slice(0, 2);
+    if (d.length > 2) s += ' (' + d.slice(2, 5);
+    if (d.length >= 5) s += ')';
+    if (d.length > 5) s += ' ' + d.slice(5, 8);
+    if (d.length > 8) s += '-' + d.slice(8, 10);
+    if (d.length > 10) s += '-' + d.slice(10, 12);
+    return s;
+  };
+  function maskPhone(el, ev) {
+    let raw = el.value, caret = el.selectionStart ?? raw.length;
+    const prevDigits = (el.dataset.prev || '').replace(/\D/g, '');
+    // стерли лише дужку/дефіс — стираємо цифру перед курсором
+    if (ev.inputType && ev.inputType.startsWith('delete') && raw.replace(/\D/g, '') === prevDigits && ev.inputType === 'deleteContentBackward') {
+      const before = raw.slice(0, caret).replace(/\d(?=\D*$)/, '');
+      raw = before + raw.slice(caret); caret = before.length;
+    }
+    const digitsBefore = raw.slice(0, caret).replace(/\D/g, '').length;
+    const rawDigits = raw.replace(/\D/g, '');
+    const out = fmtPhone(raw);
+    const added = normDigits(raw).length - Math.min(rawDigits.length, 12) > 0 ? normDigits(raw).length - Math.min(rawDigits.length, 12) : 0;
+    let need = Math.min(digitsBefore + added, 12), pos = 0;
+    if (need > 0) { for (let n = 0; pos < out.length; pos++) { if (/\d/.test(out[pos]) && ++n === need) { pos++; break; } } }
+    else pos = out.length && rawDigits.length ? 1 : 0;
+    el.value = out; el.dataset.prev = out;
+    try { el.setSelectionRange(pos, pos); } catch (e) {}
+  }
+  const primaryContact = () => db.contacts.find(c => c.primary) || db.contacts.find(c => c.role === 'vet') || null;
+
+  function contactCard(c, compact) {
+    return `<div class="contact">
+      <div class="c-main">
+        <div class="c-role">${ROLES[c.role] || ''}${c.primary ? ' · основний' : ''}</div>
+        <div class="c-name">${esc(c.name)}</div>
+        ${c.phone ? `<div class="c-line">${esc(c.phone)}</div>` : ''}
+        ${!compact && c.address ? `<div class="c-line">${esc(c.address)}</div>` : ''}
+        ${!compact && c.note ? `<div class="c-line muted">${nl2br(c.note)}</div>` : ''}
+      </div>
+      <div class="c-actions">
+        ${c.phone ? `<a class="btn" href="${telHref(c.phone)}">${icon('phone')}Подзвонити</a>` : ''}
+        ${!compact && c.address ? `<a class="ghost" href="${mapHref(c.address)}" target="_blank" rel="noopener">${icon('pin')}На мапі</a>` : ''}
+        ${!compact ? `<button class="ghost" data-go="#contact-edit/${c.id}">${icon('edit')}Змінити</button>` : ''}
+      </div>
+    </div>`;
+  }
+  function viewContacts() {
+    const order = Object.keys(ROLES);
+    const list = [...db.contacts].sort((a, b) => (b.primary - a.primary) || order.indexOf(a.role) - order.indexOf(b.role) || a.name.localeCompare(b.name, 'uk'));
+    app.innerHTML = backBar('Ветеринар і контакти', null) + `
+      <div class="toolbar"><button class="btn" data-go="#contact-edit/new">${icon('plus')}Додати контакт</button></div>
+      ${list.length ? list.map(c => `<div class="card">${contactCard(c)}</div>`).join('')
+        : `<div class="card empty-art">${ART.sleepy}<span>Контактів поки немає. Додайте свого ветеринара й цілодобову клініку, щоб у разі чого подзвонити одним натисканням.</span></div>`}`;
+  }
+  function viewContactEdit(id) {
+    const c = id === 'new' ? null : db.contacts.find(x => x.id === id);
+    if (id !== 'new' && !c) { location.hash = '#contacts'; return; }
+    app.innerHTML = backBar(c ? 'Змінити контакт' : 'Новий контакт', '#contacts') + `
+      <form class="card row" data-form="contact" data-id="${c ? c.id : ''}">
+        <label class="field"><span>Хто це</span><select name="role">${Object.entries(ROLES).map(([k, l]) => `<option value="${k}" ${(c ? c.role : 'vet') === k ? 'selected' : ''}>${l}</option>`).join('')}</select></label>
+        <label class="field"><span>Назва або ім’я</span><input name="cname" value="${esc(c ? c.name : '')}" required autocomplete="off"></label>
+        <label class="field full"><span>Телефон</span><input name="phone" type="tel" inputmode="tel" data-phone value="${esc(c ? fmtPhone(c.phone) : '')}" autocomplete="off" placeholder="+38 (0__) ___-__-__"></label>
+        <label class="field full"><span>Адреса</span><input name="address" value="${esc(c ? c.address : '')}" autocomplete="off"></label>
+        <label class="field full"><span>Нотатка</span><textarea name="note" rows="2" placeholder="години роботи, ім’я лікаря…">${esc(c ? c.note : '')}</textarea></label>
+        <label class="chk full-chk"><input type="checkbox" name="primary" ${c && c.primary ? 'checked' : ''}>Основний — кнопка «Подзвонити» на головній</label>
+        <div class="row" style="flex-basis:100%">
+          <button class="btn" type="submit">Зберегти</button>
+          ${c ? `<button type="button" class="ghost danger" data-del-contact="${c.id}">Видалити</button>` : ''}
+        </div>
+      </form>`;
+  }
+
+  // ================= ХАРЧУВАННЯ =================
+  const sortedFood = () => [...db.food].sort((a, b) => b.date.localeCompare(a.date) || (b.created || 0) - (a.created || 0));
+  const perDay = f => f.grams * f.times;
+  const foodLine = f => `${f.times} × ${fmtNum(f.grams)} г = ${fmtNum(perDay(f))} г на день`;
+  function viewFood() {
+    const list = sortedFood(), cur = list[0];
+    const foods = [...new Set(db.food.map(f => f.name))];
+    const hist = list.map((f, i) => {
+      const prev = list[i + 1], d = prev ? perDay(f) - perDay(prev) : 0;
+      return `<li><div class="main"><div class="title">${esc(f.name)}</div>
+        <div class="meta">з ${fmtDate(f.date)} · ${foodLine(f)}${d ? ` · ${signed(d)} г/день` : ''}${f.note ? ' · ' + esc(f.note) : ''}</div></div>
+        <button class="del" data-del-food="${f.id}" aria-label="Видалити">×</button></li>`;
+    }).join('');
+    app.innerHTML = backBar('Харчування', null) + `
+      ${cur ? `<div class="card food-now"><div class="muted">Зараз, з ${fmtDate(cur.date)}</div>
+        <div class="fn-name">${esc(cur.name)}</div>
+        <div><b>${cur.times}</b> ${plural(cur.times, 'раз', 'рази', 'разів')} на день по <b>${fmtNum(cur.grams)} г</b></div>
+        <div class="fn-total">${fmtNum(perDay(cur))} г на день</div>
+        ${cur.note ? `<div class="muted">${esc(cur.note)}</div>` : ''}</div>` : ''}
+      <div class="card"><h2>${cur ? 'Змінити раціон' : 'Що їсть ' + esc(db.pet.name || 'улюбленець')}</h2>
+        <form class="row" data-form="food">
+          <label class="field full"><span>Корм</span><input name="food" list="foods" value="${esc(cur ? cur.name : '')}" required autocomplete="off" placeholder="назва корму">
+            <datalist id="foods">${foods.map(f => `<option value="${esc(f)}">`).join('')}</datalist></label>
+          <label class="field"><span>Грам за раз</span><input name="grams" inputmode="decimal" value="${cur ? fmtNum(cur.grams) : ''}" required autocomplete="off"></label>
+          <label class="field"><span>Разів на день</span><input name="times" type="number" min="1" max="10" step="1" value="${cur ? cur.times : 3}" required></label>
+          <label class="field"><span>З якої дати</span><input type="date" name="date" value="${todayStr()}" required></label>
+          <label class="field full"><span>Нотатка (необов’язково)</span><input name="note" autocomplete="off"></label>
+          <div class="preview" data-food-preview></div>
+          <button class="btn" type="submit">Зберегти</button>
+        </form></div>
+      <div class="card"><h2>Історія змін</h2><ul class="list">${hist || `<li class="empty-art">${ART.sleepy}<span>Змін поки немає</span></li>`}</ul></div>`;
+    updateFoodPreview(app.querySelector('form[data-form="food"]'));
+  }
+  function updateFoodPreview(f) {
+    if (!f) return;
+    const g = parseNum(f.elements.grams.value), t = parseInt(f.elements.times.value, 10);
+    f.querySelector('[data-food-preview]').textContent = g > 0 && t > 0 ? `Разом: ${fmtNum(g * t)} г на день` : '';
+  }
+
+  // ================= блоки на головній =================
+  function homeMore() {
+    const notes = sortedNotes(), lastN = notes[0], cur = sortedFood()[0];
+    const pc = primaryContact(), er = db.contacts.find(c => c.role === 'er' && c !== pc);
+    return `
+      <section class="more-grid">
+        <button class="more-card pk" data-go="#notes">
+          <span class="mc-ic">${icon('note')}</span><span class="mc-title">Блокнот</span>
+          <span class="mc-sub">${notes.length ? `${notes.length} ${plural(notes.length, 'запис', 'записи', 'записів')}` : 'ваші нотатки'}</span>
+          ${lastN ? `<span class="mc-last">${esc(lastN.title)}</span>` : ''}
+        </button>
+        <button class="more-card pc" data-go="#food">
+          <span class="mc-ic">${icon('bowl')}</span><span class="mc-title">Харчування</span>
+          ${cur ? `<span class="mc-sub">${esc(cur.name)}</span><span class="mc-last">${cur.times} × ${fmtNum(cur.grams)} г</span>` : '<span class="mc-sub">вказати корм і норму</span>'}
+        </button>
+      </section>
+      <section class="card vet">
+        <div class="vet-head"><h2 style="margin:0">Ветеринар</h2><button class="link" data-go="#contacts">Усі контакти</button></div>
+        ${pc ? contactCard(pc, true) : `<button class="ghost" data-go="#contact-edit/new">${icon('plus')}Додати ветеринара</button>`}
+        ${er ? contactCard(er, true) : ''}
+        <div style="margin-top:12px"><button class="ghost" data-go="#note-edit/new/visit">${icon('note')}Записати візит до лікаря</button></div>
+      </section>`;
+  }
+
+  function viewMeasure(k) {
+    const cfg = MEASURES[k];
+    if (!cfg) return viewHome();
+    const pts = sortedMeasure(k), last = pts[pts.length - 1], first = pts[0];
+    const stats = last ? `<div class="stats">
+        <div class="stat"><div class="v">${fmtNum(last.v)} ${cfg.unit}</div><div class="l">зараз (${fmtDate(last.date)})</div></div>
+        ${pts.length > 1 ? `<div class="stat"><div class="v">${signed(last.v - first.v)} ${cfg.unit}</div><div class="l">з ${fmtDate(first.date)}</div></div>` : ''}
+      </div>` : '';
+    const hist = pts.slice().reverse().map((p, i, arr) => {
+      const prev = arr[i + 1];
+      return `<li><div class="main"><div class="title">${fmtNum(p.v)} ${cfg.unit}</div>
+        <div class="meta">${fmtDate(p.date)}${prev ? ' · ' + signed(p.v - prev.v) + ' ' + cfg.unit : ''}</div></div>
+        <button class="del" data-del-measure="${p.id}" aria-label="Видалити">×</button></li>`;
+    }).join('');
+    app.innerHTML = backBar(`${cfg.label}, ${cfg.unit}`) + `
+      <div class="card">${stats}<div class="chart" id="chart"></div></div>
+      <div class="card"><h2>Новий замір</h2>
+        <form class="row" data-form="measure" data-k="${k}">
+          <label class="field"><span>Дата</span><input type="date" name="date" value="${todayStr()}" max="${todayStr()}" required></label>
+          <label class="field"><span>${cfg.short || cfg.label}, ${cfg.unit}</span><input name="v" inputmode="decimal" autocomplete="off" placeholder="${k === 'weight' ? '1,75' : '24'}" required></label>
+          <button class="btn" type="submit">Додати</button>
+        </form>
+      </div>
+      <div class="card"><h2>Історія</h2><ul class="list">${hist || `<li class="empty-art">${ART.sleepy}<span>Замірів поки немає</span></li>`}</ul></div>`;
+    lineChart(document.getElementById('chart'), pts, cfg.unit);
+  }
+
+  function viewCare(cat) {
+    const c = CATS[cat];
+    if (!c) return viewHome();
+    const kind = KIND[c.kind];
+    const list = eventsFor(cat);
+    const names = [...new Set(db.events.filter(e => e.cats.some(x => CATS[x].kind === c.kind)).map(e => e.name))];
+    const s = careStatus(cat);
+    const summary = s.next ? `<div class="stats"><div class="stat"><div class="v" style="${s.alert ? 'color:var(--critical)' : ''}">${s.alert ? '⚠ ' : ''}${s.text}</div><div class="l">наступного разу ${fmtDate(s.next)}</div></div></div>` : '';
+    const checks = Object.keys(CATS).filter(k => CATS[k].kind === c.kind).map(k =>
+      `<label class="chk"><input type="checkbox" name="cats" value="${k}" ${k === cat ? 'checked' : ''}>${CATS[k].label}</label>`).join('');
+    const hist = list.map(e => {
+      const nx = nextOf(e);
+      return `<li><div class="main"><div class="title">${esc(e.name)}</div>
+        <div class="meta">${fmtDate(e.date)}${nx ? ' → наступна ' + fmtDate(nx) : ' · без повтору'}${e.note ? ' · ' + esc(e.note) : ''}</div>
+        <div>${e.cats.map(x => `<span class="tag">${CATS[x].label}</span>`).join('')}</div></div>
+        <button class="del" data-del-event="${e.id}" aria-label="Видалити">×</button></li>`;
+    }).join('');
+    const sel = String(kind.interval);
+    app.innerHTML = backBar(`${icon(c.icon).replace('class="ic', 'style="width:26px;height:26px;vertical-align:-4px;margin-right:6px" class="ic')}${c.label}`) + `
+      ${summary ? `<div class="card">${summary}</div>` : ''}
+      <div class="note">${ART.bulb}<span>${NOTES[c.kind]}</span></div>
+      <div class="card"><h2>${c.kind === 'monthly' ? 'Записати обробку' : 'Записати щеплення'}</h2>
+        <form class="row" data-form="event">
+          <label class="field full"><span>Назва ${c.kind === 'monthly' ? 'препарату' : 'вакцини'}</span>
+            <input name="name" list="names" autocomplete="off" required placeholder="${c.kind === 'monthly' ? 'наприклад, таблетка або краплі' : 'як записано у ветпаспорті'}">
+            <datalist id="names">${names.map(n => `<option value="${esc(n)}">`).join('')}</datalist></label>
+          <div class="field full"><span>Захищає від (можна кілька)</span><div class="checks">${checks}</div></div>
+          <label class="field"><span>Дата</span><input type="date" name="date" value="${todayStr()}" required></label>
+          <label class="field"><span>Повторити через</span>
+            <select name="interval">
+              <option value="1" ${sel === '1' ? 'selected' : ''}>1 місяць</option>
+              <option value="3">3 місяці</option>
+              <option value="12" ${sel === '12' ? 'selected' : ''}>12 місяців</option>
+              <option value="custom">Своя дата</option>
+              <option value="0">Не повторювати</option>
+            </select></label>
+          <label class="field hidden" data-custom><span>Наступна дата</span><input type="date" name="next"></label>
+          <label class="field full"><span>Нотатка (необов’язково)</span><input name="note" autocomplete="off"></label>
+          <div class="preview" data-preview></div>
+          <button class="btn" type="submit">Додати</button>
+        </form>
+      </div>
+      <div class="card"><h2>Історія</h2><ul class="list">${hist || `<li class="empty-art">${ART.sleepy}<span>Записів поки немає</span></li>`}</ul></div>`;
+    updatePreview(app.querySelector('form[data-form="event"]'));
+  }
+
+  function updatePreview(form) {
+    if (!form) return;
+    const custom = form.interval.value === 'custom';
+    form.querySelector('[data-custom]').classList.toggle('hidden', !custom);
+    form.next.required = custom;
+    let nx = null;
+    if (custom) nx = form.next.value || null;
+    else if (form.date.value && Number(form.interval.value) > 0) nx = addMonths(form.date.value, Number(form.interval.value));
+    const d = nx ? daysUntil(nx) : null;
+    form.querySelector('[data-preview]').textContent = nx
+      ? `Наступного разу: ${fmtDate(nx)} (${d < 0 ? 'вже прострочено' : d === 0 ? 'сьогодні' : 'через ' + days(d)})`
+      : (custom ? '' : 'Без нагадування');
+  }
+
+  function render() {
+    const [view, arg] = route();
+    if (view === 'm') viewMeasure(arg);
+    else if (view === 'care') viewCare(arg);
+    else if (view === 'notes') viewNotes();
+    else if (view === 'note') viewNote(arg);
+    else if (view === 'note-edit') viewNoteEdit(arg, route()[2]);
+    else if (view === 'contacts') viewContacts();
+    else if (view === 'contact-edit') viewContactEdit(arg);
+    else if (view === 'food') viewFood();
+    else viewHome();
+    document.title = (db.pet.name ? db.pet.name + ' · ' : '') + 'Мій хвостик';
+    renderTabbar(view);
+  }
+  const TABS = [
+    { id: 'home', label: 'Головна', icon: 'paw', go: '#', views: ['', 'm', 'care'] },
+    { id: 'food', label: 'Харчування', icon: 'bowl', go: '#food', views: ['food'] },
+    { id: 'contacts', label: 'Контакти', icon: 'phone', go: '#contacts', views: ['contacts', 'contact-edit'] },
+    { id: 'notes', label: 'Блокнот', icon: 'note', go: '#notes', views: ['notes', 'note', 'note-edit'] },
+  ];
+  function renderTabbar(view) {
+    const cur = TABS.find(t => t.views.includes(view || '')) || TABS[0];
+    document.getElementById('tabbar').innerHTML = TABS.map(t =>
+      `<button class="tab${t === cur ? ' on' : ''}" data-tab-go="${t.go}" ${t === cur ? 'aria-current="page"' : ''}>${icon(t.icon).replace('class="ic filled"', 'class="ic filled" style="width:22px;height:22px"')}${t.label}</button>`).join('');
+  }
+  document.getElementById('tabbar').addEventListener('click', ev => {
+    const b = ev.target.closest('[data-tab-go]'); if (!b) return;
+    if (location.hash === b.dataset.tabGo || (b.dataset.tabGo === '#' && !location.hash)) window.scrollTo({ top: 0, behavior: 'smooth' });
+    else location.hash = b.dataset.tabGo;
+  });
+  window.addEventListener('hashchange', () => { render(); window.scrollTo(0, 0); });
+  let rT; window.addEventListener('resize', () => { clearTimeout(rT); rT = setTimeout(() => { if (route()[0] === 'm') render(); }, 150); });
+
+  // ---------- події ----------
+  app.addEventListener('click', ev => {
+    const go = ev.target.closest('[data-go]');
+    if (go) { location.hash = go.dataset.go; return; }
+    const act = ev.target.closest('[data-action]');
+    if (act) {
+      const a = act.dataset.action;
+      if (a === 'profile') openProfile();
+      if (a === 'photo') photoFile.click();
+      if (a === 'export') exportData();
+      if (a === 'import') importFile.click();
+      return;
+    }
+    const dm = ev.target.closest('[data-del-measure]');
+    if (dm) {
+      const k = route()[1], p = db.measures[k].find(x => x.id === dm.dataset.delMeasure);
+      if (p && confirm(`Видалити замір ${fmtNum(p.v)} ${MEASURES[k].unit} від ${fmtDate(p.date)}?`)) {
+        db.measures[k] = db.measures[k].filter(x => x.id !== p.id); save(); render();
+      }
+      return;
+    }
+    const de = ev.target.closest('[data-del-event]');
+    if (de) {
+      const e = db.events.find(x => x.id === de.dataset.delEvent);
+      if (e && confirm(`Видалити запис «${e.name}» від ${fmtDate(e.date)}?` + (e.cats.length > 1 ? ' Він зникне з усіх пунктів: ' + e.cats.map(x => CATS[x].label).join(', ') + '.' : ''))) {
+        db.events = db.events.filter(x => x.id !== e.id); save(); render();
+      }
+    }
+  });
+  app.addEventListener('input', ev => { const f = ev.target.closest('form[data-form="event"]'); if (f) updatePreview(f); });
+  app.addEventListener('change', ev => { const f = ev.target.closest('form[data-form="event"]'); if (f) updatePreview(f); });
+  app.addEventListener('submit', ev => {
+    const f = ev.target; ev.preventDefault();
+    if (f.dataset.form === 'measure') {
+      const v = parseNum(f.v.value);
+      if (!(v > 0)) { f.v.setCustomValidity('Введіть число, наприклад 1,75'); f.v.reportValidity(); f.v.setCustomValidity(''); return; }
+      db.measures[f.dataset.k].push({ id: uid(), date: f.date.value, v });
+      save(); render();
+    }
+    if (f.dataset.form === 'event') {
+      const cats = [...f.querySelectorAll('input[name="cats"]:checked')].map(x => x.value);
+      if (!cats.length) { alert('Позначте хоча б один пункт у «Захищає від».'); return; }
+      const custom = f.interval.value === 'custom';
+      db.events.push({
+        id: uid(), cats, name: f.elements.name.value.trim(), date: f.date.value,
+        interval: custom ? 0 : Number(f.interval.value), next: custom ? f.next.value : '', note: f.note.value.trim(),
+      });
+      save(); render();
+    }
+  });
+
+  // ---------- події: блокнот, контакти, харчування ----------
+  app.addEventListener('click', ev => {
+    const tf = ev.target.closest('[data-tag-filter]');
+    if (tf) { noteTag = tf.dataset.tagFilter; app.querySelectorAll('.fchip').forEach(b => b.classList.toggle('on', b === tf)); renderNoteList(); return; }
+    if (ev.target.closest('[data-action="note-photo"]')) { notePhotoFile.click(); return; }
+    const pd = ev.target.closest('[data-photo-del]');
+    if (pd) { draftPhotos.splice(Number(pd.dataset.photoDel), 1); renderDraftPhotos(); return; }
+    const dn = ev.target.closest('[data-del-note]');
+    if (dn) {
+      const n = db.notes.find(x => x.id === dn.dataset.delNote);
+      if (n && confirm(`Видалити запис «${n.title}»?`)) { db.notes = db.notes.filter(x => x !== n); save(); location.hash = '#notes'; }
+      return;
+    }
+    const dc = ev.target.closest('[data-del-contact]');
+    if (dc) {
+      const c = db.contacts.find(x => x.id === dc.dataset.delContact);
+      if (c && confirm(`Видалити контакт «${c.name}»?`)) { db.contacts = db.contacts.filter(x => x !== c); save(); location.hash = '#contacts'; }
+      return;
+    }
+    const df = ev.target.closest('[data-del-food]');
+    if (df) {
+      const f = db.food.find(x => x.id === df.dataset.delFood);
+      if (f && confirm(`Видалити запис про «${f.name}» від ${fmtDate(f.date)}?`)) { db.food = db.food.filter(x => x !== f); save(); render(); }
+    }
+  });
+  app.addEventListener('keydown', ev => {
+    if (ev.target.matches && ev.target.matches('input[data-phone]') && ev.key.length === 1 && !ev.ctrlKey && !ev.metaKey && !/[\d+()\- ]/.test(ev.key)) ev.preventDefault();
+  });
+  app.addEventListener('focusin', ev => { if (ev.target.matches && ev.target.matches('input[data-phone]')) ev.target.dataset.prev = ev.target.value; });
+  app.addEventListener('input', ev => {
+    if (ev.target.matches && ev.target.matches('input[data-phone]')) { maskPhone(ev.target, ev); return; }
+    if (ev.target.id === 'noteSearch') { noteQuery = ev.target.value; renderNoteList(); return; }
+    const ff = ev.target.closest('form[data-form="food"]'); if (ff) updateFoodPreview(ff);
+  });
+  app.addEventListener('change', ev => {
+    const nf = ev.target.closest('form[data-form="note"]');
+    if (nf && ev.target.name === 'tags') nf.querySelector('[data-visit]').classList.toggle('hidden', !nf.querySelector('input[name="tags"][value="visit"]').checked);
+  });
+  app.addEventListener('submit', ev => {
+    const f = ev.target, E = f.elements, kind = f.dataset.form;
+    if (kind === 'note') {
+      ev.preventDefault();
+      const tags = [...f.querySelectorAll('input[name="tags"]:checked')].map(x => x.value);
+      const text = E.text.value.trim();
+      const visit = tags.includes('visit')
+        ? { clinic: E.clinic.value.trim(), reason: E.reason.value.trim(), said: E.said.value.trim(), prescribed: E.prescribed.value.trim() } : null;
+      let title = E.title.value.trim();
+      if (!title && !text && !draftPhotos.length && !(visit && (visit.reason || visit.said || visit.prescribed))) {
+        alert('Запис порожній: додайте заголовок, текст або фото.'); return;
+      }
+      if (!title) title = visit && visit.reason ? 'Візит: ' + visit.reason : (text.split('\n')[0].slice(0, 60) || (visit ? 'Візит до лікаря' : 'Фото'));
+      const data = { date: E.date.value, title, text, tags, visit, photos: draftPhotos.slice() };
+      const before = JSON.stringify(db.notes), id = f.dataset.id;
+      let nid = id;
+      if (id) Object.assign(db.notes.find(x => x.id === id), data);
+      else { nid = uid(); db.notes.push({ id: nid, created: Date.now(), ...data }); }
+      if (!save()) { db.notes = JSON.parse(before); return; }
+      location.hash = '#note/' + nid;
+    }
+    if (kind === 'contact') {
+      ev.preventDefault();
+      const pd = normDigits(E.phone.value);
+      if (pd && pd.length !== 12) { E.phone.setCustomValidity('Номер неповний. Формат: +38 (0XX) XXX-XX-XX'); E.phone.reportValidity(); E.phone.setCustomValidity(''); return; }
+      const data = { role: E.role.value, name: E.cname.value.trim(), phone: fmtPhone(E.phone.value), address: E.address.value.trim(), note: E.note.value.trim(), primary: E.primary.checked };
+      if (data.primary) db.contacts.forEach(c => { c.primary = false; });
+      const id = f.dataset.id;
+      if (id) Object.assign(db.contacts.find(x => x.id === id), data);
+      else db.contacts.push({ id: uid(), ...data });
+      save(); location.hash = '#contacts';
+    }
+    if (kind === 'food') {
+      ev.preventDefault();
+      const grams = parseNum(E.grams.value), times = parseInt(E.times.value, 10);
+      if (!(grams > 0)) { E.grams.setCustomValidity('Введіть число, наприклад 40'); E.grams.reportValidity(); E.grams.setCustomValidity(''); return; }
+      db.food.push({ id: uid(), created: Date.now(), date: E.date.value, name: E.food.value.trim(), grams, times, note: E.note.value.trim() });
+      save(); render(); window.scrollTo(0, 0);
+    }
+  });
+
+  // ---------- профіль і фото ----------
+  const petDialog = document.getElementById('petDialog'), petForm = document.getElementById('petForm');
+  function openProfile() {
+    const p = db.pet;
+    petForm.elements.name.value = p.name; petForm.sex.value = p.sex; petForm.birth.value = p.birth; petForm.chip.value = p.chip; petForm.chipDate.value = p.chipDate || ''; petForm.chipDate.max = todayStr();
+    petForm.birth.max = todayStr();
+    petDialog.showModal();
+  }
+  petDialog.addEventListener('close', () => {
+    if (petDialog.returnValue !== 'save') return;
+    Object.assign(db.pet, { name: petForm.elements.name.value.trim(), sex: petForm.sex.value, birth: petForm.birth.value, chip: petForm.chip.value.trim(), chipDate: petForm.chipDate.value });
+    save(); render();
+  });
+  document.getElementById('photoChange').onclick = () => photoFile.click();
+  document.getElementById('photoRemove').onclick = () => { db.pet.photo = ''; save(); render(); };
+  const photoFile = document.getElementById('photoFile');
+  photoFile.onchange = () => {
+    const f = photoFile.files[0]; photoFile.value = '';
+    if (!f) return;
+    const img = new Image(), url = URL.createObjectURL(f);
+    img.onload = () => {
+      const S = 360, c = document.createElement('canvas'); c.width = c.height = S;
+      const side = Math.min(img.width, img.height);
+      c.getContext('2d').drawImage(img, (img.width - side) / 2, (img.height - side) / 2, side, side, 0, 0, S, S);
+      URL.revokeObjectURL(url);
+      db.pet.photo = c.toDataURL('image/jpeg', 0.85); save(); render();
+    };
+    img.onerror = () => { URL.revokeObjectURL(url); alert('Не вдалося відкрити це зображення.'); };
+    img.src = url;
+  };
+
+  // ---------- резервна копія ----------
+  async function exportData() {
+    const name = `my-pet-${todayStr()}.json`;
+    const json = JSON.stringify(db, null, 2);
+    const file = new File([json], name, { type: 'application/json' });
+    // на телефоні — меню «Поділитися»: звідти «Зберегти у Файли» → iCloud Drive
+    if (navigator.canShare && navigator.canShare({ files: [file] }) && matchMedia('(pointer: coarse)').matches) {
+      try { await navigator.share({ files: [file], title: 'Копія «Мій хвостик»' }); markBackup(); }
+      catch (e) { if (e.name !== 'AbortError') alert('Не вдалося поділитися файлом: ' + e.message); }
+      return;
+    }
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([json], { type: 'application/json' }));
+    a.download = name;
+    a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    markBackup();
+  }
+  function markBackup() {
+    db.meta = db.meta || {}; db.meta.lastBackup = Date.now(); save(false);
+    if (route()[0] === '' || route()[0] === undefined) render();
+  }
+
+  // ---------- захист даних ----------
+  const BACKUP_EVERY_DAYS = 7;
+  let storePersisted = null; // true / false / null (невідомо)
+  function backupBanner() {
+    const m = db.meta || {}, now = Date.now();
+    const since = m.lastBackup || m.firstRun || now;
+    const days = Math.floor((now - since) / 864e5);
+    const changed = (m.lastChange || 0) > (m.lastBackup || 0);
+    if (!changed || days < BACKUP_EVERY_DAYS) return '';
+    const text = m.lastBackup ? `Остання копія даних — ${days} ${plural(days, 'день', 'дні', 'днів')} тому` : 'Ви ще не зберігали копію даних';
+    return `<div class="backup-banner">
+      <div><b>${text}</b><div class="muted">Збережіть копію в iCloud Drive, щоб нічого не загубити, навіть якщо телефон зміниться.</div></div>
+      <button class="btn" data-action="export">Зберегти</button>
+    </div>`;
+  }
+  function storeStatusText() {
+    const m = db.meta || {};
+    const last = m.lastBackup ? `Остання копія: ${(d => `${pad(d.getDate())}.${pad(d.getMonth() + 1)}.${d.getFullYear()}`)(new Date(m.lastBackup))}.` : 'Копій ще не було.';
+    const st = storePersisted === true ? 'Дані захищені від автоочищення браузером.'
+      : storePersisted === false ? 'Браузер може очистити дані — регулярно зберігайте копію.' : '';
+    return `${last} ${st}`;
+  }
+  (async () => {
+    try {
+      if (navigator.storage && navigator.storage.persist) {
+        storePersisted = await navigator.storage.persisted() || await navigator.storage.persist();
+        if (route()[0] === '' || route()[0] === undefined) render();
+      }
+    } catch (e) {}
+  })();
+  const importFile = document.getElementById('importFile');
+  importFile.onchange = async () => {
+    const f = importFile.files[0]; importFile.value = '';
+    if (!f) return;
+    try {
+      const d = JSON.parse(await f.text());
+      if (!d.pet || !d.measures || !Array.isArray(d.events)) throw 0;
+      if (confirm('Замінити поточні дані даними з файлу?')) { db = migrate(d); save(); render(); }
+    } catch (e) { alert('Це не файл копії «Мій хвостик».'); }
+  };
+
+  render();
+  if (!db.pet.name && route()[0] === '') openProfile();
+
+  // офлайн-режим (працює тільки з https або localhost)
+  if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+    navigator.serviceWorker.register('sw.js').catch(() => {});
+  }
+})();
+</script>
+</body>
+</html>
