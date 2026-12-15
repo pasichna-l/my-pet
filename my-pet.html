@@ -411,6 +411,99 @@
   }
 
   #askDialog { width: min(340px, 88vw); }
+  /* налаштування */
+  .owner-card { width: 100%; display: flex; align-items: center; gap: 14px; text-align: left; cursor: pointer; font: inherit; color: inherit; border: 0; background: transparent; padding: 0; }
+  .co-box { border-top: 1px solid var(--border); margin-top: 14px; padding-top: 4px; }
+  .co-box summary { list-style: none; display: flex; align-items: center; gap: 12px; padding: 10px 0 4px; cursor: pointer; }
+  .co-box summary::-webkit-details-marker { display: none; }
+  .co-box summary .title { font-weight: 700; }
+  .co-chev { transform: rotate(90deg); transition: transform .15s; }
+  .co-box[open] .co-chev { transform: rotate(-90deg); }
+  .co-body { padding: 6px 0 4px 48px; display: grid; gap: 6px; justify-items: start; }
+  .co-body a { color: var(--accent); font-weight: 600; }
+  .avatar { border-radius: 50%; background: var(--lilac-soft); color: var(--accent); display: grid; place-items: center; overflow: hidden; flex: none; }
+  .avatar img { width: 100%; height: 100%; object-fit: cover; }
+  .avatar b { font-size: 22px; font-weight: 800; }
+  .oc-name { font-size: 18px; font-weight: 800; display: block; overflow-wrap: anywhere; }
+  .set-main { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+  .set-main .meta { font-size: 13px; color: var(--text-secondary); overflow-wrap: anywhere; }
+  .set-chev { color: var(--text-secondary); display: grid; }
+  .set-card { padding: 6px 16px; }
+  .set-list { list-style: none; margin: 0; padding: 0; }
+  .set-list li + li { border-top: 1px solid var(--border); }
+  .set-row { width: 100%; display: flex; align-items: center; gap: 12px; border: 0; background: transparent; padding: 12px 0; text-align: left; font: inherit; color: inherit; cursor: pointer; }
+  .set-row .title { font-weight: 700; }
+  .set-ic { width: 36px; height: 36px; border-radius: 12px; background: var(--lilac-soft); color: var(--accent); display: grid; place-items: center; flex: none; }
+  .set-ic svg { width: 20px; height: 20px; }
+  .set-h { display: flex; align-items: center; gap: 8px; }
+  .set-h svg { width: 20px; height: 20px; color: var(--accent); }
+  .set-hint { font-size: 13px; margin: -4px 0 12px; }
+  .seg { display: flex; background: var(--surface-2); border-radius: 14px; padding: 4px; gap: 4px; }
+  .seg label { flex: 1; position: relative; }
+  .seg input { position: absolute; opacity: 0; pointer-events: none; }
+  .seg span { display: block; text-align: center; padding: 9px 4px; border-radius: 10px; font-size: 13.5px; font-weight: 700; color: var(--text-secondary); cursor: pointer; }
+  .seg input:checked + span { background: var(--surface-1); color: var(--accent); box-shadow: 0 2px 8px rgba(0,0,0,.08); }
+  .seg input:focus-visible + span { outline: 2px solid var(--accent); }
+  .owner-photo { flex-basis: 100%; display: flex; flex-direction: column; align-items: center; gap: 10px; margin-bottom: 4px; }
+  .owner-photo .avatar b { font-size: 34px; }
+  .vc a { color: var(--accent); }
+
+  /* ===== темна тема ===== */
+  html[data-theme="dark"] {
+    color-scheme: dark;
+    --bg: #17131f; --surface-1: #221c2e; --surface-2: #2d2640; --border: #342c47; --grid: #2d2640;
+    --text-primary: #f1edf8; --text-secondary: #a8a0bd;
+    --accent: #a48cf0; --accent-2: #b9a6f5; --hero: #5a43a3; --accent-ink: #ffffff; --series-1: #a48cf0;
+    --yellow-soft: #3a321f; --pink-soft: #3e2431; --lilac-soft: #2e2747;
+    --critical: #ff6f85; --critical-bg: #40202a; --good: #6ccf86;
+    --shadow: 0 10px 30px rgba(0, 0, 0, .35);
+  }
+  html[data-theme="dark"] body {
+    background:
+      radial-gradient(circle at -40px 120px, #4a2636 0 90px, transparent 91px),
+      radial-gradient(circle at calc(100% + 30px) 70%, #352a5c 0 80px, transparent 81px),
+      radial-gradient(circle at 15% 100%, #463a17 0 60px, transparent 61px),
+      var(--bg);
+    background-attachment: fixed;
+  }
+  /* пастельні плитки лишаються світлими, текст на них — темний */
+  html[data-theme="dark"] .svc-tile:not(.add), html[data-theme="dark"] .cmd-tile { --text-primary: #2a2340; color: #2a2340; }
+  html[data-theme="dark"] .svc-tile.add .svc-ic { background: var(--surface-2); }
+  html[data-theme="dark"] .tile-head .hi, html[data-theme="dark"] .mc-ic, html[data-theme="dark"] .feat-ic { background: var(--surface-1); }
+  html[data-theme="dark"] .note { color: #f0dc9a; }
+  html[data-theme="dark"] .backup-banner .muted { color: #d9c88f; }
+  html[data-theme="dark"] .feat-l, html[data-theme="dark"] .feat-ic { color: #ff9fb6; }
+  html[data-theme="dark"] .visit-box, html[data-theme="dark"] .visit-fields { background: #1f2a40; }
+  html[data-theme="dark"] .more-card.pc { background: #3b2b1d; }
+  html[data-theme="dark"] .toast { background: #3a3152; color: #fff; }
+  html[data-theme="dark"] input::placeholder, html[data-theme="dark"] textarea::placeholder { color: #6f6786; }
+  html[data-theme="dark"] input[type="checkbox"] { border-color: #6f6786; }
+  html[data-theme="dark"] .dose { border-color: #6f6786; }
+  html[data-theme="dark"] .seg input:checked + span { box-shadow: 0 2px 8px rgba(0,0,0,.4); }
+  html[data-theme="dark"] .tabbar { box-shadow: 0 10px 30px rgba(0, 0, 0, .5); }
+  html[data-theme="dark"] .hero .photo { border-color: var(--surface-1); }
+  html[data-theme="dark"] .tile .bg-art { opacity: .16; }
+  /* календар */
+  .cal-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+  .cal-head b { font-size: 17px; }
+  .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
+  .cal-wd span { text-align: center; font-size: 11.5px; font-weight: 700; color: var(--text-secondary); padding-bottom: 4px; }
+  .cday { border: 0; background: transparent; border-radius: 12px; aspect-ratio: 1; min-height: 40px; display: flex; flex-direction: column; align-items: center;
+          justify-content: center; gap: 3px; font: inherit; font-weight: 700; font-size: 14px; color: var(--text-primary); cursor: pointer; padding: 0; }
+  .cday i { display: flex; gap: 3px; height: 6px; }
+  .cday.today { background: var(--surface-2); color: var(--accent); }
+  .cday.sel { background: var(--accent); color: #fff; }
+  .cday.sel .dot { box-shadow: 0 0 0 1.5px #fff; }
+  .dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; flex: none; }
+  .dot.done { background: #3d9e5f; } .dot.due { background: #ef9a4c; } .dot.late { background: var(--critical); }
+  .cal-legend { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-top: 12px; font-size: 12.5px; color: var(--text-secondary); font-weight: 600; }
+  .cal-legend span { display: inline-flex; align-items: center; gap: 6px; }
+  .cal-legend .ghost { margin-left: auto; padding: 6px 12px; }
+  .cal-item { width: 100%; display: flex; align-items: center; gap: 10px; border: 0; background: transparent; padding: 8px 0; text-align: left; font: inherit; color: inherit; cursor: pointer; }
+  .ci-main { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+  .ci-main .meta { font-size: 12.5px; color: var(--text-secondary); overflow-wrap: anywhere; }
+  .ci-date { font-size: 13px; font-weight: 700; color: var(--text-secondary); text-align: right; flex: none; }
+  .ci-date small { font-weight: 600; }
   .swatches { display: flex; flex-wrap: wrap; gap: 8px; }
   .swatches label { position: relative; }
   .swatches input { position: absolute; opacity: 0; pointer-events: none; }
@@ -428,7 +521,7 @@
   .cmd-name { font-weight: 800; font-size: 15px; line-height: 1.2; overflow-wrap: anywhere; }
   .cmd-lvl { font-size: 12.5px; font-weight: 600; color: var(--fg); margin-top: 2px; }
   .cmd-edit { grid-column: 1 / -1; background: var(--surface-1); border-radius: 22px; padding: 14px; box-shadow: var(--shadow); }
-  .ask-text { font-size: 16px; font-weight: 700; line-height: 1.35; margin: 4px 0 16px; overflow-wrap: anywhere; }
+  .ask-text { font-size: 16px; font-weight: 700; line-height: 1.35; margin: 4px 0 16px; overflow-wrap: anywhere; white-space: pre-line; }
   .btn.danger-btn { background: var(--critical); }
   #callDialog { width: min(360px, 88vw); }
   .call-card { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 4px; }
@@ -558,7 +651,7 @@
 (() => {
   'use strict';
   const KEY = 'my-pet.v1';
-  const APP_VERSION = '1.2', APP_DATE = '14.12.2026';
+  const APP_VERSION = '1.3', APP_DATE = '15.12.2026';
 
   // ---------- іконки ----------
   const ICONS = {
@@ -602,6 +695,13 @@
     alert: '<svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.5v.01"/></svg>',
     check: '<svg class="ic" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
     printer: '<svg class="ic" viewBox="0 0 24 24"><path d="M7 9V3.5h10V9"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M7 14h10v6.5H7z"/></svg>',
+    gear: '<svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>',
+    mail: '<svg class="ic" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg>',
+    moon: '<svg class="ic" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>',
+    bell: '<svg class="ic" viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 1 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></svg>',
+    save: '<svg class="ic" viewBox="0 0 24 24"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5"/><path d="M5 19.5h14"/></svg>',
+    info: '<svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.5v.01"/></svg>',
+    users: '<svg class="ic" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 19.5c.7-3.4 3-5.2 6-5.2s5.3 1.8 6 5.2"/><path d="M15.5 5.2a3.2 3.2 0 0 1 0 5.8M17.5 14.6c1.7.6 3 2.2 3.5 4.9"/></svg>',
     share: '<svg class="ic" viewBox="0 0 24 24"><path d="M12 15V3.5M8 7.5l4-4 4 4"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>',
   });
   const icon = n => ICONS[n] || '';
@@ -697,6 +797,10 @@
   ];
 
   // ---------- зберігання ----------
+  const blankPerson = () => ({ last: '', first: '', middle: '', phone: '', email: '', photo: '' });
+  const DEFAULT_SETTINGS = { theme: 'auto', remind: 'd1-10' };
+  const REMIND = { 'd1-10': ['напередодні о 10:00', '-PT14H'], 'd1-19': ['напередодні о 19:00', '-PT5H'], 'd0-9': ['у сам день о 9:00', 'PT9H'], 'none': ['без нагадування', ''] };
+  const fullName = o => [o.last, o.first, o.middle].filter(Boolean).join(' ');
   const blank = () => ({
     pet: { name: '', sex: '', breed: '', birth: '', chip: '', chipDate: '', photo: '', features: '' },
     measures: { weight: [], height: [] },
@@ -706,8 +810,12 @@
     food: [],
     sections: DEFAULT_SECTIONS.map(s => ({ ...s })),
     services: DEFAULT_SERVICES(),
+    owner: blankPerson(), coowner: blankPerson(),
+    settings: { ...DEFAULT_SETTINGS },
   });
   const migrate = d => {
+    d.owner = { ...blankPerson(), ...(d.owner || {}) }; d.coowner = { ...blankPerson(), ...(d.coowner || {}) };
+    d.settings = { ...DEFAULT_SETTINGS, ...(d.settings || {}) };
     for (const k of ['notes', 'contacts', 'food']) if (!Array.isArray(d[k])) d[k] = [];
     if (!Array.isArray(d.sections)) d.sections = DEFAULT_SECTIONS.map(s => ({ ...s }));
     if (!Array.isArray(d.services)) d.services = DEFAULT_SERVICES();
@@ -894,9 +1002,9 @@
       <header class="top">
         <span class="logo">${icon('paw')}</span><h1>Мій хвостик</h1>
         ${(() => { const pc = primaryContact(); return pc && pc.phone ? `<button class="icon-btn call-top" data-action="call" aria-label="Подзвонити: ${esc(pc.name)}" title="Подзвонити: ${esc(pc.name)}">${icon('phone')}</button>` : ''; })()}
+        <button class="icon-btn" data-go="#calendar" aria-label="Календар" title="Календар">${icon('cal')}</button>
         <button class="icon-btn" data-action="profile" aria-label="Редагувати профіль">${icon('edit')}</button>
       </header>
-      ${backupBanner()}
       <section class="hero">
         <div class="hero-top">
           <div class="who">
@@ -920,11 +1028,6 @@
         <span class="feat-main"><span class="feat-l">Особливості</span><span class="feat-t">${nl2br(p.features)}</span></span></button>` : ''}
       <section class="tiles">${tile('weight')}${tile('height')}</section>
       <section class="card"><h2>Догляд і щеплення</h2>${group('monthly')}${group('yearly')}</section>
-      <footer>
-        <button class="ghost" data-action="export">Зберегти копію даних</button>
-        <button class="ghost" data-action="import">Завантажити копію</button>
-      </footer>
-      <div class="store-status">${storeStatusText()}</div>
       <div class="app-version">Версія ${APP_VERSION} · ${APP_DATE}</div>`;
   }
 
@@ -1305,7 +1408,7 @@
   function viewContacts() {
     const order = Object.keys(ROLES);
     const list = [...db.contacts].sort((a, b) => (b.primary - a.primary) || order.indexOf(a.role) - order.indexOf(b.role) || a.name.localeCompare(b.name, 'uk'));
-    app.innerHTML = backBar('Ветеринар і контакти', null) + `
+    app.innerHTML = backBar('Ветеринар і контакти', '#settings') + `
       <div class="toolbar" style="flex-wrap:wrap"><button class="btn" data-go="#contact-edit/new">${icon('plus')}Додати контакт</button>
         <button class="ghost" data-go="#vetcard">${icon('card')}Картка для ветеринара</button></div>
       ${list.length ? list.map(c => `<div class="card">${contactCard(c)}</div>`).join('')
@@ -1582,7 +1685,157 @@
       </form>`;
   }
 
-  // ================= КАЛЕНДАР =================
+  // ================= НАЛАШТУВАННЯ =================
+  const initials = o => ((o.first || '')[0] || '') + ((o.last || '')[0] || '');
+  const avatar = (o, size = 56) => `<span class="avatar" style="width:${size}px;height:${size}px">${o.photo ? `<img src="${o.photo}" alt="">` : initials(o) ? `<b>${esc(initials(o).toUpperCase())}</b>` : icon('person')}</span>`;
+  const setRow = (go, ic, title, sub) => `<li><button class="set-row" ${go}><span class="set-ic">${icon(ic)}</span>
+    <span class="set-main"><span class="title">${title}</span>${sub ? `<span class="meta">${sub}</span>` : ''}</span><span class="set-chev">${icon('chev')}</span></button></li>`;
+  const seg = (name, val, opts) => `<div class="seg" role="radiogroup">${opts.map(([v, l]) => `<label><input type="radio" name="${name}" value="${v}" ${String(val) === String(v) ? 'checked' : ''} data-setting="${name}"><span>${l}</span></label>`).join('')}</div>`;
+  let coOpen = false;
+  function viewSettings() {
+    const o = db.owner, co = db.coowner, st = db.settings, nc = db.contacts.length;
+    const m = db.meta || {}, lastB = m.lastBackup ? fmtDate(new Date(m.lastBackup).toISOString().slice(0, 10)) : 'ще не було';
+    app.innerHTML = backBar('Налаштування', null) + `
+      <div class="card owner-wrap">
+        <button class="owner-card" data-go="#owner/main">${avatar(o, 64)}
+          <span class="set-main"><span class="oc-name">${esc(fullName(o)) || 'Власник'}</span>
+            <span class="meta">${[o.phone, o.email].filter(Boolean).map(esc).join(' · ') || 'додайте ім’я, телефон і пошту'}</span></span><span class="set-chev">${icon('chev')}</span></button>
+        <details class="co-box"${coOpen ? ' open' : ''}>
+          <summary><span class="set-ic">${icon('users')}</span><span class="set-main"><span class="title">Співвласник</span>
+            <span class="meta">${esc(fullName(co)) || 'не вказано'}</span></span><span class="set-chev co-chev">${icon('chev')}</span></summary>
+          <div class="co-body">${fullName(co) || co.phone || co.email ? `
+            ${co.phone ? `<div class="c-line"><a href="${telHref(co.phone)}">${esc(co.phone)}</a></div>` : ''}
+            ${co.email ? `<div class="c-line"><a href="mailto:${esc(co.email)}">${esc(co.email)}</a></div>` : ''}` : '<div class="muted" style="font-size:13px">Можна додати другу людину, яка доглядає за улюбленцем. У картку для ветеринара ці дані не потрапляють.</div>'}
+            <button class="ghost" data-go="#owner/co">${icon('edit')}${fullName(co) || co.phone || co.email ? 'Змінити' : 'Додати співвласника'}</button></div>
+        </details>
+      </div>
+      <div class="card set-card"><ul class="set-list">
+        ${setRow('data-go="#contacts"', 'phone', 'Ветеринар і контакти', nc ? `${nc} ${plural(nc, 'контакт', 'контакти', 'контактів')}` : 'немає контактів')}
+        ${setRow('data-go="#vetcard"', 'card', 'Картка для ветеринара', 'PDF або текстом')}
+      </ul></div>
+      <div class="card"><h2 class="set-h">${icon('moon')}Тема</h2>${seg('theme', st.theme, [['light', 'Світла'], ['dark', 'Темна'], ['auto', 'Як у телефоні']])}</div>
+      <div class="card"><h2 class="set-h">${icon('bell')}Нагадування в календарі</h2>
+        <div class="muted set-hint">Коли телефон нагадає про подію, додану кнопкою «Додати в календар».</div>
+        <select data-setting="remind" aria-label="Час нагадування">${Object.entries(REMIND).map(([k, [l]]) => `<option value="${k}" ${st.remind === k ? 'selected' : ''}>${l[0].toUpperCase() + l.slice(1)}</option>`).join('')}</select></div>
+      <div class="card"><h2 class="set-h">${icon('save')}Резервна копія</h2>
+        <div class="muted set-hint">Остання копія: ${lastB}. ${storeStatusText().split('. ').slice(1).join('. ')}</div>
+        <div class="row"><button class="btn" data-action="export">Зберегти копію</button><button class="ghost" data-action="import">Відновити з файлу</button></div></div>
+      <div class="card"><h2 class="set-h">${icon('info')}Про застосунок</h2>
+        <div class="muted set-hint">«Мій хвостик», версія ${APP_VERSION} · ${APP_DATE}.</div>
+        <button class="ghost danger" data-action="wipe">Видалити всі дані</button></div>`;
+  }
+  function viewOwner(which) {
+    const co = which === 'co', o = co ? db.coowner : db.owner;
+    app.innerHTML = backBar(co ? 'Співвласник' : 'Власник', '#settings') + `
+      <form class="card row" data-form="owner" data-who="${co ? 'co' : 'main'}">
+        ${co ? '' : `<div class="owner-photo">${avatar(o, 96)}<div class="row"><button type="button" class="ghost" data-action="owner-photo">${icon('camera')}${o.photo ? 'Змінити фото' : 'Додати фото'}</button>
+          ${o.photo ? '<button type="button" class="ghost danger" data-action="owner-photo-del">Прибрати</button>' : ''}</div></div>`}
+        <label class="field full"><span>Прізвище</span><input name="last" value="${esc(o.last)}" autocomplete="family-name"></label>
+        <label class="field full"><span>Ім’я</span><input name="first" value="${esc(o.first)}" autocomplete="given-name" ${co ? '' : 'required'}></label>
+        <label class="field full"><span>По батькові</span><input name="middle" value="${esc(o.middle)}" autocomplete="additional-name"></label>
+        <label class="field full"><span>Телефон</span><input name="phone" type="tel" inputmode="tel" data-phone value="${esc(o.phone)}" autocomplete="tel" placeholder="+38 (0__) ___-__-__"></label>
+        <label class="field full"><span>Пошта</span><input name="email" type="email" inputmode="email" value="${esc(o.email)}" autocomplete="email" placeholder="name@example.com"></label>
+        <div class="muted" style="font-size:12.5px;flex-basis:100%">${co ? 'Дані співвласника зберігаються тільки тут і в картку для ветеринара не потрапляють.' : 'Ім’я, телефон і пошта власника показуються в картці для ветеринара.'}</div>
+        <div class="hact"><button class="btn" type="submit">Зберегти</button>${co && (fullName(o) || o.phone || o.email) ? '<button type="button" class="ghost danger" data-action="coowner-del">Видалити</button>' : ''}</div>
+      </form>`;
+  }
+  // тема
+  const darkMQ = matchMedia('(prefers-color-scheme: dark)');
+  function applyTheme() {
+    const t = db.settings.theme, dark = t === 'dark' || (t === 'auto' && darkMQ.matches);
+    document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+    document.querySelector('meta[name="theme-color"]').content = dark ? '#17131f' : '#fdeef0';
+  }
+  darkMQ.addEventListener && darkMQ.addEventListener('change', applyTheme);
+  applyTheme();
+  app.addEventListener('toggle', ev => { if (ev.target.classList && ev.target.classList.contains('co-box')) coOpen = ev.target.open; }, true);
+  app.addEventListener('change', ev => {
+    const el = ev.target.closest('[data-setting]'); if (!el) return;
+    const k = el.dataset.setting; db.settings[k] = el.value;
+    save(false); if (k === 'theme') applyTheme(); toast('Збережено');
+  });
+  app.addEventListener('submit', ev => {
+    const f = ev.target; if (f.dataset.form !== 'owner') return; ev.preventDefault();
+    const E = f.elements, pd = normDigits(E.phone.value);
+    if (pd && pd.length !== 12) { E.phone.setCustomValidity('Номер неповний. Формат: +38 (0XX) XXX-XX-XX'); E.phone.reportValidity(); E.phone.setCustomValidity(''); return; }
+    const o = f.dataset.who === 'co' ? db.coowner : db.owner;
+    Object.assign(o, { last: E.last.value.trim(), first: E.first.value.trim(), middle: E.middle.value.trim(), phone: pd ? fmtPhone(E.phone.value) : '', email: E.email.value.trim() });
+    save(); toast('Збережено'); location.hash = '#settings';
+  });
+  const ownerFile = document.createElement('input'); ownerFile.type = 'file'; ownerFile.accept = 'image/*'; ownerFile.className = 'hidden'; document.body.appendChild(ownerFile);
+  ownerFile.onchange = async () => {
+    const f = ownerFile.files[0]; ownerFile.value = ''; if (!f) return;
+    const d = await cropImage(f, { aspects: [['1:1', 1]], round: true, out: () => [320, 320], quality: 0.85 });
+    if (d) { db.owner.photo = d; save(); render(); toast('Фото оновлено'); }
+  };
+  app.addEventListener('click', async ev => {
+    const a = ev.target.closest('[data-action]'); if (!a) return;
+    const k = a.dataset.action;
+    if (k === 'owner-photo') ownerFile.click();
+    if (k === 'owner-photo-del') { db.owner.photo = ''; save(); render(); }
+    if (k === 'coowner-del' && await ask('Видалити дані співвласника?')) { db.coowner = blankPerson(); save(); location.hash = '#settings'; toast('Видалено'); }
+    if (k === 'wipe' && await ask('Видалити всі дані з цього телефону? Відновити їх можна буде лише з резервної копії.', 'Видалити все')) {
+      const theme = db.settings.theme; db = blank(); db.settings.theme = theme; db.meta = { firstRun: Date.now() }; save(false); rebuildTags(); location.hash = '#'; render(); toast('Усі дані видалено');
+    }
+  });
+
+  // ================= КАЛЕНДАР (екран) =================
+  const MONTHS = ['Січень', 'Лютий', 'Березень', 'Квітень', 'Травень', 'Червень', 'Липень', 'Серпень', 'Вересень', 'Жовтень', 'Листопад', 'Грудень'];
+  let calMonth = null, calDay = null;
+  // усе, що було (done) і що треба зробити (due)
+  function calEntries() {
+    const L = [];
+    db.events.forEach(e => L.push({ date: e.date, kind: 'done', title: e.name, sub: e.cats.map(c => CATS[c].label).join(', '), go: '#care/' + e.cats[0] }));
+    Object.keys(CATS).forEach(cat => { const st = careStatus(cat); if (st.next) L.push({ date: st.next, kind: 'due', title: CATS[cat].label, sub: st.last.name, go: '#care/' + cat }); });
+    db.services.forEach(s => {
+      (s.log || []).forEach(l => L.push({ date: l.date, kind: 'done', title: s.title, sub: l.note, go: '#svc/' + s.id }));
+      if (s.type === 'routine') { const st = svcStatus(s); if (st.next) L.push({ date: st.next, kind: 'due', title: s.title, sub: everyText(s.every), go: '#svc/' + s.id }); }
+      if (s.type === 'treatment') s.courses.forEach(c => L.push({ date: c.start, kind: 'done', title: 'Лікування: ' + c.drug, sub: c.days ? `курс ${c.days} ${plural(c.days, 'день', 'дні', 'днів')}` : '', go: '#svc/' + s.id }));
+    });
+    return L;
+  }
+  function viewCalendar() {
+    const today = todayStr(); calMonth = calMonth || today.slice(0, 7);
+    const all = calEntries(), by = {};
+    all.forEach(x => (by[x.date] = by[x.date] || []).push(x));
+    const [Y, Mo] = calMonth.split('-').map(Number), first = new Date(Y, Mo - 1, 1), daysIn = new Date(Y, Mo, 0).getDate();
+    const lead = (first.getDay() + 6) % 7; // тиждень з понеділка
+    let cells = '';
+    for (let i = 0; i < lead; i++) cells += '<span></span>';
+    for (let d = 1; d <= daysIn; d++) {
+      const ds = `${calMonth}-${pad(d)}`, xs = by[ds] || [], done = xs.some(x => x.kind === 'done'), due = xs.some(x => x.kind === 'due');
+      const late = due && ds < today;
+      cells += `<button class="cday${ds === today ? ' today' : ''}${ds === calDay ? ' sel' : ''}" data-day="${ds}" aria-label="${fmtDate(ds)}${xs.length ? ', записів: ' + xs.length : ''}">
+        <span>${d}</span><i>${done ? '<b class="dot done"></b>' : ''}${due ? `<b class="dot ${late ? 'late' : 'due'}"></b>` : ''}</i></button>`;
+    }
+    const item = x => `<li><button class="cal-item" data-go="${x.go}"><b class="dot ${x.kind === 'due' ? (x.date < today ? 'late' : 'due') : 'done'}"></b>
+      <span class="ci-main"><span class="title">${esc(x.title)}</span>${x.sub ? `<span class="meta">${esc(x.sub)}</span>` : ''}</span>
+      <span class="ci-date">${x.kind === 'due' ? (x.date < today ? 'прострочено' : x.date === today ? 'сьогодні' : 'через ' + days(daysUntil(x.date))) : fmtDate(x.date)}</span></button></li>`;
+    const dayList = calDay ? (by[calDay] || []) : null;
+    const upcoming = all.filter(x => x.kind === 'due').sort((a, b) => a.date.localeCompare(b.date)).slice(0, 8);
+    app.innerHTML = backBar('Календар', '#') + `
+      <div class="card">
+        <div class="cal-head"><button class="icon-btn" data-cal-m="-1" aria-label="Попередній місяць">${icon('back')}</button>
+          <b>${MONTHS[Mo - 1]} ${Y}</b>
+          <button class="icon-btn" data-cal-m="1" aria-label="Наступний місяць"><span style="transform:scaleX(-1);display:grid">${icon('back')}</span></button></div>
+        <div class="cal-grid cal-wd">${['Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб', 'Нд'].map(x => `<span>${x}</span>`).join('')}</div>
+        <div class="cal-grid">${cells}</div>
+        <div class="cal-legend"><span><b class="dot done"></b>було</span><span><b class="dot due"></b>треба</span><span><b class="dot late"></b>прострочено</span>
+          ${calMonth !== today.slice(0, 7) ? '<button class="ghost" data-cal-m="0">Сьогодні</button>' : ''}</div>
+      </div>
+      ${dayList ? `<div class="card"><h2>${fmtDate(calDay)}</h2>${dayList.length ? `<ul class="list cal-list">${dayList.map(item).join('')}</ul>` : '<div class="muted">Цього дня записів немає</div>'}</div>` : ''}
+      <div class="card"><h2>Найближчі</h2>${upcoming.length ? `<ul class="list cal-list">${upcoming.map(x => item(x).replace('</span></button>', `<br><small>${fmtDate(x.date)}</small></span></button>`)).join('')}</ul>` : '<div class="muted">Поки нічого не заплановано</div>'}</div>`;
+  }
+  app.addEventListener('click', ev => {
+    const m = ev.target.closest('[data-cal-m]');
+    if (m) { const k = +m.dataset.calM; if (!k) { calMonth = todayStr().slice(0, 7); calDay = todayStr(); }
+      else { const [y, mo] = calMonth.split('-').map(Number), d = new Date(y, mo - 1 + k, 1); calMonth = `${d.getFullYear()}-${pad(d.getMonth() + 1)}`; }
+      render(); return; }
+    const d = ev.target.closest('[data-day]');
+    if (d) { calDay = calDay === d.dataset.day ? null : d.dataset.day; render(); }
+  });
+
+  // ================= КАЛЕНДАР (файл .ics) =================
   function calendarFor(key) {
     const [kind, id] = key.split(':');
     if (kind === 'care') {
@@ -1594,6 +1847,11 @@
       if (st && st.next) addToCalendar(s.title, st.next, `Минулого разу: ${fmtDate(st.last.date)}. ${everyText(s.every)}.`);
     }
   }
+  // одразу після нового запису — запропонувати нагадування на наступну дату
+  async function offerCalendar(title, date, desc) {
+    if (!date || daysUntil(date) < 0) return;
+    if (await ask(`Додати нагадування в календар?\n${title} — ${fmtDate(date)}`, 'Додати', 'Не треба')) addToCalendar(title, date, desc);
+  }
   function addToCalendar(title, date, desc) {
     const e = t => String(t).replace(/\\/g, '\\\\').replace(/[,;]/g, m => '\\' + m).replace(/\n/g, '\\n');
     const summary = (db.pet.name ? db.pet.name + ': ' : '') + title;
@@ -1602,8 +1860,8 @@
       `UID:${uid()}@my-pet`, `DTSTAMP:${stamp}`,
       `DTSTART;VALUE=DATE:${date.replace(/-/g, '')}`, `DTEND;VALUE=DATE:${addDays(date, 1).replace(/-/g, '')}`,
       `SUMMARY:${e(summary)}`, `DESCRIPTION:${e(desc)}`,
-      // нагадування напередодні о 10:00
-      'BEGIN:VALARM', 'ACTION:DISPLAY', `DESCRIPTION:${e(summary)}`, 'TRIGGER:-PT14H', 'END:VALARM',
+      // нагадування — за налаштуваннями
+      ...(REMIND[db.settings.remind] || REMIND['d1-10'])[1] ? ['BEGIN:VALARM', 'ACTION:DISPLAY', `DESCRIPTION:${e(summary)}`, `TRIGGER:${(REMIND[db.settings.remind] || REMIND['d1-10'])[1]}`, 'END:VALARM'] : [],
       'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
     const a = document.createElement('a');
     a.href = URL.createObjectURL(new Blob([ics], { type: 'text/calendar' }));
@@ -1633,8 +1891,8 @@
     const food = sortedFood()[0];
     app.innerHTML = backBar('Картка для ветеринара', '#contacts') + `
       <div class="row no-print" style="margin-bottom:14px">
-        <button class="btn" data-action="print">${icon('printer')}Друк / PDF</button>
-        <button class="ghost" data-action="share-card">${icon('share')}Поділитися</button>
+        <button class="btn" data-action="pdf">${icon('share')}Зберегти PDF</button>
+        <button class="ghost" data-action="share-card">${icon('note')}Поділитися текстом</button>
       </div>
       <div class="card vc"><h2>${esc(p.name) || 'Улюбленець'}</h2><table class="vc-table">
         ${row('Стать', sexT)}${row('Порода', esc(p.breed))}
@@ -1642,12 +1900,104 @@
         ${row('Чіп', p.chip ? esc(p.chip) + (p.chipDate ? ` · від ${fmtDate(p.chipDate)}` : '') : '')}
         ${row('Вага', lw ? `${fmtNum(lw.v)} кг (${fmtDate(lw.date)})` : '')}${row('Зріст у холці', lh ? `${fmtNum(lh.v)} см (${fmtDate(lh.date)})` : '')}
       </table></div>
+      ${fullName(db.owner) || db.owner.phone || db.owner.email ? `<div class="card vc"><h2>Власник</h2><table class="vc-table">
+        ${row('ПІБ', esc(fullName(db.owner)))}${row('Телефон', db.owner.phone ? `<a href="${telHref(db.owner.phone)}">${esc(db.owner.phone)}</a>` : '')}
+        ${row('Пошта', db.owner.email ? `<a href="mailto:${esc(db.owner.email)}">${esc(db.owner.email)}</a>` : '')}</table></div>` : ''}
       ${p.features ? `<div class="card vc vc-alert"><h2>Особливості</h2><div class="note-text">${nl2br(p.features)}</div></div>` : ''}
       <div class="card vc"><h2>Щеплення та обробки</h2>${ev ? `<table class="vc-table"><thead><tr><th></th><th>Остання</th><th>Наступна</th></tr></thead><tbody>${ev}</tbody></table>` : '<div class="muted">Записів немає</div>'}</div>
       ${courses.length ? `<div class="card vc"><h2>Лікування</h2><table class="vc-table"><tbody>${courses.map(c => `<tr><td>${fmtDate(c.start)}${c.days ? `<div class="muted">${c.days} ${plural(c.days, 'день', 'дні', 'днів')}</div>` : ''}</td>
         <td>${esc(c.drug)}${c.purpose ? `<div class="muted">${esc(c.purpose)}</div>` : ''}</td><td>${c.dose ? esc(c.dose) + ', ' : ''}${c.perDay} р/день</td></tr>`).join('')}</tbody></table></div>` : ''}
       ${food ? `<div class="card vc"><h2>Харчування</h2><div>${esc(food.name)}</div><div class="muted">${foodLine(food)}, з ${fmtDate(food.date)}</div></div>` : ''}
       <div class="muted" style="text-align:center;font-size:12px">Складено ${fmtDate(todayStr())}</div>`;
+    pdfReady = buildVetPdf().catch(() => null); // готуємо заздалегідь, щоб «Поділитися» спрацювало одразу після натискання
+  }
+
+  // ---- PDF: малюємо сторінки на canvas і складаємо з них PDF (без бібліотек; працює і в застосунку на iPhone)
+  let pdfReady = null;
+  async function buildVetPdf() {
+    const W = 1240, H = 1754, M = 96, CW = W - 2 * M, FONT = getComputedStyle(document.body).fontFamily || 'sans-serif';
+    const INK = '#2a2440', MUTED = '#7a7390', ACC = '#6b4fbb', LINE = '#e6e1f0';
+    const pages = []; let cx, y;
+    const newPage = () => { const c = document.createElement('canvas'); c.width = W; c.height = H; cx = c.getContext('2d');
+      cx.fillStyle = '#fff'; cx.fillRect(0, 0, W, H); cx.textBaseline = 'top'; pages.push(c); y = M; };
+    const font = (size, w = 400) => { cx.font = `${w} ${size}px ${FONT}`; };
+    const wrap = (text, maxW) => { const out = []; String(text).split('\n').forEach(par => { let line = '';
+      par.split(' ').forEach(word => { const t = line ? line + ' ' + word : word; if (cx.measureText(t).width > maxW && line) { out.push(line); line = word; } else line = t; });
+      out.push(line); }); return out; };
+    const ensure = h => { if (y + h > H - M) newPage(); };
+    const text = (t, x, maxW, size, w, color, lh = 1.3) => { font(size, w); cx.fillStyle = color; const ls = wrap(t, maxW);
+      ls.forEach((l, i) => cx.fillText(l, x, y + i * size * lh)); return ls.length * size * lh; };
+    const measure = (t, maxW, size, w, lh = 1.3) => { font(size, w); return wrap(t, maxW).length * size * lh; };
+    const heading = t => { ensure(110); y += 26; font(34, 800); cx.fillStyle = ACC; cx.fillText(t, M, y); y += 52; cx.fillStyle = LINE; cx.fillRect(M, y, CW, 3); y += 18; };
+    const kv = (l, v) => { if (!v) return; const h = Math.max(measure(v, CW - 340, 28, 600), 36) + 18; ensure(h);
+      text(l, M, 320, 26, 600, MUTED); text(v, M + 340, CW - 340, 28, 600, INK); y += h; cx.fillStyle = LINE; cx.fillRect(M, y - 9, CW, 1); };
+    const cols = (cells, widths, opts = {}) => { let h = 0; cells.forEach((c, i) => { h = Math.max(h, measure(c[0], widths[i] - 20, 28, c[2] || 600) + (c[1] ? measure(c[1], widths[i] - 20, 22, 400) + 4 : 0)); });
+      h += 22; ensure(h); let x = M;
+      cells.forEach((c, i) => { const h1 = text(c[0], x, widths[i] - 20, opts.head ? 22 : 28, opts.head ? 700 : (c[2] || 600), opts.head ? MUTED : INK);
+        if (c[1]) { y += h1 + 4; text(c[1], x, widths[i] - 20, 22, 400, MUTED); y -= h1 + 4; } x += widths[i]; });
+      y += h; cx.fillStyle = LINE; cx.fillRect(M, y - 11, CW, 1); };
+
+    const p = db.pet; newPage();
+    // фото
+    let photoW = 0;
+    if (p.photo) { const img = new Image(); img.src = p.photo; try { await img.decode(); const r = 110;
+      cx.save(); cx.beginPath(); cx.arc(W - M - r, M + r, r, 0, Math.PI * 2); cx.clip(); cx.drawImage(img, W - M - 2 * r, M, 2 * r, 2 * r); cx.restore(); photoW = 2 * r + 30; } catch (e) {} }
+    y += text(p.name || 'Улюбленець', M, CW - photoW, 64, 800, INK, 1.15) + 8;
+    y += text('Картка для ветеринара · складено ' + fmtDate(todayStr()), M, CW - photoW, 26, 500, MUTED);
+    y = Math.max(y, photoW ? M + 230 : y);
+    const w = sortedMeasure('weight'), hh = sortedMeasure('height'), lw = w[w.length - 1], lh = hh[hh.length - 1];
+    heading('Основне');
+    kv('Стать', p.sex === 'f' ? 'дівчинка' : p.sex === 'm' ? 'хлопчик' : ''); kv('Порода', p.breed);
+    kv('Дата народження', p.birth ? `${fmtDate(p.birth)} (${ageText(p.birth)})` : '');
+    kv('Чіп', p.chip ? p.chip + (p.chipDate ? ` · від ${fmtDate(p.chipDate)}` : '') : '');
+    kv('Вага', lw ? `${fmtNum(lw.v)} кг (${fmtDate(lw.date)})` : ''); kv('Зріст у холці', lh ? `${fmtNum(lh.v)} см (${fmtDate(lh.date)})` : '');
+    const ow = db.owner;
+    if (fullName(ow) || ow.phone || ow.email) { heading('Власник'); kv('ПІБ', fullName(ow)); kv('Телефон', ow.phone); kv('Пошта', ow.email); }
+    if (p.features) { heading('Особливості'); const h = measure(p.features, CW - 48, 28, 600) + 40; ensure(h);
+      cx.fillStyle = '#fde4ee'; cx.beginPath(); cx.roundRect ? cx.roundRect(M, y, CW, h, 20) : cx.rect(M, y, CW, h); cx.fill(); y += 20; text(p.features, M + 24, CW - 48, 28, 600, INK); y += h - 20 + 10; }
+    const ev = latestCare();
+    if (ev.length) { heading('Щеплення та обробки'); const ws = [CW * .3, CW * .42, CW * .28];
+      cols([['Що'], ['Остання'], ['Наступна']], ws, { head: true });
+      ev.forEach(x => cols([[CATS[x.cat].label, '', 700], [fmtDate(x.last.date), x.last.name], [x.next ? fmtDate(x.next) : '—']], ws)); }
+    const cs = cardCourses();
+    if (cs.length) { heading('Лікування'); const ws = [CW * .26, CW * .44, CW * .3];
+      cs.forEach(c => cols([[fmtDate(c.start), c.days ? `${c.days} ${plural(c.days, 'день', 'дні', 'днів')}` : ''], [c.drug, c.purpose], [`${c.dose ? c.dose + ', ' : ''}${c.perDay} р/день`]], ws)); }
+    const f = sortedFood()[0];
+    if (f) { heading('Харчування'); kv(f.name, `${foodLine(f)}, з ${fmtDate(f.date)}`); }
+    // номери сторінок
+    pages.forEach((c, i) => { if (pages.length > 1) { const g = c.getContext('2d'); g.font = `400 22px ${FONT}`; g.fillStyle = MUTED; g.textBaseline = 'top'; g.fillText(`${i + 1} / ${pages.length}`, W - M - 60, H - 60); } });
+    return makePdf(pages.map(c => ({ w: W, h: H, jpg: Uint8Array.from(atob(c.toDataURL('image/jpeg', 0.88).split(',')[1]), ch => ch.charCodeAt(0)) })));
+  }
+  function makePdf(pages) {
+    const enc = new TextEncoder(), parts = [], offs = []; let len = 0;
+    const add = x => { const b = typeof x === 'string' ? enc.encode(x) : x; parts.push(b); len += b.length; };
+    const obj = (n, body) => { offs[n] = len; add(`${n} 0 obj\n`); body(); add('\nendobj\n'); };
+    const PW = 595.28, PH = 841.89, n = pages.length;
+    add('%PDF-1.4\n%\xE2\xE3\xCF\xD3\n');
+    obj(1, () => add('<< /Type /Catalog /Pages 2 0 R >>'));
+    obj(2, () => add(`<< /Type /Pages /Count ${n} /Kids [${pages.map((_, i) => `${3 + i * 3} 0 R`).join(' ')}] >>`));
+    pages.forEach((pg, i) => {
+      const id = 3 + i * 3, cs = `q ${PW} 0 0 ${PH} 0 0 cm /Im0 Do Q`;
+      obj(id, () => add(`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${PW} ${PH}] /Resources << /XObject << /Im0 ${id + 2} 0 R >> >> /Contents ${id + 1} 0 R >>`));
+      obj(id + 1, () => add(`<< /Length ${cs.length} >>\nstream\n${cs}\nendstream`));
+      obj(id + 2, () => { add(`<< /Type /XObject /Subtype /Image /Width ${pg.w} /Height ${pg.h} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${pg.jpg.length} >>\nstream\n`); add(pg.jpg); add('\nendstream'); });
+    });
+    const total = 3 + n * 3, xref = len;
+    add(`xref\n0 ${total}\n0000000000 65535 f \n`);
+    for (let i = 1; i < total; i++) add(String(offs[i]).padStart(10, '0') + ' 00000 n \n');
+    add(`trailer\n<< /Size ${total} /Root 1 0 R >>\nstartxref\n${xref}\n%%EOF`);
+    return new Blob(parts, { type: 'application/pdf' });
+  }
+  async function savePdf() {
+    const blob = await (pdfReady || (pdfReady = buildVetPdf()));
+    if (!blob) { toast('Не вдалося створити PDF'); return; }
+    const file = new File([blob], `${db.pet.name || 'Картка'} — картка для ветеринара.pdf`, { type: 'application/pdf' });
+    if (navigator.canShare && navigator.canShare({ files: [file] })) {
+      try { await navigator.share({ files: [file], title: file.name }); return; }
+      catch (e) { if (e.name === 'AbortError') return; }
+    }
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = file.name;
+    document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 10000);
   }
   function vetCardText() {
     const p = db.pet, L = [];
@@ -1656,6 +2006,8 @@
     if (p.birth) L.push(`Дата народження: ${fmtDate(p.birth)} (${ageText(p.birth)})`);
     if (p.chip) L.push(`Чіп: ${p.chip}${p.chipDate ? ', від ' + fmtDate(p.chipDate) : ''}`);
     const w = sortedMeasure('weight').pop(); if (w) L.push(`Вага: ${fmtNum(w.v)} кг (${fmtDate(w.date)})`);
+    const ow = db.owner;
+    if (fullName(ow) || ow.phone || ow.email) { L.push('', 'Власник: ' + [fullName(ow), ow.phone, ow.email].filter(Boolean).join(', ')); }
     if (p.features) L.push('', 'Особливості:', p.features);
     const ev = latestCare();
     if (ev.length) { L.push('', 'Щеплення та обробки (останні):'); ev.forEach(x => L.push(`• ${CATS[x.cat].label}: ${fmtDate(x.last.date)} — ${x.last.name}${x.next ? ', наступна ' + fmtDate(x.next) : ''}`)); }
@@ -1801,16 +2153,19 @@
     else if (view === 'svc') viewSvc(arg);
     else if (view === 'svc-new') viewSvcNew();
     else if (view === 'vetcard') viewVetCard();
+    else if (view === 'calendar') viewCalendar();
+    else if (view === 'settings') viewSettings();
+    else if (view === 'owner') viewOwner(arg);
     else viewHome();
     document.title = (db.pet.name ? db.pet.name + ' · ' : '') + 'Мій хвостик';
     renderTabbar(view);
   }
   const TABS = [
-    { id: 'home', label: 'Головна', icon: 'paw', go: '#', views: ['', 'm', 'care'] },
+    { id: 'home', label: 'Головна', icon: 'paw', go: '#', views: ['', 'm', 'care', 'calendar'] },
     { id: 'food', label: 'Харчування', icon: 'bowl', go: '#food', views: ['food'] },
     { id: 'services', label: 'Сервіс', icon: 'grid', go: '#services', views: ['services', 'svc', 'svc-new'] },
-    { id: 'contacts', label: 'Контакти', icon: 'phone', go: '#contacts', views: ['contacts', 'contact-edit', 'vetcard'] },
     { id: 'notes', label: 'Блокнот', icon: 'note', go: '#notes', views: ['notes', 'note', 'note-edit', 'sections'] },
+    { id: 'settings', label: 'Налаштування', icon: 'gear', go: '#settings', views: ['settings', 'owner', 'contacts', 'contact-edit', 'vetcard'] },
   ];
   function renderTabbar(view) {
     const cur = TABS.find(t => t.views.includes(view || '')) || TABS[0];
@@ -1841,7 +2196,7 @@
       if (a === 'view-photo' && db.pet.photo) openViewer([db.pet.photo], 0);
       if (a === 'call') openCall();
       if (a === 'copy-chip') copyText(db.pet.chip);
-      if (a === 'print') window.print();
+      if (a === 'pdf') savePdf();
       if (a === 'share-card') shareCard();
       if (a === 'export') exportData();
       if (a === 'import') importFile.click();
@@ -1898,6 +2253,7 @@
       const old = f.dataset.id && db.events.find(x => x.id === f.dataset.id);
       if (old) Object.assign(old, data); else db.events.push({ id: uid(), ...data });
       openId = null; save(); render(); toast(old ? 'Зміни збережено' : 'Додано');
+      if (!old) { const nx = nextOf(data); offerCalendar(`${cats.map(c => CATS[c].label).join(', ')} (${data.name})`, nx, `Минулого разу: ${fmtDate(data.date)}, ${data.name}.`); }
     }
   });
 
@@ -1992,6 +2348,7 @@
       msg = o ? 'Прогрес збережено' : 'Команду додано';
     }
     openId = null; save(); render(); toast(msg);
+    if (kind === 'svc-log' && s.type === 'routine' && msg === 'Записано') { const st = svcStatus(s); if (st.next && st.last.date === E.date.value) offerCalendar(s.title, st.next, `Минулого разу: ${fmtDate(st.last.date)}. ${everyText(s.every)}.`); }
   });
 
   app.addEventListener('keydown', ev => {
@@ -2105,24 +2462,11 @@
   }
   function markBackup() {
     db.meta = db.meta || {}; db.meta.lastBackup = Date.now(); save(false);
-    if (route()[0] === '' || route()[0] === undefined) render();
+    if (['', undefined, 'settings'].includes(route()[0])) render();
   }
 
   // ---------- захист даних ----------
-  const BACKUP_EVERY_DAYS = 7;
   let storePersisted = null; // true / false / null (невідомо)
-  function backupBanner() {
-    const m = db.meta || {}, now = Date.now();
-    const since = m.lastBackup || m.firstRun || now;
-    const days = Math.floor((now - since) / 864e5);
-    const changed = (m.lastChange || 0) > (m.lastBackup || 0);
-    if (!changed || days < BACKUP_EVERY_DAYS) return '';
-    const text = m.lastBackup ? `Остання копія даних — ${days} ${plural(days, 'день', 'дні', 'днів')} тому` : 'Ви ще не зберігали копію даних';
-    return `<div class="backup-banner">
-      <div><b>${text}</b><div class="muted">Збережіть копію в iCloud Drive, щоб нічого не загубити, навіть якщо телефон зміниться.</div></div>
-      <button class="btn" data-action="export">Зберегти</button>
-    </div>`;
-  }
   function storeStatusText() {
     const m = db.meta || {};
     const last = m.lastBackup ? `Остання копія: ${(d => `${pad(d.getDate())}.${pad(d.getMonth() + 1)}.${d.getFullYear()}`)(new Date(m.lastBackup))}.` : 'Копій ще не було.';
@@ -2138,12 +2482,27 @@
       }
     } catch (e) {}
   })();
+  // підказки для незаповнених полів — українською, незалежно від мови телефону
+  const VMSG = el => { const v = el.validity;
+    if (v.valueMissing) return el.type === 'date' ? 'Оберіть дату' : el.tagName === 'SELECT' ? 'Оберіть значення' : 'Заповніть це поле';
+    if (v.rangeUnderflow) return `Не менше ніж ${el.min}`;
+    if (v.rangeOverflow) return el.type === 'date' ? `Не пізніше ніж ${fmtDate(el.max)}` : `Не більше ніж ${el.max}`;
+    if (v.stepMismatch) return 'Введіть ціле число';
+    if (v.badInput || v.typeMismatch) return 'Перевірте значення';
+    if (v.tooLong) return `Не довше ніж ${el.maxLength} символів`;
+    return ''; };
+  document.addEventListener('invalid', e => { const el = e.target; if (el.validity.customError && !el.dataset.vmsg) return;
+    el.setCustomValidity(''); const m = VMSG(el); if (m) { el.setCustomValidity(m); el.dataset.vmsg = '1'; } }, true);
+  const clearV = e => { const el = e.target; if (el.dataset && el.dataset.vmsg) { el.setCustomValidity(''); delete el.dataset.vmsg; } };
+  document.addEventListener('input', clearV, true); document.addEventListener('change', clearV, true);
+
   // власне вікно підтвердження: працює однаково всюди, на відміну від await ask()
   const askDialog = document.getElementById('askDialog');
-  function ask(text, okText = 'Видалити') {
+  function ask(text, okText = 'Видалити', cancelText = 'Скасувати') {
     return new Promise(res => {
       document.getElementById('askText').textContent = text;
-      const ok = document.getElementById('askOk'); ok.textContent = okText; ok.classList.toggle('danger-btn', okText === 'Видалити');
+      const ok = document.getElementById('askOk'); ok.textContent = okText; ok.classList.toggle('danger-btn', okText.startsWith('Видалити'));
+      document.getElementById('askCancel').textContent = cancelText;
       askDialog.returnValue = '';
       askDialog.addEventListener('close', () => res(askDialog.returnValue === 'ok'), { once: true });
       askDialog.showModal(); document.getElementById('askCancel').focus();
@@ -2158,7 +2517,7 @@
     try {
       const d = JSON.parse(await f.text());
       if (!d.pet || !d.measures || !Array.isArray(d.events)) throw 0;
-      if (await ask('Замінити поточні дані даними з файлу?', 'Замінити')) { db = migrate(d); save(); rebuildTags(); render(); }
+      if (await ask('Замінити поточні дані даними з файлу?', 'Замінити')) { db = migrate(d); save(); rebuildTags(); applyTheme(); const pd = document.getElementById('petDialog'); if (pd.open) pd.close(); render(); toast('Дані відновлено'); }
     } catch (e) { toast('Це не файл копії «Мій хвостик»'); }
   };
 

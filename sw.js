@@ -1,6 +1,6 @@
 // Офлайн-режим «Мій хвостик».
 // Після кожного оновлення файлів збільшуйте VERSION, щоб телефон підтягнув нову версію.
-const VERSION = 'my-pet-1.2';
+const VERSION = 'my-pet-1.3';
 const FILES = [
   './my-pet.html',
   './manifest.webmanifest',
