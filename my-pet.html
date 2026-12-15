@@ -372,6 +372,12 @@
   .svc-s { font-size: 13px; font-weight: 600; color: var(--fg); margin-top: 2px; overflow-wrap: anywhere; }
   .svc-tile.alert { outline: 2px solid var(--critical); }
   .svc-tile.alert .svc-s { color: var(--critical); }
+  .svc-tile.fixed { color: #fff; --fg: #fff; box-shadow: var(--shadow); }
+  .svc-tile.fixed .svc-ic { background: rgba(255,255,255,.22); color: #fff; }
+  .svc-tile.fixed .svc-s { color: rgba(255,255,255,.88); }
+  .svc-tile.guide { background: linear-gradient(145deg, #5fb8ae, #34838a); }
+  .svc-tile.vets { background: linear-gradient(145deg, #8f73e0, #5b3fa8); }
+  html[data-theme="dark"] .svc-tile.fixed.fixed { --text-primary: #fff; color: #fff; }
   .svc-tile.add { background: var(--surface-1); box-shadow: var(--shadow); --fg: var(--text-secondary); }
   .svc-tile.add .svc-ic { background: var(--surface-2); color: var(--text-primary); }
   .cmd-bar { height: 8px; border-radius: 999px; background: var(--surface-2); overflow: hidden; margin: 6px 0 4px; }
@@ -411,6 +417,32 @@
   }
 
   #askDialog { width: min(340px, 88vw); }
+  .danger-card { background: var(--critical-bg); }
+  .page-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 0 0 14px; }
+  .page-head h1 { margin: 0; font-size: 22px; }
+  .dg-badge { width: 40px; height: 40px; border-radius: 50%; border: 0; background: var(--critical); color: #fff; font: inherit; font-weight: 900; font-size: 22px;
+              display: grid; place-items: center; flex: none; cursor: pointer; box-shadow: 0 6px 16px rgba(214, 48, 74, .35); }
+  .dg-badge[aria-expanded="true"] { outline: 3px solid var(--critical-bg); }
+  .dg-title { font-weight: 800; font-size: 16px; color: var(--critical); }
+  .dg-h { font-weight: 800; font-size: 14px; margin: 10px 0 6px; }
+  .dg-h.good { color: #2f8a5b; } .dg-list li.good { border-color: #6cc392; }
+  html[data-theme="dark"] .dg-h.good { color: #7fd7a4; }
+  .dg-h.lethal { color: var(--critical); } .dg-h.upset { color: #b8650f; } .dg-h.stuck { color: #7a4fc4; }
+  .dg-list li.stuck { border-color: #9b7be0; }
+  html[data-theme="dark"] .dg-h.stuck { color: #b9a6f5; }
+  html[data-theme="dark"] .dg-h.upset { color: #f2a65a; }
+  .dg-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+  .dg-list li { background: var(--surface-1); border-radius: 12px; padding: 8px 10px 8px 12px; border-left: 4px solid; display: flex; flex-direction: column; }
+  .dg-list li.lethal { border-color: var(--critical); } .dg-list li.upset { border-color: #ef9a4c; }
+  .dg-list b { font-size: 14px; } .dg-list span { font-size: 12.5px; color: var(--text-secondary); }
+  .dg-foot { font-size: 13px; font-weight: 700; margin: 12px 0 10px; }
+  .add-head { width: 100%; display: flex; align-items: center; gap: 12px; border: 0; background: transparent; padding: 0; font: inherit; color: inherit; cursor: pointer; text-align: left; }
+  .add-plus { width: 36px; height: 36px; border-radius: 12px; background: var(--accent); color: #fff; display: grid; place-items: center; flex: none; }
+  .add-plus svg { width: 20px; height: 20px; }
+  .add-t { flex: 1; font-size: 17px; font-weight: 800; }
+  .add-chev { color: var(--text-secondary); display: grid; transform: rotate(90deg); transition: transform .15s; }
+  .add-card.open .add-chev { transform: rotate(-90deg); }
+  .add-body { margin-top: 14px; }
   /* налаштування */
   .owner-card { width: 100%; display: flex; align-items: center; gap: 14px; text-align: left; cursor: pointer; font: inherit; color: inherit; border: 0; background: transparent; padding: 0; }
   .co-box { border-top: 1px solid var(--border); margin-top: 14px; padding-top: 4px; }
@@ -598,6 +630,9 @@
       <label class="field"><span>Дата чіпування</span><input type="date" name="chipDate"></label>
     </div>
     <div class="row" style="margin-bottom:10px">
+      <label class="chk full-chk"><input type="checkbox" name="neutered">Стерилізована / кастрований</label>
+    </div>
+    <div class="row" style="margin-bottom:10px">
       <label class="field full"><span>Особливості</span><textarea name="features" rows="3" placeholder="алергії, непереносимість ліків, хронічне — те, що важливо знати лікарю"></textarea></label>
     </div>
     <div class="row" style="margin-bottom:16px">
@@ -651,7 +686,7 @@
 (() => {
   'use strict';
   const KEY = 'my-pet.v1';
-  const APP_VERSION = '1.3', APP_DATE = '15.12.2026';
+  const APP_VERSION = '1.4', APP_DATE = '15.12.2026';
 
   // ---------- іконки ----------
   const ICONS = {
@@ -695,6 +730,10 @@
     alert: '<svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.5v.01"/></svg>',
     check: '<svg class="ic" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
     printer: '<svg class="ic" viewBox="0 0 24 24"><path d="M7 9V3.5h10V9"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M7 14h10v6.5H7z"/></svg>',
+    pulse: '<svg class="ic" viewBox="0 0 24 24"><path d="M3 12h4l2.5-6 4 12 2.5-6H21"/></svg>',
+    leaf: '<svg class="ic" viewBox="0 0 24 24"><path d="M5 19c0-8 5-14 15-15-1 10-7 15-15 15z"/><path d="M5 19 13 11"/></svg>',
+    book: '<svg class="ic" viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/><path d="M9 8h7M9 11.5h5"/></svg>',
+    steth: '<svg class="ic" viewBox="0 0 24 24"><path d="M6 3v5a4.5 4.5 0 0 0 9 0V3"/><path d="M10.5 12.5V15a4.5 4.5 0 0 0 9 0v-1.5"/><circle cx="19.5" cy="11" r="2.2"/></svg>',
     gear: '<svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>',
     mail: '<svg class="ic" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg>',
     moon: '<svg class="ic" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>',
@@ -802,7 +841,7 @@
   const REMIND = { 'd1-10': ['напередодні о 10:00', '-PT14H'], 'd1-19': ['напередодні о 19:00', '-PT5H'], 'd0-9': ['у сам день о 9:00', 'PT9H'], 'none': ['без нагадування', ''] };
   const fullName = o => [o.last, o.first, o.middle].filter(Boolean).join(' ');
   const blank = () => ({
-    pet: { name: '', sex: '', breed: '', birth: '', chip: '', chipDate: '', photo: '', features: '' },
+    pet: { name: '', sex: '', breed: '', birth: '', chip: '', chipDate: '', photo: '', features: '', neutered: false },
     measures: { weight: [], height: [] },
     events: [],
     notes: [],
@@ -819,7 +858,7 @@
     for (const k of ['notes', 'contacts', 'food']) if (!Array.isArray(d[k])) d[k] = [];
     if (!Array.isArray(d.sections)) d.sections = DEFAULT_SECTIONS.map(s => ({ ...s }));
     if (!Array.isArray(d.services)) d.services = DEFAULT_SERVICES();
-    d.pet.breed = d.pet.breed || ''; d.pet.features = d.pet.features || '';
+    d.pet.breed = d.pet.breed || ''; d.pet.features = d.pet.features || ''; d.pet.neutered = !!d.pet.neutered;
     d.events.forEach(e => {
       e.cats = [...new Set(e.cats.map(c => OLD_COMPLEX.includes(c) ? 'complex' : c))].filter(c => CATS[c]);
     });
@@ -1408,7 +1447,7 @@
   function viewContacts() {
     const order = Object.keys(ROLES);
     const list = [...db.contacts].sort((a, b) => (b.primary - a.primary) || order.indexOf(a.role) - order.indexOf(b.role) || a.name.localeCompare(b.name, 'uk'));
-    app.innerHTML = backBar('Ветеринар і контакти', '#settings') + `
+    app.innerHTML = backBar('Ветеринари й контакти', '#services') + `
       <div class="toolbar" style="flex-wrap:wrap"><button class="btn" data-go="#contact-edit/new">${icon('plus')}Додати контакт</button>
         <button class="ghost" data-go="#vetcard">${icon('card')}Картка для ветеринара</button></div>
       ${list.length ? list.map(c => `<div class="card">${contactCard(c)}</div>`).join('')
@@ -1436,6 +1475,118 @@
   const sortedFood = () => [...db.food].sort((a, b) => b.date.localeCompare(a.date) || (b.created || 0) - (a.created || 0));
   const perDay = f => f.grams * f.times;
   const foodLine = f => `${f.times} × ${fmtNum(f.grams)} г = ${fmtNum(perDay(f))} г на день`;
+  // картка «додати запис»: за замовчуванням згорнута, розгортається натисканням
+  const addCard = (title, body) => { const open = openId === 'add-form';
+    return `<div class="card add-card${open ? ' open' : ''}"><button class="add-head" data-open="add-form" aria-expanded="${open}">
+      <span class="add-plus">${icon('plus')}</span><span class="add-t">${title}</span><span class="add-chev">${icon('chev')}</span></button>
+      ${open ? `<div class="add-body">${body()}</div>` : ''}</div>`; };
+  // небезпечні продукти (за ASPCA, Merck Veterinary Manual, FDA)
+  const DANGER_FOODS = [
+    ['Ксиліт (цукерки й жуйки без цукру, деякі зубні пасти людей)', 'різко падає цукор у крові, ушкоджує печінку'],
+    ['Виноград і родзинки', 'можуть спричинити ниркову недостатність'],
+    ['Цибуля, часник, порей, зелена цибуля', 'руйнують еритроцити; небезпечні й варені, і сушені'],
+    ['Шоколад, какао, кава, енергетики', 'теобромін і кофеїн; чим темніший шоколад — тим небезпечніше'],
+    ['Алкоголь', 'швидко всмоктується, пригнічує нервову систему'],
+    ['Сире дріжджове тісто', 'роздувається в шлунку, можливий заворот'],
+    ['Горіхи макадамія', 'слабкість, блювання, тремор, жар'],
+    ['Варені кістки', 'гострі уламки, травми й закупорка кишківника'],
+    ['Багато солі', 'блювання, судоми'],
+  ];
+  const UPSET_FOODS = [
+    ['Жирне й смажене, сало, шкурки', 'блювання, діарея, ризик панкреатиту'],
+    ['Молоко', 'багато собак погано перетравлюють лактозу — діарея, здуття'],
+    ['Залишки зі столу', 'часто жирні й солоні'],
+  ];
+  const STUCK_FOODS = [
+    ['Кісточки фруктів (персик, слива, абрикос, вишня, авокадо)', 'застрягають; розгризені виділяють отруйні речовини'],
+    ['Качан кукурудзи', 'часта причина закупорки й операцій'],
+    ['Іграшки, шкарпетки, камінці, дрібні предмети', 'закупорка кишківника'],
+  ];
+  const GUIDE = [
+    { id: 'food', title: 'Небезпечна їжа', icon: 'bowl', sub: 'що не можна давати',
+      groups: [['lethal', '☠ Небезпечно для життя', DANGER_FOODS], ['upset', '⚠ Розлад травлення', UPSET_FOODS], ['stuck', '🚫 Може застрягти', STUCK_FOODS]],
+      foot: 'Якщо з’їла щось зі списків ☠ або 🚫 — одразу телефонуйте ветеринару, не чекайте симптомів.',
+      src: 'За матеріалами ASPCA, Merck Veterinary Manual, FDA, Cornell University. Це не повний перелік; дози й лікування — тільки від ветеринара.' },
+    { id: 'symptoms', title: 'Тривожні симптоми', icon: 'alert', sub: 'коли їхати до лікаря негайно',
+      groups: [['lethal', '🚨 Негайно до ветеринара', [
+        ['Важко дихати', ''],
+        ['Бліді, білі, сині або фіолетові ясна', ''],
+        ['Здутий живіт і позиви без блювоти', 'може бути заворот шлунка — рахунок іде на години'],
+        ['Судоми', 'довше 2–3 хвилин або кілька разів за добу'],
+        ['Знепритомніла, не може встати', ''],
+        ['Сильна кровотеча', ''],
+        ['Тужиться, а сеча не йде', 'можлива закупорка сечових шляхів'],
+        ['Повторне блювання або сильна діарея', ''],
+        ['Підозра на отруєння', 'навіть якщо симптомів ще немає'],
+        ['Травма', 'падіння, удар, не стає на лапу, травма ока'],
+      ]]],
+      foot: 'Сумніваєтеся — телефонуйте. Краще перестрахуватися, ніж чекати.',
+      src: 'За матеріалами ветеринарних клінік Texas A&M, University of Missouri, Cornell University, AAHA, VCA. Це не повний перелік.' },
+    { id: 'vitals', title: 'Нормальні показники', icon: 'pulse', sub: 'температура, пульс, дихання, ясна',
+      groups: [
+        ['good', '🌡 Температура', [
+          ['37,8–39,2 °C', 'у дорослої собаки, ректально'],
+        ]],
+        ['good', '❤ Пульс у спокої (удари за хвилину)', [
+          ['Цуценя й мініатюрна собака — 120–160', ''],
+          ['Невелика собака — 90–120', ''],
+          ['Середня — 70–110', ''],
+          ['Велика — 60–90', ''],
+        ]],
+        ['good', '🌬 Дихання у спокої або уві сні', [
+          ['10–30 вдихів за хвилину', 'джерела називають різні межі; один вдих + видих = 1'],
+        ]],
+        ['good', '👄 Ясна й вода', [
+          ['Ясна рожеві й вологі', 'бліді, білі, сині, яскраво-червоні — до лікаря'],
+          ['Натиснути пальцем на ясна — колір повертається за 1–2 с', 'довше 2 с — зневоднення або проблеми з кровообігом'],
+          ['Складка шкіри на холці одразу розправляється', 'якщо стоїть «будиночком» — можливе зневоднення'],
+        ]],
+      ],
+      foot: 'Міряйте у спокої. Запишіть значення, коли вона здорова: лікарю знадобляться саме її норми.',
+      src: 'За матеріалами ASPCA, PetPlace, BluePearl, VIN Veterinary Partner, PDSA. Ці перевірки — підказка, а не діагноз.' },
+    { id: 'chem', title: 'Хімія та ліки', icon: 'pill', sub: 'аптечка людей, отрути, побутове',
+      groups: [['lethal', '☠ Дуже небезпечно', [
+        ['Ліки людей', 'ібупрофен, парацетамол, засоби від застуди, вітаміни — найчастіша причина отруєнь'],
+        ['Парацетамол', 'уражає печінку; не давайте жодних людських ліків без лікаря'],
+        ['Отрута для гризунів', 'кровотеча, ниркова недостатність, судоми'],
+        ['Антифриз', 'смертельно навіть трохи злизати з підлоги чи калюжі'],
+        ['Засоби від комах', 'інсектициди; засоби від бліх — лише для собак і точно за інструкцією'],
+        ['Наркотичні речовини', 'зокрема канабіс'],
+      ]]],
+      foot: 'Тримайте ліки й побутову хімію там, де цуценя не дістане. Якщо щось з’їла — одразу до ветеринара, з упаковкою.',
+      src: 'За матеріалами ASPCA (Top 10 Toxins), AAHA, Cornell University. Це не повний перелік.' },
+    { id: 'plants', title: 'Рослини', icon: 'leaf', sub: 'вдома й на прогулянці',
+      groups: [
+        ['lethal', '☠ Небезпечно для життя', [
+          ['Саговникова пальма (цикас)', 'навіть одне насіння може бути смертельним'],
+          ['Азалія, рододендрон', 'кілька листків — блювання, параліч, шок'],
+          ['Олеандр', 'отруйна вся рослина'],
+          ['Наперстянка', 'серцева недостатність'],
+          ['Конвалія', 'порушення ритму серця'],
+          ['Тис', 'проблеми з серцем і диханням, раптова смерть'],
+        ]],
+        ['upset', '⚠ Подразнення й розлад', [
+          ['Тюльпан, гіацинт, нарцис', 'найотруйніші цибулини; багато — судоми й аритмія'],
+          ['Дифенбахія, монстера, епіпремнум (потос)', 'набряк рота, слинотеча, блювання'],
+          ['Алое', 'блювання, діарея, млявість'],
+        ]],
+      ],
+      foot: 'Якщо з’їла рослину зі списку ☠ — одразу до ветеринара; візьміть шматочок рослини або фото.',
+      src: 'За матеріалами ASPCA, AKC, Merck Veterinary Manual, Clemson University. Повний перелік — на сайті ASPCA (Toxic and Non-Toxic Plants).' },
+  ];
+  const guideList = g => g.groups.map(([cls, h, items]) => `<div class="dg-h ${cls}">${h}</div><ul class="dg-list">${items.map(([n, w]) => `<li class="${cls}"><b>${n}</b>${w ? `<span>${w}</span>` : ''}</li>`).join('')}</ul>`).join('')
+    + (g.foot ? `<div class="dg-foot">${g.foot}</div>` : '');
+  function viewGuide(id) {
+    const g = id && GUIDE.find(x => x.id === id);
+    if (g) {
+      app.innerHTML = backBar(g.title, '#guide') + `<div class="card danger-card">${guideList(g)}${g.src ? `<div class="muted" style="font-size:12px">${g.src}</div>` : ''}</div>`;
+      return;
+    }
+    app.innerHTML = backBar('Довідник', '#services') + `<div class="card set-card"><ul class="set-list">
+      ${GUIDE.map(x => setRow(`data-go="#guide/${x.id}"`, x.icon, x.title, x.sub)).join('')}</ul></div>`;
+  }
+  const dangerCard = () => `<div class="card danger-card" id="dangerList"><div class="dg-title">Що не можна давати</div>${guideList(GUIDE[0])}</div>`;
+  let dangerOpen = false;
   function viewFood() {
     const list = sortedFood(), cur = list[0];
     const foods = [...new Set(db.food.map(f => f.name))];
@@ -1445,14 +1596,15 @@
         <div class="meta">з ${fmtDate(f.date)} · ${foodLine(f)}${d ? ` · ${signed(d)} г/день` : ''}${f.note ? ' · ' + esc(f.note) : ''}</div>`,
         foodForm(f, foods));
     }).join('');
-    app.innerHTML = backBar('Харчування', null) + `
+    app.innerHTML = `<div style="height:8px"></div><div class="page-head"><h1>Харчування</h1>
+        <button class="dg-badge" data-action="danger" aria-expanded="${dangerOpen}" aria-label="Небезпечні продукти" title="Небезпечні продукти">!</button></div>
+      ${dangerOpen ? dangerCard() : ''}
       ${cur ? `<div class="card food-now"><div class="muted">Зараз, з ${fmtDate(cur.date)}</div>
         <div class="fn-name">${esc(cur.name)}</div>
         <div><b>${cur.times}</b> ${plural(cur.times, 'раз', 'рази', 'разів')} на день по <b>${fmtNum(cur.grams)} г</b></div>
         <div class="fn-total">${fmtNum(perDay(cur))} г на день</div>
         ${cur.note ? `<div class="muted">${esc(cur.note)}</div>` : ''}</div>` : ''}
-      <div class="card"><h2>${cur ? 'Змінити раціон' : 'Що їсть ' + esc(db.pet.name || 'улюбленець')}</h2>
-        ${foodForm(null, foods, cur)}</div>
+      ${addCard(cur ? 'Змінити раціон' : 'Що їсть ' + esc(db.pet.name || 'улюбленець'), () => foodForm(null, foods, cur))}
       <div class="card"><h2>Історія змін</h2><ul class="list">${hist || `<li class="empty-art">${ART.sleepy}<span>Змін поки немає</span></li>`}</ul></div>`;
     app.querySelectorAll('form[data-form="food"]').forEach(updateFoodPreview);
   }
@@ -1511,7 +1663,11 @@
       return `<button class="svc-tile${alert ? ' alert' : ''}" data-go="#svc/${s.id}" style="--bg:${bg};--fg:${fg}">
         <span class="svc-ic">${icon(s.icon)}</span><span class="svc-t">${esc(s.title)}</span><span class="svc-s">${esc(svcSub(s))}</span></button>`;
     }).join('');
-    app.innerHTML = backBar('Сервіс', null) + `<section class="svc-grid">${tiles}
+    const vets = db.contacts.length, pc = primaryContact();
+    const fixed = `<button class="svc-tile fixed guide" data-go="#guide"><span class="svc-ic">${icon('book')}</span><span class="svc-t">Довідник</span><span class="svc-s">небезпечне й корисне</span></button>
+      <button class="svc-tile fixed vets" data-go="#contacts"><span class="svc-ic">${icon('steth')}</span><span class="svc-t">Ветеринари</span>
+        <span class="svc-s">${pc ? esc(pc.name) : vets ? `${vets} ${plural(vets, 'контакт', 'контакти', 'контактів')}` : 'клініки й контакти'}</span></button>`;
+    app.innerHTML = backBar('Сервіс', null) + `<section class="svc-grid">${fixed}${tiles}
       <button class="svc-tile add" data-go="#svc-new"><span class="svc-ic">${icon('plus')}</span><span class="svc-t">Додати</span><span class="svc-s">свій пункт</span></button></section>`;
   }
   function viewSvc(id) {
@@ -1710,7 +1866,6 @@
         </details>
       </div>
       <div class="card set-card"><ul class="set-list">
-        ${setRow('data-go="#contacts"', 'phone', 'Ветеринар і контакти', nc ? `${nc} ${plural(nc, 'контакт', 'контакти', 'контактів')}` : 'немає контактів')}
         ${setRow('data-go="#vetcard"', 'card', 'Картка для ветеринара', 'PDF або текстом')}
       </ul></div>
       <div class="card"><h2 class="set-h">${icon('moon')}Тема</h2>${seg('theme', st.theme, [['light', 'Світла'], ['dark', 'Темна'], ['auto', 'Як у телефоні']])}</div>
@@ -1748,7 +1903,7 @@
   }
   darkMQ.addEventListener && darkMQ.addEventListener('change', applyTheme);
   applyTheme();
-  app.addEventListener('toggle', ev => { if (ev.target.classList && ev.target.classList.contains('co-box')) coOpen = ev.target.open; }, true);
+  app.addEventListener('toggle', ev => { const c = ev.target.classList; if (c && c.contains('co-box')) coOpen = ev.target.open; }, true);
   app.addEventListener('change', ev => {
     const el = ev.target.closest('[data-setting]'); if (!el) return;
     const k = el.dataset.setting; db.settings[k] = el.value;
@@ -1771,6 +1926,7 @@
   app.addEventListener('click', async ev => {
     const a = ev.target.closest('[data-action]'); if (!a) return;
     const k = a.dataset.action;
+    if (k === 'danger') { dangerOpen = !dangerOpen; render(); return; }
     if (k === 'owner-photo') ownerFile.click();
     if (k === 'owner-photo-del') { db.owner.photo = ''; save(); render(); }
     if (k === 'coowner-del' && await ask('Видалити дані співвласника?')) { db.coowner = blankPerson(); save(); location.hash = '#settings'; toast('Видалено'); }
@@ -1895,7 +2051,7 @@
         <button class="ghost" data-action="share-card">${icon('note')}Поділитися текстом</button>
       </div>
       <div class="card vc"><h2>${esc(p.name) || 'Улюбленець'}</h2><table class="vc-table">
-        ${row('Стать', sexT)}${row('Порода', esc(p.breed))}
+        ${row('Стать', sexT)}${row(neuterLabel(p), p.neutered ? 'так' : 'ні')}${row('Порода', esc(p.breed))}
         ${row('Дата народження', p.birth ? `${fmtDate(p.birth)} (${ageText(p.birth)})` : '')}
         ${row('Чіп', p.chip ? esc(p.chip) + (p.chipDate ? ` · від ${fmtDate(p.chipDate)}` : '') : '')}
         ${row('Вага', lw ? `${fmtNum(lw.v)} кг (${fmtDate(lw.date)})` : '')}${row('Зріст у холці', lh ? `${fmtNum(lh.v)} см (${fmtDate(lh.date)})` : '')}
@@ -1947,7 +2103,7 @@
     y = Math.max(y, photoW ? M + 230 : y);
     const w = sortedMeasure('weight'), hh = sortedMeasure('height'), lw = w[w.length - 1], lh = hh[hh.length - 1];
     heading('Основне');
-    kv('Стать', p.sex === 'f' ? 'дівчинка' : p.sex === 'm' ? 'хлопчик' : ''); kv('Порода', p.breed);
+    kv('Стать', p.sex === 'f' ? 'дівчинка' : p.sex === 'm' ? 'хлопчик' : ''); kv(neuterLabel(p), p.neutered ? 'так' : 'ні'); kv('Порода', p.breed);
     kv('Дата народження', p.birth ? `${fmtDate(p.birth)} (${ageText(p.birth)})` : '');
     kv('Чіп', p.chip ? p.chip + (p.chipDate ? ` · від ${fmtDate(p.chipDate)}` : '') : '');
     kv('Вага', lw ? `${fmtNum(lw.v)} кг (${fmtDate(lw.date)})` : ''); kv('Зріст у холці', lh ? `${fmtNum(lh.v)} см (${fmtDate(lh.date)})` : '');
@@ -1999,10 +2155,12 @@
     const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = file.name;
     document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 10000);
   }
+  const neuterLabel = p => p.sex === 'f' ? 'Стерилізація' : p.sex === 'm' ? 'Кастрація' : 'Стерилізація / кастрація';
   function vetCardText() {
     const p = db.pet, L = [];
     L.push(`${p.name || 'Улюбленець'}${p.breed ? ', ' + p.breed : ''}`);
     if (p.sex) L.push('Стать: ' + (p.sex === 'f' ? 'дівчинка' : 'хлопчик'));
+    L.push(`${neuterLabel(p)}: ${p.neutered ? 'так' : 'ні'}`);
     if (p.birth) L.push(`Дата народження: ${fmtDate(p.birth)} (${ageText(p.birth)})`);
     if (p.chip) L.push(`Чіп: ${p.chip}${p.chipDate ? ', від ' + fmtDate(p.chipDate) : ''}`);
     const w = sortedMeasure('weight').pop(); if (w) L.push(`Вага: ${fmtNum(w.v)} кг (${fmtDate(w.date)})`);
@@ -2097,10 +2255,8 @@
     app.innerHTML = backBar(`${icon(c.icon).replace('class="ic', 'style="width:26px;height:26px;vertical-align:-4px;margin-right:6px" class="ic')}${c.label}`) + `
       ${summary ? `<div class="card">${summary}</div>` : ''}
       <div class="note">${ART.bulb}<span>${NOTES[c.kind]}</span></div>
-      <div class="card"><h2>${c.kind === 'monthly' ? 'Записати обробку' : 'Записати щеплення'}</h2>
-        <datalist id="names">${names.map(n => `<option value="${esc(n)}">`).join('')}</datalist>
-        ${eventForm(c, cat, null)}
-      </div>
+      ${addCard(c.kind === 'monthly' ? 'Записати обробку' : 'Записати щеплення', () => `<datalist id="names">${names.map(n => `<option value="${esc(n)}">`).join('')}</datalist>
+        ${eventForm(c, cat, null)}`)}
       <div class="card"><h2>Історія</h2><ul class="list">${hist || `<li class="empty-art">${ART.sleepy}<span>Записів поки немає</span></li>`}</ul></div>`;
     app.querySelectorAll('form[data-form="event"]').forEach(updatePreview);
   }
@@ -2112,7 +2268,7 @@
     const opt = (v, l) => `<option value="${v}" ${sel === v ? 'selected' : ''}>${l}</option>`;
     return `<form class="row" data-form="event" ${e ? `data-id="${e.id}"` : ''}>
           <label class="field full"><span>Назва ${c.kind === 'monthly' ? 'препарату' : 'вакцини'}</span>
-            <input name="name" list="names" autocomplete="off" required value="${e ? esc(e.name) : ''}" placeholder="${c.kind === 'monthly' ? 'наприклад, таблетка або краплі' : 'як записано у ветпаспорті'}"></label>
+            <input name="name" list="names" autocomplete="off" required value="${e ? esc(e.name) : ''}" placeholder="обов’язково заповнити"></label>
           <div class="field full"><span>Захищає від (можна кілька)</span><div class="checks">${checks}</div></div>
           <label class="field"><span>Дата</span><input type="date" name="date" value="${e ? e.date : todayStr()}" required></label>
           <label class="field"><span>Повторити через</span>
@@ -2155,6 +2311,7 @@
     else if (view === 'vetcard') viewVetCard();
     else if (view === 'calendar') viewCalendar();
     else if (view === 'settings') viewSettings();
+    else if (view === 'guide') viewGuide(arg);
     else if (view === 'owner') viewOwner(arg);
     else viewHome();
     document.title = (db.pet.name ? db.pet.name + ' · ' : '') + 'Мій хвостик';
@@ -2163,9 +2320,9 @@
   const TABS = [
     { id: 'home', label: 'Головна', icon: 'paw', go: '#', views: ['', 'm', 'care', 'calendar'] },
     { id: 'food', label: 'Харчування', icon: 'bowl', go: '#food', views: ['food'] },
-    { id: 'services', label: 'Сервіс', icon: 'grid', go: '#services', views: ['services', 'svc', 'svc-new'] },
+    { id: 'services', label: 'Сервіс', icon: 'grid', go: '#services', views: ['services', 'svc', 'svc-new', 'guide', 'contacts', 'contact-edit', 'vetcard'] },
     { id: 'notes', label: 'Блокнот', icon: 'note', go: '#notes', views: ['notes', 'note', 'note-edit', 'sections'] },
-    { id: 'settings', label: 'Налаштування', icon: 'gear', go: '#settings', views: ['settings', 'owner', 'contacts', 'contact-edit', 'vetcard'] },
+    { id: 'settings', label: 'Налаштування', icon: 'gear', go: '#settings', views: ['settings', 'owner'] },
   ];
   function renderTabbar(view) {
     const cur = TABS.find(t => t.views.includes(view || '')) || TABS[0];
@@ -2423,13 +2580,13 @@
   function openProfile() {
     const p = db.pet;
     petForm.elements.breed.value = p.breed || ''; petForm.elements.features.value = p.features || '';
-    petForm.elements.name.value = p.name; petForm.sex.value = p.sex; petForm.birth.value = p.birth; petForm.chip.value = p.chip; petForm.chipDate.value = p.chipDate || ''; petForm.chipDate.max = todayStr();
+    petForm.elements.name.value = p.name; petForm.sex.value = p.sex; petForm.birth.value = p.birth; petForm.chip.value = p.chip; petForm.chipDate.value = p.chipDate || ''; petForm.chipDate.max = todayStr(); petForm.neutered.checked = !!p.neutered;
     petForm.birth.max = todayStr();
     petDialog.showModal();
   }
   petDialog.addEventListener('close', () => {
     if (petDialog.returnValue !== 'save') return;
-    Object.assign(db.pet, { name: petForm.elements.name.value.trim(), sex: petForm.sex.value, birth: petForm.birth.value, chip: petForm.chip.value.trim(), chipDate: petForm.chipDate.value,
+    Object.assign(db.pet, { name: petForm.elements.name.value.trim(), sex: petForm.sex.value, birth: petForm.birth.value, chip: petForm.chip.value.trim(), chipDate: petForm.chipDate.value, neutered: petForm.neutered.checked,
       breed: petForm.elements.breed.value.trim(), features: petForm.elements.features.value.trim() });
     save(); render();
   });
